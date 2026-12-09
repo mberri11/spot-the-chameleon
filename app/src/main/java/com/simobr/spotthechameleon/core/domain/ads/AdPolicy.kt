@@ -4,14 +4,12 @@ import com.simobr.spotthechameleon.core.domain.run.RunState
 import com.simobr.spotthechameleon.core.domain.time.Clock
 import java.time.LocalDate
 
-/** What the ad rules need from saved state (L10 fields + the app-open load time). */
+/** What the ad rules need from saved state (L10 fields). */
 data class AdState(
     val sessions: Int,
     val runsSinceInterstitial: Int,
     /** Epoch ms of the last interstitial, rewarded or app-open ad shown; 0 = never. */
     val lastFullScreenAdAtMs: Long,
-    /** Epoch ms of the last interstitial shown; 0 = never. */
-    val lastInterstitialAtMs: Long,
     val rewardedToday: Int,
     val rewardedDate: LocalDate?,
 )
@@ -53,7 +51,8 @@ class AdPolicy(private val clock: Clock) {
 
     /**
      * App open: cold start only, from session 3, while the splash is still showing, the ad loaded
-     * within 4 h, and no interstitial in the last 90 s. Never over onboarding.
+     * less than 4 h ago, and no full-screen ad in the last 90 s (kit decision: L6's "interstitial"
+     * check uses lastFullScreenAdAt, which is stricter). Never over onboarding.
      */
     fun canShowAppOpen(
         canRequestAds: Boolean,
@@ -69,7 +68,7 @@ class AdPolicy(private val clock: Clock) {
         state.sessions >= APP_OPEN_MIN_SESSION &&
         loadedAtMs != null &&
         sinceMs(loadedAtMs) < APP_OPEN_MAX_AGE_MS &&
-        sinceMs(state.lastInterstitialAtMs) >= FULL_SCREEN_GAP_MS
+        sinceMs(state.lastFullScreenAdAtMs) >= FULL_SCREEN_GAP_MS
 
     /** A new session: cold start, or back after ≥ 30 min in the background (CLAUDE.md · Ads). */
     fun isNewSession(backgroundedAtMs: Long?): Boolean =
