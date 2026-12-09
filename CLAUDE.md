@@ -50,7 +50,7 @@ Source of truth lives in `design/`. Read it before touching any screen.
 - DI: Hilt. Persistence: Room holds only the crickets ledger (amount, reason, timeMs). Earns and spends are ledger rows (earn: install +6, hunt_levels, hide, rewarded; spend: squint, unlock_speed, unlock_wallpaper), so a purchase is one atomic insert. Balance = SUM(amount), never below 0. Unlocked modes = HUNT + every unlock_* reason in the ledger. DataStore keeps L10 Progress without crickets and unlockedModes, plus Settings. Navigation: Navigation Compose with type-safe `@Serializable` routes. Predictive back enabled.
 - No magic numbers in UI: every dp, sp, colour, radius, duration comes from `ChameleonTheme` tokens.
 - Currency (crickets) is a ledger (amount, reason, timeMs). Balance = sum of the ledger, never stored separately. Write ledger + the thing bought in one transaction.
-- Every touch target ≥ 48 dp. Every icon-only button has a contentDescription. Layouts survive font scale 1.3× and a 320 dp-wide phone.
+- Every touch target ≥ 48 dp. The only exception: play-board tiles follow LOGIC L3 (tile + 3 dp each side, edge-to-edge grid, 41.75 dp at 8×8); every other touch target stays ≥ 48 dp. Every icon-only button has a contentDescription. Layouts survive font scale 1.3× and a 320 dp-wide phone.
 - Strings: never hard-code UI text in Kotlin. Plurals via `plurals.xml`.
 - Small commits, one screen or one concern each. Message starts with the screen ID or area, e.g. `06: memorize state`.
 

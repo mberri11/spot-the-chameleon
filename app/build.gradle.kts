@@ -124,6 +124,16 @@ android {
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
+
+    sourceSets {
+        getByName("test") {
+            // GoldenTest reads tools/ref/chameleon_golden.json in place (no copy): regenerating the
+            // golden after difficulty tuning is picked up with no second step. Domain tests read
+            // repo-root content/ the same way.
+            resources.srcDir(rootProject.file("tools/ref"))
+            resources.srcDir(rootProject.file("content"))
+        }
+    }
 }
 
 kotlin {
