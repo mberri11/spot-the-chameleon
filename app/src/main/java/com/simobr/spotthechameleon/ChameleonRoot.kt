@@ -1,15 +1,17 @@
 package com.simobr.spotthechameleon
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 
-/** App root. Empty until the design system (P02) and navigation shell (P05) land. */
+/** App root: the theme over the app background (Surface). Navigation and screens arrive in P05. */
 @Composable
 fun ChameleonRoot(modifier: Modifier = Modifier) {
-    MaterialTheme {
-        Surface(modifier = modifier.fillMaxSize()) {}
+    ChameleonTheme {
+        Box(modifier.fillMaxSize().background(ChameleonColors.Surface))
     }
 }

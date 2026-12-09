@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Window theme only. Compose theming (ChameleonTheme) arrives in P02, the splash in P05. -->
-    <style name="Theme.Chameleon" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Window theme after the splash. Compose draws everything else (ChameleonTheme). -->
+    <style name="Theme.Chameleon" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cham_surface</item>
+    </style>
+
+    <!-- 00 Icon + splash: SplashScreen API. Background = Jungle #1F7A4D, adaptive icon foreground
+         only (no icon background), as the 00 caption says. -->
+    <style name="Theme.Chameleon.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/cham_jungle</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Chameleon</item>
+    </style>
 </resources>
