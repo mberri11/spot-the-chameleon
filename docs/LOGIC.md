@@ -7,6 +7,10 @@
 - Field Guide needs 17 more species (content/species.json has TODO slots). Each fact must be checked against the IUCN Red List — that is studio-chat work, not Claude Code.
 - Every board ΔE is measured after 8-bit rounding; the golden file includes the 10 canvas fixtures from L4 and the reference reproduces all of them to 0.01.
 - Tongue overlay: the reveal draws art_tongue (226×90) BEHIND the species drawable; both 90 units tall, the species takes 182/226 of the width, left-aligned (art_tongue + art_pattern_bands reproduces art_mascot_tongue exactly). Built in P06.
+- Pressed state: only the primary button darkens when pressed; every other pressable only scales.
+- Pattern "none" uses the art_species_teal template.
+- Bark tile texture: corner radius 20 % and stroke 11 % of the tile come from the source HTML (it rendered the design PNGs).
+- Fonts are static TTFs in res/font; the TOKENS.md "downloadable" line is wrong.
 
 ## The LOGIC board, verbatim from the design
 ```
