@@ -1,0 +1,41 @@
+{
+  "_note": "Colours the Components board uses that are not in design/tokens.json. Each hex must appear verbatim in the design source (design/source/chameleon_design.html); tools/gen_tokens.py refuses to generate otherwise.",
+  "colors": [
+    {
+      "name": "disabled fill",
+      "hex": "#E3E7DA",
+      "use": "disabled button",
+      "source": "Components > Buttons 'disabled': background:#E3E7DA (text Ink 3)"
+    },
+    {
+      "name": "life empty",
+      "hex": "#9AA79D",
+      "use": "lost life: heart outline",
+      "source": "Components > HUD parts 'lives': third heart fill:none stroke:#9AA79D"
+    },
+    {
+      "name": "timer track",
+      "hex": "#DCE3D2",
+      "use": "timer bar track",
+      "source": "Components > HUD parts 'timer': background:#DCE3D2"
+    },
+    {
+      "name": "error toast fill",
+      "hex": "#FFE0EB",
+      "use": "wrong-tap toast background",
+      "source": "Components > HUD parts 'toast' (Not that one.): background:#FFE0EB"
+    },
+    {
+      "name": "error toast text",
+      "hex": "#8A1240",
+      "use": "wrong-tap toast text",
+      "source": "Components > HUD parts 'toast' (Not that one.): color:#8A1240"
+    },
+    {
+      "name": "squinted tile",
+      "hex": "#CFCABF",
+      "use": "tile greyed out by Squint",
+      "source": "Components > Tile states 'squinted (disabled)': Board tile bg '#CFCABF'"
+    }
+  ]
+}

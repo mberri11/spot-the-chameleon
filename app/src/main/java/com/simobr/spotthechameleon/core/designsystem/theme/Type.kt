@@ -1,0 +1,126 @@
+package com.simobr.spotthechameleon.core.designsystem.theme
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.unit.sp
+import com.simobr.spotthechameleon.R
+
+/** DynaPuff: display, headings, numbers. One static weight (600). */
+val DynaPuff = FontFamily(Font(R.font.dynapuff_semibold, FontWeight.SemiBold))
+
+/** Albert Sans: everything else. Static TTFs per weight; a missing weight would be synthesised silently. */
+val AlbertSans = FontFamily(
+    Font(R.font.albert_sans_regular, FontWeight.Normal),
+    Font(R.font.albert_sans_medium, FontWeight.Medium),
+    Font(R.font.albert_sans_semibold, FontWeight.SemiBold),
+    Font(R.font.albert_sans_bold, FontWeight.Bold),
+)
+
+/**
+ * A family plus its natural line height in em: (hhea ascender − descender) / unitsPerEm of the
+ * TTF. FontResolutionTest checks these numbers against the TTFs.
+ */
+enum class TypeFace(val family: FontFamily, val naturalEm: Float) {
+    /** DynaPuff SemiBold: hhea 965 / −235, unitsPerEm 1000 → 1.2 em. */
+    DynaPuff(com.simobr.spotthechameleon.core.designsystem.theme.DynaPuff, naturalEm = 1.2f),
+
+    /** Albert Sans (all four weights): hhea 950 / −250, unitsPerEm 1000 → 1.2 em. */
+    AlbertSans(com.simobr.spotthechameleon.core.designsystem.theme.AlbertSans, naturalEm = 1.2f),
+}
+
+/*
+ * Line heights, fixed once here (the studio's rule, measured in LineHeightTest):
+ * - Compose never draws a line shorter than the font's natural height unless the style asks for
+ *   Mode.Tight, so a token below the natural height gets Center + Trim.Both + Mode.Tight.
+ * - The default style trims a single line back to the natural height even when the token is
+ *   taller, so tokens at or above the natural height get Center + Trim.None: the CSS line box.
+ */
+
+/** Token line height below the font's natural height: Center, Trim.Both, Mode.Tight. */
+val TightLineHeight = LineHeightStyle(
+    alignment = LineHeightStyle.Alignment.Center,
+    trim = LineHeightStyle.Trim.Both,
+    mode = LineHeightStyle.Mode.Tight,
+)
+
+/** Token line height at or above the natural height: Center, no trim (CSS line box). */
+val TokenLineHeight = LineHeightStyle(
+    alignment = LineHeightStyle.Alignment.Center,
+    trim = LineHeightStyle.Trim.None,
+)
+
+/** True when [lineSp] is shorter than the natural line of [face] at [sizeSp]. */
+fun isBelowNatural(face: TypeFace, sizeSp: Float, lineSp: Float): Boolean = lineSp < sizeSp * face.naturalEm
+
+/** The line-height style for a token: tight only below the natural height. */
+fun lineHeightStyleFor(face: TypeFace, sizeSp: Float, lineSp: Float): LineHeightStyle =
+    if (isBelowNatural(face, sizeSp, lineSp)) TightLineHeight else TokenLineHeight
+
+/** TOKENS.md: "Numbers in timers and counters use tabular figures." */
+const val TABULAR_FIGURES = "tnum"
+
+fun chameleonTextStyle(
+    face: TypeFace,
+    sizeSp: Float,
+    weight: FontWeight,
+    lineSp: Float,
+    trackingSp: Float = 0f,
+    tabular: Boolean = false,
+): TextStyle = TextStyle(
+    fontFamily = face.family,
+    fontWeight = weight,
+    fontSize = sizeSp.sp,
+    lineHeight = lineSp.sp,
+    letterSpacing = trackingSp.sp,
+    fontFeatureSettings = if (tabular) TABULAR_FIGURES else null,
+    platformStyle = PlatformTextStyle(includeFontPadding = false),
+    lineHeightStyle = lineHeightStyleFor(face, sizeSp, lineSp),
+)
+
+/**
+ * Type scale, exactly from TOKENS.md (sp, weight, line, tracking), then the component text
+ * styles of the Components board (CSS font shorthand, e.g. "600 16px/20px" → 16 sp, line 20 sp).
+ */
+@Immutable
+data class ChameleonTypography(
+    // ---- Type scale (Tokens board) ----
+    /** display · DynaPuff 600 · 32/38 ("Run over"). */
+    val display: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 32f, FontWeight.SemiBold, 38f),
+    /** headline · DynaPuff 600 · 28/34 ("Parson's chameleon"). */
+    val headline: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 28f, FontWeight.SemiBold, 34f),
+    /** title · DynaPuff 600 · 20/26 ("Level 12"). */
+    val title: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 20f, FontWeight.SemiBold, 26f),
+    /** button · DynaPuff 600 · 20/24 +0.5 ("START HUNTING"). */
+    val button: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 20f, FontWeight.SemiBold, 24f, 0.5f),
+    /** label · Albert Sans 600 · 16/22 ("Today's Hide · Day 41"). */
+    val label: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 16f, FontWeight.SemiBold, 22f),
+    /** body · Albert Sans 400 · 15/22 ("Find it before time runs out."). */
+    val body: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Normal, 22f),
+    /** caption · Albert Sans 500 · 12/16 ("levels cleared"). */
+    val caption: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 12f, FontWeight.Medium, 16f),
+
+    // ---- Component text (Components board CSS) ----
+    /** Buttons (primary, reward, outline, tonal, disabled): 600 16px/20px. */
+    val buttonLabel: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 16f, FontWeight.SemiBold, 20f),
+    /** Text button "Home": 600 15px/20px. */
+    val textButton: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.SemiBold, 20f),
+    /** Mode chips "Hunt" / "Speed · 40": 600 14px/20px. */
+    val chip: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.SemiBold, 20f),
+    /** Toasts "Found in 4.2 s": 600 14px/20px. */
+    val toast: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.SemiBold, 20f),
+    /** Crickets chip count: 700 15px/20px, tabular figures (a counter). */
+    val cricketsCount: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Bold, 20f, tabular = true),
+) {
+    /** Every style by name, for the line-height and font-resolution tests. */
+    fun all(): Map<String, TextStyle> = linkedMapOf(
+        "display" to display, "headline" to headline, "title" to title, "button" to button,
+        "label" to label, "body" to body, "caption" to caption,
+        "buttonLabel" to buttonLabel, "textButton" to textButton, "chip" to chip, "toast" to toast,
+        "cricketsCount" to cricketsCount,
+    )
+}

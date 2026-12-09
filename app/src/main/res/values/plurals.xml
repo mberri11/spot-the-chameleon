@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- core/designsystem: accessibility text for HUD parts -->
+    <plurals name="ds_lives_left">
+        <item quantity="one">%1$d of %2$d lives left</item>
+        <item quantity="other">%1$d of %2$d lives left</item>
+    </plurals>
+    <plurals name="ds_crickets">
+        <item quantity="one">%1$d cricket</item>
+        <item quantity="other">%1$d crickets</item>
+    </plurals>
+</resources>

@@ -1,0 +1,10 @@
+{
+  "_note": "Chameleon drawing template (Components board): one drawable per pattern, drawn in the colours of one species from content/species.json. ChameleonArt swaps those three colours (body / accent / belly) for any species. tools/gen_tokens.py checks every colour really is in the drawable.",
+  "templates": [
+    { "name": "Bands",   "drawable": "art_pattern_bands",   "species": "panther" },
+    { "name": "Spots",   "drawable": "art_pattern_spots",   "species": "carpet" },
+    { "name": "Speckle", "drawable": "art_pattern_speckle", "species": "brookesia_micra" },
+    { "name": "None",    "drawable": "art_species_teal",    "species": "parsons" },
+    { "name": "Tongue",  "drawable": "art_mascot_tongue",   "species": "panther" }
+  ]
+}

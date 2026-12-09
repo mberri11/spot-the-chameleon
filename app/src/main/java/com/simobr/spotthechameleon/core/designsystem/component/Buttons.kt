@@ -1,0 +1,196 @@
+package com.simobr.spotthechameleon.core.designsystem.component
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import com.simobr.spotthechameleon.core.designsystem.modifier.focusRing
+import com.simobr.spotthechameleon.core.designsystem.modifier.focusedState
+import com.simobr.spotthechameleon.core.designsystem.modifier.pressScale
+import com.simobr.spotthechameleon.core.designsystem.modifier.pressedState
+import com.simobr.spotthechameleon.core.designsystem.modifier.solidFill
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
+
+/** Buttons on the Components board. Disabled is a state of any of them (`enabled = false`). */
+enum class ButtonStyle {
+    /** Jungle fill, white text ("Hunt again"). Pressed: Jungle dark. */
+    Primary,
+
+    /** Sun fill, ink text ("Watch a video · +10"). */
+    Reward,
+
+    /** 1.5 dp Jungle border, Jungle text ("Later"). */
+    Outline,
+
+    /** Leaf tint fill, ink text ("Equipped"). */
+    Tonal,
+}
+
+private class ButtonColors(val fill: Color, val pressedFill: Color, val content: Color, val border: Color?)
+
+private fun colorsFor(style: ButtonStyle, enabled: Boolean): ButtonColors = with(ChameleonColors) {
+    when {
+        // disabled: #E3E7DA fill, Ink 3 text, no border ("Unlock for 40").
+        !enabled -> ButtonColors(DisabledFill, DisabledFill, Ink3, null)
+        style == ButtonStyle.Primary -> ButtonColors(Jungle, JungleDark, Card, null)
+        // The board shows "+ darker fill" on pressed only for primary; the others keep their fill and scale.
+        style == ButtonStyle.Reward -> ButtonColors(Sun, Sun, Ink, null)
+        style == ButtonStyle.Outline -> ButtonColors(Color.Transparent, Color.Transparent, Jungle, Jungle)
+        else -> ButtonColors(LeafTint, LeafTint, Ink, null)
+    }
+}
+
+/**
+ * Pill button: min height 56, radius full, label 600 16/20, optional 22 dp icon 10 dp before it.
+ * States: default, pressed (scale .97 + darker fill), focused (3 dp ink ring, offset 2), disabled.
+ * [forcePressed] / [forceFocused] draw a state for the components sheet.
+ */
+@Composable
+fun ChameleonButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    style: ButtonStyle = ButtonStyle.Primary,
+    @DrawableRes icon: Int? = null,
+    enabled: Boolean = true,
+    forcePressed: Boolean = false,
+    forceFocused: Boolean = false,
+) {
+    val colors = colorsFor(style, enabled)
+    PillButton(
+        text = text,
+        textStyle = ChameleonTheme.type.buttonLabel,
+        onClick = onClick,
+        modifier = modifier,
+        colors = colors,
+        minHeight = ChameleonTheme.sizes.buttonMinHeight,
+        icon = icon,
+        iconSize = ChameleonTheme.sizes.buttonIcon,
+        iconFilled = false,
+        shadowY = ChameleonTheme.elevation.flat,
+        enabled = enabled,
+        forcePressed = forcePressed,
+        forceFocused = forceFocused,
+    )
+}
+
+/**
+ * Hero button "START HUNTING" (05): min height 64, Jungle, DynaPuff button style, filled 24 dp play
+ * icon, solid Jungle-dark shadow 2 dp down (no blur).
+ */
+@Composable
+fun HeroButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    @DrawableRes icon: Int? = null,
+    enabled: Boolean = true,
+    forcePressed: Boolean = false,
+    forceFocused: Boolean = false,
+) {
+    PillButton(
+        text = text,
+        textStyle = ChameleonTheme.type.button,
+        onClick = onClick,
+        modifier = modifier,
+        colors = colorsFor(ButtonStyle.Primary, enabled),
+        minHeight = ChameleonTheme.sizes.heroMinHeight,
+        icon = icon,
+        iconSize = ChameleonTheme.sizes.heroIcon,
+        iconFilled = true,
+        shadowY = if (enabled) ChameleonTheme.elevation.buttonShadow else ChameleonTheme.elevation.flat,
+        enabled = enabled,
+        forcePressed = forcePressed,
+        forceFocused = forceFocused,
+    )
+}
+
+@Composable
+private fun PillButton(
+    text: String,
+    textStyle: TextStyle,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    colors: ButtonColors,
+    minHeight: Dp,
+    @DrawableRes icon: Int?,
+    iconSize: Dp,
+    iconFilled: Boolean,
+    shadowY: Dp,
+    enabled: Boolean,
+    forcePressed: Boolean,
+    forceFocused: Boolean,
+) {
+    val shape = ChameleonTheme.shapes.full
+    val interaction = remember { MutableInteractionSource() }
+    val pressed = interaction.pressedState(forcePressed) && enabled
+    val focused = interaction.focusedState(forceFocused)
+    val border = colors.border
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .pressScale(pressed)
+            .focusRing(focused, shape)
+            .solidFill(shape, if (pressed) colors.pressedFill else colors.fill, shadowY, ChameleonColors.JungleDark)
+            .then(if (border != null) Modifier.border(ChameleonTheme.borders.outlineButton, border, shape) else Modifier)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                enabled = enabled,
+                role = Role.Button,
+                onClick = onClick,
+            )
+            .defaultMinSize(minHeight = minHeight)
+            .padding(horizontal = ChameleonTheme.sizes.buttonPaddingH),
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(ChameleonTheme.sizes.buttonGap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (icon != null) {
+                ChameleonIcon(icon, contentDescription = null, tint = colors.content, size = iconSize, filled = iconFilled)
+            }
+            Text(text = text, style = textStyle, color = colors.content, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+/** Text button "Home": 600 15/20 Jungle, min height 48. Press: scale .97. */
+@Composable
+fun ChameleonTextButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    forcePressed: Boolean = false,
+    forceFocused: Boolean = false,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed = interaction.pressedState(forcePressed)
+    val focused = interaction.focusedState(forceFocused)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .pressScale(pressed)
+            .focusRing(focused, ChameleonTheme.shapes.full)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .defaultMinSize(minWidth = ChameleonTheme.spacing.touchMin, minHeight = ChameleonTheme.sizes.textButtonMinHeight),
+    ) {
+        Text(text, style = ChameleonTheme.type.textButton, color = ChameleonColors.Jungle)
+    }
+}
