@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Debug components catalog only. Section names and sample copy from the Components board. -->
+    <string name="cat_buttons">BUTTONS</string>
+    <string name="cat_primary">primary</string>
+    <string name="cat_pressed">pressed</string>
+    <string name="cat_reward">reward</string>
+    <string name="cat_outline">outline</string>
+    <string name="cat_tonal">tonal</string>
+    <string name="cat_disabled">disabled</string>
+    <string name="cat_text">text</string>
+    <string name="cat_focused">focused</string>
+    <string name="cat_hero">hero (05)</string>
+    <string name="cat_with_icon">with icon (13)</string>
+    <string name="cat_hunt_again">Hunt again</string>
+    <string name="cat_watch_video">Watch a video · +10</string>
+    <string name="cat_second_chance">Second chance · watch a video</string>
+    <string name="cat_later">Later</string>
+    <string name="cat_equipped">Equipped</string>
+    <string name="cat_unlock_for_40">Unlock for 40</string>
+    <string name="cat_home">Home</string>
+    <string name="cat_start_hunting">START HUNTING</string>
+
+    <string name="cat_tile_states">TILE STATES · 3×3 SAMPLE</string>
+    <string name="cat_idle">idle</string>
+    <string name="cat_found">found</string>
+    <string name="cat_wrong">wrong + eye peek</string>
+    <string name="cat_squinted">squinted (disabled)</string>
+
+    <string name="cat_hud">HUD PARTS</string>
+    <string name="cat_lives">lives</string>
+    <string name="cat_timer">timer</string>
+    <string name="cat_timer_low">timer ≤ 3 s</string>
+    <string name="cat_crickets">crickets</string>
+    <string name="cat_toast">toast</string>
+    <string name="cat_chips">chips</string>
+    <string name="cat_found_in">Found in 4.2 s</string>
+    <string name="cat_not_that_one">Not that one. 2 lives left.</string>
+    <string name="cat_hunt">Hunt</string>
+    <string name="cat_speed_40">Speed · 40</string>
+
+    <string name="cat_habitats">HABITAT TEXTURES</string>
+    <string name="cat_leaf">Leaf · 1–8</string>
+    <string name="cat_bark">Bark · 9–16</string>
+    <string name="cat_blossom">Blossom · 17+</string>
+
+    <string name="cat_template">CHAMELEON · DRAWING TEMPLATE</string>
+    <string name="cat_bands">bands</string>
+    <string name="cat_spots">spots</string>
+    <string name="cat_speckle">speckle</string>
+    <string name="cat_silhouette">silhouette</string>
+    <string name="cat_none">none</string>
+    <string name="cat_tongue">tongue (reveal)</string>
+
+    <string name="cat_icons">UI ICONS · 24 dp, 2 dp STROKE, ROUND CAPS</string>
+    <string name="cat_launcher">ADAPTIVE ICON · 108 dp CANVAS</string>
+    <string name="cat_foreground">foreground</string>
+    <string name="cat_background">background</string>
+    <string name="cat_monochrome">monochrome</string>
+    <string name="cat_splash">splash mark</string>
+</resources>
