@@ -39,7 +39,7 @@ Source of truth lives in `design/`. Read it before touching any screen.
 2. Build it from design-system components only (`core/designsystem`). If a component is missing, add it there first.
 3. UI text goes to `res/values/strings.xml` (exact copy from the spec). Data text comes from `content/`.
 4. Add a Roborazzi screenshot test per frame; file name = the design frame name (e.g. `NN_frame-name`), 360×800 dp, 3× density, that frame's state.
-5. Run `./gradlew :app:recordRoborazziDebug` then `python tools/design_compare.py <ID>` and read `build/design-compare/<frame>.png`.
+5. Run `./gradlew :app:recordRoborazziDebug` then `python3 tools/design_compare.py <ID>` and read `build/design-compare/<frame>.png`.
 6. Report the differences you can see, as a list. Fix what you can, then report the rest.
 7. NEVER say a screen "matches", "looks identical", "pixel-perfect" or "verified". Only Simo approves, on a device.
 
@@ -47,7 +47,7 @@ Source of truth lives in `design/`. Read it before touching any screen.
 - Package by feature: `feature/<name>/{ui,state}` + shared `core/*` (`core/designsystem`, `core/domain`, `core/data`, `core/ads`, `core/audio`). A feature never imports another feature.
 - UI: stateless composables take `UiState` + lambdas. One `ViewModel` per screen, `StateFlow<UiState>`. No business logic in composables.
 - Domain logic is pure Kotlin in `core/domain`, unit-tested, no Android imports. Time comes from an injected `Clock`; randomness from an injected seed.
-- DI: Hilt. Persistence: DataStore Progress + Settings (exactly the L10 data classes). Navigation: Navigation Compose with type-safe `@Serializable` routes. Predictive back enabled.
+- DI: Hilt. Persistence: Room holds only the crickets ledger (amount, reason, timeMs). Earns and spends are ledger rows (earn: install +6, hunt_levels, hide, rewarded; spend: squint, unlock_speed, unlock_wallpaper), so a purchase is one atomic insert. Balance = SUM(amount), never below 0. Unlocked modes = HUNT + every unlock_* reason in the ledger. DataStore keeps L10 Progress without crickets and unlockedModes, plus Settings. Navigation: Navigation Compose with type-safe `@Serializable` routes. Predictive back enabled.
 - No magic numbers in UI: every dp, sp, colour, radius, duration comes from `ChameleonTheme` tokens.
 - Currency (crickets) is a ledger (amount, reason, timeMs). Balance = sum of the ledger, never stored separately. Write ledger + the thing bought in one transaction.
 - Every touch target ≥ 48 dp. Every icon-only button has a contentDescription. Layouts survive font scale 1.3× and a 320 dp-wide phone.
@@ -73,8 +73,8 @@ Source of truth lives in `design/`. Read it before touching any screen.
 - Build: `./gradlew :app:assembleDebug`
 - Unit tests (domain, golden, content validation): `./gradlew :app:testDebugUnitTest`
 - Screenshots: `./gradlew :app:recordRoborazziDebug` → `app/build/outputs/roborazzi/`
-- Compare to design: `python tools/design_compare.py [ID-prefix]` → `build/design-compare/`
-- Reference model: `python tools/ref/chameleon_ref.py` (prints golden JSON)
+- Compare to design: `python3 tools/design_compare.py [ID-prefix]` → `build/design-compare/`
+- Reference model: `python3 tools/ref/chameleon_ref.py` (prints golden JSON)
 - Release: `./gradlew :app:bundleRelease` (needs signing values in local.properties — ask Simo)
 
 ## Build plan

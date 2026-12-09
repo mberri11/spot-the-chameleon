@@ -11,7 +11,7 @@ Do:
 
 Verify:
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug ; echo EXIT=$?
-./gradlew :app:recordRoborazziDebug && python tools/design_compare.py 00
+./gradlew :app:recordRoborazziDebug && python3 tools/design_compare.py 00
 ls app/src/main/res/raw | wc -l   # expect: 12 files
 Simo checks on the phone: splash, back from every placeholder, every sound in the debug screen.
 Commit `phase/P05`. STOP.

@@ -2,7 +2,7 @@
 
 All audio is synthesized from code (`tools/sound/make_sounds.py`, numpy) — the studio owns every sample, no licences, no attribution.
 Files are in `design/android/raw/` (OGG Vorbis, 44.1 kHz mono). Copy them to `app/src/main/res/raw/` unchanged.
-Re-generate (deterministic): `python tools/sound/make_sounds.py chameleon design/android/raw`.
+Re-generate (deterministic): `python3 tools/sound/make_sounds.py chameleon design/android/raw`.
 
 ## Map (event → file)
 | File | When | Notes |

@@ -30,10 +30,12 @@
 | `tools/sound/` | Synth + recipes for every sound |
 
 ## How to start (Simo)
-1. New GitHub repo `spot-the-chameleon`. Android Studio → Empty Activity (Compose), package `com.simobr.spotthechameleon`, minSdk 26.
-2. Unzip this kit into the repo root: `CLAUDE.md`, `docs/`, `prompts/`, `content/`, `design/`, `tools/` sit next to `app/`.
-3. Add to `local.properties` yourself (never in a prompt): signing values later; AdMob app id + unit ids before P12/P13.
-4. Open Claude Code in the repo and paste `prompts/P01_*.md`. One phase at a time; verify on a device; then the next.
+1. Clone the `spot-the-chameleon` repo next to the other studio repos. The kit (`CLAUDE.md`, `docs/`, `prompts/`, `content/`, `design/`, `tools/`) is already in it.
+2. Phone with USB debugging on: `adb devices` must list it. It is the device for every gate.
+3. python3 + numpy: `sudo apt install -y python3-numpy` (for `tools/design_compare.py`, which also needs Pillow: `python3-pil`). Every tool is called with `python3`.
+4. Open Claude Code in the repo and paste `prompts/P01_*.md`: Claude Code builds the Gradle project (wrapper + `app/` module) there. Roborazzi renders every screen at 360×800 dp, 3× in the JVM, so design compare needs no device.
+5. Add to `local.properties` yourself (never in a prompt): signing values (`chameleon.storeFile/storePassword/keyAlias/keyPassword`) before release; AdMob app id + unit ids (`chameleon.admobAppId/bannerId/interstitialId/rewardedId/appOpenId/testDeviceIds`) before P12/P13.
+6. One phase at a time; verify on the phone; then the next.
 
 ## Kit notes
 - RNG: the board says SplittableRandom; the kit pins SplitMix64 (tools/ref/rng.py) because platform RNGs are not pinned across Android versions. Today's Hide seed = fnv1a64("hide-" + yyyymmdd).

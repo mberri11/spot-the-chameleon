@@ -7,7 +7,7 @@ Do:
 3. Gradle property `chameleon.useTestAds` (default true) → BuildConfig field. AdMob ids read from local.properties into BuildConfig with Google TEST ids as defaults.
 4. Gradle task `copyContent`: repo-root `content/` → `app/src/main/assets/content/`, runs before `mergeDebugAssets`/`mergeReleaseAssets`.
 5. Packages: `core/designsystem`, `core/domain`, `core/data`, `core/ads`, `core/audio`, `feature/` (empty). `@HiltAndroidApp` Application + one `MainActivity` (edge-to-edge, portrait).
-6. One Roborazzi test of an empty screen at 360×800 dp 3× named `_smoke`; confirm `python tools/design_compare.py 00` runs (it may report "no screenshot").
+6. One Roborazzi test of an empty screen at 360×800 dp 3× named `_smoke`; confirm `python3 tools/design_compare.py 00` runs (it may report "no screenshot").
 
 Verify (paste real output):
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug ; echo EXIT=$?
