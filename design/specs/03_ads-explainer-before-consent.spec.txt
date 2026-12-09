@@ -1,0 +1,42 @@
+# 03 Ads explainer – before consent
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,32 360x48] div
+    [0,80 360x180] div
+      [24,88 64x64] div bg=rgb(255, 200, 61) r=20px
+        [40,104 32x32] svg svg viewBox=0 0 24 24
+      [24,168 312x68] h3 font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="Free to play. Ads keep it that way."
+    [0,260 360x316] div
+      [24,260 312x44] div
+        [24,260 40x40] div bg=rgb(228, 243, 196) r=20px
+          [33,269 22x22] svg svg viewBox=0 0 24 24
+        [80,260 239x44] div
+          [80,260 239x22] div font="Albert Sans" 16px w600 lh22px lsnormal color=rgb(16, 38, 26) text="Never while you play"
+          [80,284 239x20] div font="Albert Sans" 14px w400 lh20px lsnormal color=rgb(63, 82, 70) text="No ad ever covers a board or a timer."
+      [24,324 312x64] div
+        [24,324 40x40] div bg=rgb(228, 243, 196) r=20px
+          [33,333 22x22] svg svg viewBox=0 0 24 24
+        [80,324 256x64] div
+          [80,324 256x22] div font="Albert Sans" 16px w600 lh22px lsnormal color=rgb(16, 38, 26) text="Videos only when you tap"
+          [80,348 256x40] div font="Albert Sans" 14px w400 lh20px lsnormal color=rgb(63, 82, 70) text="Watch one for crickets or a second chance. Up to 5 a day."
+      [24,408 312x64] div
+        [24,408 40x40] div bg=rgb(228, 243, 196) r=20px
+          [33,417 22x22] svg svg viewBox=0 0 24 24
+        [80,408 256x64] div
+          [80,408 256x22] div font="Albert Sans" 16px w600 lh22px lsnormal color=rgb(16, 38, 26) text="Sometimes one between runs"
+          [80,432 256x40] div font="Albert Sans" 14px w400 lh20px lsnormal color=rgb(63, 82, 70) text="At most after every 3rd run, never in your first session."
+      [24,492 312x84] div
+        [24,492 40x40] div bg=rgb(228, 243, 196) r=20px
+          [33,501 22x22] svg svg viewBox=0 0 24 24
+        [80,492 256x84] div
+          [80,492 256x22] div font="Albert Sans" 16px w600 lh22px lsnormal color=rgb(16, 38, 26) text="Your choice on data"
+          [80,516 256x60] div font="Albert Sans" 14px w400 lh20px lsnormal color=rgb(63, 82, 70) text="Next, Google asks how ads may use your data. You can change it any time in Settings."
+    [0,576 360x152] div
+    [0,728 360x48] div
+      [24,748 56x8] div
+        [24,748 8x8] div bg=rgb(196, 204, 191) r=4px
+        [40,748 8x8] div bg=rgb(196, 204, 191) r=4px
+        [56,748 24x8] div bg=rgb(31, 122, 77) r=4px
+      [225,728 111x48] div bg=rgb(31, 122, 77) r=24px font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(255, 255, 255) text="Continue"

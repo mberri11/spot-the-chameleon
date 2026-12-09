@@ -1,0 +1,529 @@
+# Spot the Chameleon — LOGIC (source of truth)
+
+## Kit decisions (made while building this kit — they override the board where they touch it)
+- RNG: the board says SplittableRandom; the kit pins SplitMix64 (tools/ref/rng.py) because platform RNGs are not pinned across Android versions. Today's Hide seed = fnv1a64("hide-" + yyyymmdd).
+- Level 12 (Chroma, 5.5) is still easy to see on the canvas. The curve is data: content/levels.json has channelScale (L/C/H). Tune on a real phone in the studio chat, regenerate golden, paste. Never tune inside Kotlin.
+- Field Guide needs 17 more species (content/species.json has TODO slots). Each fact must be checked against the IUCN Red List — that is studio-chat work, not Claude Code.
+- Every board ΔE is measured after 8-bit rounding; the golden file includes the 10 canvas fixtures from L4 and the reference reproduces all of them to 0.01.
+
+## The LOGIC board, verbatim from the design
+```
+LOGIC
+Rules, tables, state machines, data
+L1 · DIFFICULTY CURVE (HUNT)
+Blend = ΔE in OKLab × 100 between base and chameleon tile. Levels 1–20 are a fixed table; 21–25 drop 0.2 per level; 26+ drop 0.05 per level, floor 1.0. Tile = (328 − 6·(n−1)) ÷ n dp at 360 dp width.
+LVL
+GRID
+BLEND
+TIME
+CHANNEL
+HABITAT
+TILE dp
+1
+2×2
+24
+15 s
+L
+Leaf
+161.0
+2
+2×2
+20
+15 s
+L
+Leaf
+161.0
+3
+3×3
+17
+15 s
+L
+Leaf
+105.3
+4
+3×3
+15
+15 s
+L
+Leaf
+105.3
+5
+3×3
+13
+15 s
+L
+Leaf
+105.3
+6
+4×4
+11.5
+15 s
+L
+Leaf
+77.5
+7
+4×4
+10
+15 s
+L
+Leaf
+77.5
+8
+4×4
+9
+15 s
+L
+Leaf
+77.5
+9
+5×5
+8
+12 s
+L or C
+Bark
+60.8
+10
+5×5
+7
+12 s
+L or C
+Bark
+60.8
+11
+5×5
+6.2
+12 s
+L or C
+Bark
+60.8
+12
+5×5
+5.5
+12 s
+L or C
+Bark
+60.8
+13
+6×6
+5
+12 s
+L or C
+Bark
+49.7
+14
+6×6
+4.5
+12 s
+L or C
+Bark
+49.7
+15
+6×6
+4.1
+12 s
+L or C
+Bark
+49.7
+16
+6×6
+3.7
+12 s
+L or C
+Bark
+49.7
+17
+7×7
+3.4
+10 s
+L, C or H
+Blossom
+41.7
+18
+7×7
+3.1
+10 s
+L, C or H
+Blossom
+41.7
+19
+7×7
+2.8
+10 s
+L, C or H
+Blossom
+41.7
+20
+7×7
+2.6
+10 s
+L, C or H
+Blossom
+41.7
+21
+8×8
+2.4
+10 s
+L, C or H
+Blossom
+35.8
+22
+8×8
+2.2
+10 s
+L, C or H
+Blossom
+35.8
+23
+8×8
+2
+10 s
+L, C or H
+Blossom
+35.8
+24
+8×8
+1.8
+10 s
+L, C or H
+Blossom
+35.8
+25
+8×8
+1.6
+10 s
+L, C or H
+Blossom
+35.8
+26
+8×8
+1.4
+10 s
+L, C or H
+Blossom
+35.8
+27
+8×8
+1.35
+10 s
+L, C or H
+Blossom
+35.8
+28
+8×8
+1.3
+10 s
+L, C or H
+Blossom
+35.8
+29
+8×8
+1.25
+10 s
+L, C or H
+Blossom
+35.8
+30
+8×8
+1.2
+10 s
+L, C or H
+Blossom
+35.8
+31
+8×8
+1.15
+10 s
+L, C or H
+Blossom
+35.8
+32
+8×8
+1.1
+10 s
+L, C or H
+Blossom
+35.8
+33
+8×8
+1.05
+10 s
+L, C or H
+Blossom
+35.8
+34
+8×8
+1
+10 s
+L, C or H
+Blossom
+35.8
+35
+8×8
+1
+10 s
+L, C or H
+Blossom
+35.8
+Beyond 35: 8×8, 10 s, blend stays 1.0, all channels, Blossom. Level 26 onward is the endgame; the board never grows past 8×8.
+L2 · BOARD GENERATION
+base = OKLCh(L, C, h) per habitat:
+  Leaf    L 0.58–0.76  C 0.11–0.15  h 115–145
+  Bark    L 0.58–0.70  C 0.05–0.10  h 45–85
+  Blossom L 0.66–0.78  C 0.09–0.13  h 290–360, 0–30
+d = blend / 100
+channel L: odd = (L ± d, C, h)
+channel C: odd = (L, C ± d, h)
+channel H: odd = (L, C, h ± 2·asin(d / 2C))
+if odd out of sRGB gamut → flip the sign
+sc-camel-odd-index = rng.nextInt(n·n)
+verify: ΔE_OKLab(hex(base), hex(odd)) within ±0.15 of blend after 8-bit rounding, else re-roll base
+Texture and tile shape are identical on every tile, including the chameleon. Only fill colour differs.
+L3 · GRID GEOMETRY
+GRID
+TILE @ 360 dp
+TILE @ 320 dp
+2×2
+161.00
+141.00
+3×3
+105.33
+92.00
+4×4
+77.50
+67.50
+5×5
+60.80
+52.80
+6×6
+49.67
+43.00
+7×7
+41.71
+36.00
+8×8
+35.75
+30.75
+Gap 6 dp. Touch target = tile + 3 dp each side. Board = min(width, height-available) − 32 dp, always square.
+L4 · EXAMPLE BOARDS (EXACT VALUES USED ON THIS CANVAS)
+SCREEN
+LVL
+GRID
+BLEND
+CHANNEL
+DIRECTION
+HABITAT
+BASE
+CHAMELEON
+ΔE
+OKLAB (BASE / CHAMELEON)
+02 (swatch)
+1
+2×2
+24
+Lightness
+lighter
+Leaf
+#4D8C3E
+#96D987
+24.14
+L 0.579 · a -0.099 · b 0.083
+L 0.821 · a -0.100 · b 0.084
+01, 02
+3
+3×3
+17
+Lightness
+darker
+Leaf
+#83B755
+#51811A
+17.26
+L 0.721 · a -0.094 · b 0.104
+L 0.549 · a -0.093 · b 0.104
+06
+4
+3×3
+15
+Lightness
+lighter
+Leaf
+#759322
+#A2C358
+15.13
+L 0.619 · a -0.078 · b 0.116
+L 0.770 · a -0.078 · b 0.116
+10
+9
+5×5
+8
+Lightness
+darker
+Bark
+#AE8B63
+#95734B
+8.05
+L 0.660 · a 0.024 · b 0.065
+L 0.580 · a 0.024 · b 0.066
+07, 09, 02 (swatch)
+12
+5×5
+5.5
+Chroma
+less chroma
+Bark
+#AF784E
+#978172
+5.49
+L 0.620 · a 0.048 · b 0.076
+L 0.619 · a 0.019 · b 0.029
+12
+14
+6×6
+4.5
+Lightness
+lighter
+Bark
+#937D57
+#A18A64
+4.42
+L 0.601 · a 0.010 · b 0.059
+L 0.645 · a 0.010 · b 0.059
+17 (board 14 = level 16)
+16
+6×6
+3.7
+Chroma
+more chroma
+Bark
+#BD8C73
+#CE835C
+3.74
+L 0.681 · a 0.047 · b 0.052
+L 0.680 · a 0.072 · b 0.079
+11
+17
+7×7
+3.4
+Hue
+hue +
+Blossom
+#D67EA9
+#DD7D92
+3.49
+L 0.700 · a 0.118 · b -0.021
+L 0.700 · a 0.120 · b 0.014
+Store 1
+20
+7×7
+2.6
+Lightness
+darker
+Blossom
+#E39191
+#DA8989
+2.62
+L 0.740 · a 0.094 · b 0.034
+L 0.714 · a 0.094 · b 0.034
+08, Store 2, 02 (swatch)
+22
+8×8
+2.2
+Hue
+hue +
+Blossom
+#B593DC
+#C08FD3
+2.13
+L 0.721 · a 0.063 · b -0.090
+L 0.721 · a 0.079 · b -0.076
+ΔE is measured from the rounded hex values, so it is what a phone actually displays. Use these rows as unit-test fixtures for the generator.
+L5 · ECONOMY (CRICKETS)
+EARN
+Every 2 levels cleared in a Hunt run, floor(cleared ÷ 2)
++1 each
+Finish Today’s Hide (any score)
++10
+Rewarded video from the crickets sheet
++10
+SPEND
+Squint (once per board)
+3
+Unlock Speed mode
+40
+Unlock Wallpaper Hunt
+60
+New install starts with 6 crickets (two Squints). Balance never goes below 0; it is stored as Int in DataStore.
+Resolved contradiction 1. The brief listed the crickets-sheet video payout as both +5 and +10. This handoff uses +10 everywhere (21, 22, store copy).
+L6 · ADS
+Consent first. No ad request until UMP canRequestAds() is true (03 → 04).
+Rewarded. Crickets +10, or Second chance. Shared cap 5 per local day. Preload after each show.
+Interstitial. Only after 13 / 14 on Hunt again or Home. Needs: session ≥ 2, ≥ 3 runs since last, ≥ 90 s since any full-screen ad, no second chance this run.
+App open. Cold start from session 3, only if loaded within 4 h and splash is still showing; never after an interstitial in the last 90 s.
+Never during a board, Today’s Hide, onboarding, or any sheet.
+L7 · TODAY’S HIDE
+seed  = yyyymmdd of the local date (Int)
+rng   = SplittableRandom(seed)    // same on every device
+board b (1…20) uses Hunt level (b + 2)
+time  = 12 s every board, no lives
+score = boards found (0–20)
+reward = +10 crickets on finish or leave
+streak += 1 if yesterday played, else = 1
+species unlock at hides 3, 6, 9 … 36
+Resolved contradiction 2. The brief said Today’s Hide both updates and does not update “your eye”. Here it does not: “your eye” and best level come only from Hunt, so the daily stays a fair same-for-everyone score.
+L8 · RUN STATE MACHINE
+Dealing ──tiles in──▶ Playing
+Playing ──tap odd──▶ Revealing (1.1 s) ──▶ Dealing(level+1)
+Playing ──tap wrong──▶ lives−1 ─┬─ lives>0 ▶ Playing
+                                 └─ lives=0 ▶ Over
+Playing ──timeout──▶ lives−1, reveal ─┬─ ▶ Dealing(same level)
+                                       └─ ▶ Over
+Playing ──back/✕──▶ Paused ─┬─ Keep ▶ Playing
+                             └─ Leave ▶ Over
+Playing ──ON_PAUSE──▶ Paused (timer frozen)
+Over ──second chance reward──▶ Dealing(same, lives=1)
+Over ──Hunt again/Home──▶ [Interstitial?] ▶ target
+L9 · FIELD GUIDE DATA (DRAWN SPECIES)
+Panther chameleon · Furcifer pardalis
+Northern & eastern Madagascar · Up to 50 cm · Hunt · level 6
+body #2F9ED0 · accent #FF7A3D · belly #9FE0F0 · bands
+Veiled chameleon · Chamaeleo calyptratus
+Yemen & south-west Saudi Arabia · Up to 60 cm · Hunt · level 3
+body #47B04B · accent #F2C53D · belly #BFE58A · bands
+Jackson’s chameleon · Trioceros jacksonii
+Kenya & Tanzania · Up to 38 cm · Hunt · level 9
+body #2FB36E · accent #B8E05A · belly #CFF0A0 · none
+Carpet chameleon · Furcifer lateralis
+Madagascar · Up to 25 cm · Hunt · level 12
+body #7FAE4A · accent #F3E2A0 · belly #E9D27A · spots
+Flap-necked chameleon · Chamaeleo dilepis
+Sub-Saharan Africa · Up to 35 cm · Hunt · level 15
+body #6FB341 · accent #F5E07A · belly #CDE89A · none
+Parson’s chameleon · Calumma parsonii
+Eastern Madagascar · Up to 68 cm · Hunt · level 18
+body #3FA392 · accent #F0B43C · belly #A8DCCB · none
+Leaf chameleon · Brookesia micra
+Nosy Hara, Madagascar · Up to 3 cm · Today’s Hide · 3 hides
+body #9A7448 · accent #F08A3C · belly #C9A57A · speckle
+24 slots: 12 Hunt (every 3 levels), 12 Today’s Hide (every 3 hides). Remaining 17 species are drawn with the same template (body / accent / belly / pattern); facts must be checked against IUCN Red List before ship.
+L10 · SAVED STATE (DATASTORE / PROTO)
+data class Progress(
+  val bestLevel: Int = 0,
+  val bestEye: Float? = null,        // smallest blend found
+  val crickets: Int = 6,
+  val foundSpecies: Set<String> = emptySet(),
+  val equipped: String = "veiled",
+  val unlockedModes: Set<Mode> = setOf(Mode.HUNT),
+  val dailyLastDate: LocalDate? = null,
+  val dailyLastScore: Int? = null,
+  val dailyStreak: Int = 0,
+  val dailyTotal: Int = 0,
+  val rewardedToday: Int = 0,
+  val rewardedDate: LocalDate? = null,
+  val sessions: Int = 0,
+  val runsSinceInterstitial: Int = 0,
+  val lastFullScreenAdAt: Long = 0,
+  val onboarded: Boolean = false,
+)
+data class Settings(sound, haptics, cvdFriendly,
+  brightnessBoost: Boolean)
+```

@@ -1,0 +1,86 @@
+# 11 Timer low – last 3 s
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,0 360x800] div bg=rgb(246, 247, 238)
+      [0,32 360x56] div
+        [8,36 48x48] div
+          [20,48 24x24] svg svg viewBox=0 0 24 24
+        [56,39 192x42] div
+          [113,39 78x26] div font=DynaPuff 20px w600 lh26px lsnormal color=rgb(16, 38, 26) text="Level"
+            [173,40 18x24] span font=DynaPuff 20px w600 lh26px lsnormal color=rgb(16, 38, 26) text="17"
+          [124,65 56x16] div
+            [124,66 56x14] span font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Hunt · 7×7"
+        [248,48 104x24] div
+          [268,48 24x24] svg svg viewBox=0 0 24 24
+          [294,48 24x24] svg svg viewBox=0 0 24 24
+          [320,48 24x24] svg svg viewBox=0 0 24 24
+      [0,88 360x44] div
+        [20,96 20x20] svg svg viewBox=0 0 24 24
+        [52,101 228x10] div bg=rgb(220, 227, 210) r=5px
+          [52,101 55x10] div bg=rgb(255, 79, 139) r=5px
+        [292,96 48x20] div
+          [303,96 37x19] span font="Albert Sans" 16px w700 lh20px lsnormal color=rgb(194, 24, 91) text="2.4 s"
+      [0,132 360x360] div bg=rgb(233, 229, 218)
+        [16,148 328x328] div
+          [16,148 328x328] div
+            [16,148 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [64,148 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [111,148 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [159,148 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [207,148 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [255,148 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [302,148 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [16,196 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [64,196 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [111,196 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [159,196 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [207,196 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [255,196 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [302,196 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [16,243 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [64,243 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [111,243 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [159,243 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [207,243 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [255,243 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [302,243 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [16,291 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [64,291 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [111,291 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [159,291 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [207,291 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [255,291 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [302,291 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [16,339 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [64,339 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [111,339 42x42] div bg=rgb(221, 125, 146) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [159,339 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [207,339 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [255,339 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [302,339 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [16,387 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [64,387 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [111,387 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [159,387 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [207,387 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [255,387 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [302,387 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [16,434 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [64,434 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [111,434 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [159,434 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [207,434 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [255,434 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+            [302,434 42x42] div bg=rgb(214, 126, 169) bgimg=url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill r=46% 54% 42% 58% / 52% 44% 56% 48%
+      [0,492 360x64] div
+        [114,508 131x48] div font="Albert Sans" 15px w500 lh20px lsnormal color=rgb(63, 82, 70) text="Tap the chameleon"
+      [0,556 360x164] div
+      [0,720 360x56] div
+        [16,720 251x56] div bg=rgb(255, 255, 255) r=28px border=1px rgb(107, 122, 111)
+          [90,736 24x24] svg svg viewBox=0 0 24 24
+          [124,738 70x20] span font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Squint · 3"
+        [279,728 65x40] div bg=rgb(255, 200, 61) r=20px
+          [289,738 20x20] svg svg viewBox=0 0 24 24
+          [315,738 15x20] span font="Albert Sans" 15px w700 lh20px lsnormal color=rgb(16, 38, 26) text="14"

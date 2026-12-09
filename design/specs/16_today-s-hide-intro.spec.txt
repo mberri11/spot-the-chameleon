@@ -1,0 +1,38 @@
+# 16 Today’s Hide – intro
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,32 360x56] div
+      [8,36 48x48] div
+        [20,48 24x24] svg svg viewBox=0 0 24 24
+      [56,47 126x26] div font=DynaPuff 20px w600 lh26px lsnormal color=rgb(16, 38, 26) text="Today’s Hide"
+    [16,96 328x140] div bg=rgb(255, 200, 61) r=28px
+      [36,120 288x16] div font="Albert Sans" 12px w700 lh16px ls0.6px color=rgb(16, 38, 26) text="DAY 41 · SUNDAY 29 NOVEMBER"
+      [36,144 288x68] h3 font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="Same 20 boards for everyone today."
+    [0,236 360x202] div
+      [24,260 312x40] div
+        [24,260 40x40] div bg=rgb(228, 243, 196) r=20px font="Albert Sans" 15px w700 lh20px lsnormal color=rgb(31, 122, 77) text="20"
+        [78,270 240x21] div font="Albert Sans" 15px w400 lh21px lsnormal color=rgb(16, 38, 26) text="boards, from easy to near-invisible"
+      [24,316 312x40] div
+        [24,316 40x40] div bg=rgb(228, 243, 196) r=20px
+          [33,325 22x22] svg svg viewBox=0 0 24 24
+        [78,326 245x21] div font="Albert Sans" 15px w400 lh21px lsnormal color=rgb(16, 38, 26) text="12 seconds each, one tap per board"
+      [24,372 312x42] div
+        [24,373 40x40] div bg=rgb(228, 243, 196) r=20px
+          [33,382 22x22] svg svg viewBox=0 0 24 24
+        [78,372 258x42] div font="Albert Sans" 15px w400 lh21px lsnormal color=rgb(16, 38, 26) text="+10 crickets for finishing, one try a day"
+    [0,438 360x20] div
+      [24,438 98x20] div font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Streak: 5 days"
+      [132,441 122x14] div
+        [132,441 14x14] div bg=rgb(196, 204, 191) r=7px
+        [150,441 14x14] div bg=rgb(31, 122, 77) r=7px
+        [168,441 14x14] div bg=rgb(31, 122, 77) r=7px
+        [186,441 14x14] div bg=rgb(31, 122, 77) r=7px
+        [204,441 14x14] div bg=rgb(31, 122, 77) r=7px
+        [222,441 14x14] div bg=rgb(31, 122, 77) r=7px
+        [240,441 14x14] div bg=rgb(255, 200, 61) r=7px
+    [0,458 360x254] div
+    [0,712 360x64] div
+      [16,712 328x64] div bg=rgb(31, 122, 77) r=32px shadow=rgb(21, 92, 57) 0px 2px 0px 0px font=DynaPuff 20px w600 lh24px ls0.5px color=rgb(255, 255, 255) text="START TODAY’S HIDE"
+        [60,732 24x24] svg svg viewBox=0 0 24 24

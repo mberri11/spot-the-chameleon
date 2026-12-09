@@ -1,0 +1,23 @@
+# 22 Locked mode – sheet
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(31, 122, 77) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div bg=rgba(16, 38, 26, 0.55)
+  [0,386 360x414] div bg=rgb(255, 255, 255) r=28px 28px 0px 0px
+    [164,398 32x4] div bg=rgb(154, 167, 157) r=2px
+    [0,402 360x172] div
+      [24,422 56x56] div bg=rgb(228, 243, 196) r=18px
+        [37,435 30x30] svg svg viewBox=0 0 24 24
+      [24,488 312x32] h3 font=DynaPuff 26px w600 lh32px lsnormal color=rgb(16, 38, 26) text="Speed"
+      [24,530 312x44] p font="Albert Sans" 15px w400 lh22px lsnormal color=rgb(16, 38, 26) text="One minute on the clock. Find as many as you can. No lives."
+    [24,594 312x36] div
+      [24,594 312x20] div
+        [24,594 108x20] span font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(16, 38, 26) text="14 of 40 crickets"
+        [281,594 55x20] span font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(63, 82, 70) text="26 to go"
+      [24,622 312x8] div bg=rgb(227, 231, 218) r=4px
+        [24,622 109x8] div bg=rgb(255, 200, 61) r=4px
+    [0,630 360x146] div
+      [16,654 328x56] div bg=rgb(227, 231, 218) r=28px font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(90, 107, 95) text="Unlock for 40"
+        [115,672 20x20] svg svg viewBox=0 0 24 24
+      [16,720 328x56] div bg=rgb(255, 200, 61) r=28px font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Watch a video · +10"
+        [92,737 22x22] svg svg viewBox=0 0 24 24

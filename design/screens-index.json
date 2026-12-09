@@ -1,0 +1,137 @@
+[
+ {
+  "file": "00_icon-splash-launch.png",
+  "id": "00",
+  "label": "00 00 Icon + splash – launch"
+ },
+ {
+  "file": "01_onboarding-find-it.png",
+  "id": "01",
+  "label": "01 01 Onboarding – find it"
+ },
+ {
+  "file": "02_tutorial-reveal-it-gets-harder.png",
+  "id": "02",
+  "label": "02 02 Tutorial – reveal, it gets harder"
+ },
+ {
+  "file": "03_ads-explainer-before-consent.png",
+  "id": "03",
+  "label": "03 03 Ads explainer – before consent"
+ },
+ {
+  "file": "04_ump-consent-google-form-over-explainer.png",
+  "id": "04",
+  "label": "04 04 UMP consent – Google form over explainer"
+ },
+ {
+  "file": "05_home-daily-not-done.png",
+  "id": "05",
+  "label": "05 05 Home – daily not done"
+ },
+ {
+  "file": "06_play-level-4-start-of-board.png",
+  "id": "06",
+  "label": "06 06 Play – level 4, start of board"
+ },
+ {
+  "file": "07_play-level-12-mid-run.png",
+  "id": "07",
+  "label": "07 07 Play – level 12, mid-run"
+ },
+ {
+  "file": "08_play-level-22-8-8-max-grid.png",
+  "id": "08",
+  "label": "08 08 Play – level 22, 8×8 max grid"
+ },
+ {
+  "file": "09_reveal-found-it.png",
+  "id": "09",
+  "label": "09 09 Reveal – found it"
+ },
+ {
+  "file": "10_wrong-tap-lose-a-life.png",
+  "id": "10",
+  "label": "10 10 Wrong tap – lose a life"
+ },
+ {
+  "file": "11_timer-low-last-3-s.png",
+  "id": "11",
+  "label": "11 11 Timer low – last 3 s"
+ },
+ {
+  "file": "12_squint-power-up-active.png",
+  "id": "12",
+  "label": "12 12 Squint power-up – active"
+ },
+ {
+  "file": "13_run-over.png",
+  "id": "13",
+  "label": "13 13 Run over"
+ },
+ {
+  "file": "13b_interstitial-between-runs.png",
+  "id": "13b",
+  "label": "13b 13b Interstitial – between runs"
+ },
+ {
+  "file": "14_run-over-new-best.png",
+  "id": "14",
+  "label": "14 14 Run over – new best"
+ },
+ {
+  "file": "15_new-species-found-sheet.png",
+  "id": "15",
+  "label": "15 15 New species found – sheet"
+ },
+ {
+  "file": "16_today-s-hide-intro.png",
+  "id": "16",
+  "label": "16 16 Today’s Hide – intro"
+ },
+ {
+  "file": "17_today-s-hide-board-14-of-20.png",
+  "id": "17",
+  "label": "17 17 Today’s Hide – board 14 of 20"
+ },
+ {
+  "file": "18_today-s-hide-result.png",
+  "id": "18",
+  "label": "18 18 Today’s Hide – result"
+ },
+ {
+  "file": "19_field-guide-collection.png",
+  "id": "19",
+  "label": "19 19 Field Guide – collection"
+ },
+ {
+  "file": "20_species-detail-equipped.png",
+  "id": "20",
+  "label": "20 20 Species detail – equipped"
+ },
+ {
+  "file": "21_crickets-sheet.png",
+  "id": "21",
+  "label": "21 21 Crickets – sheet"
+ },
+ {
+  "file": "22_locked-mode-sheet.png",
+  "id": "22",
+  "label": "22 22 Locked mode – sheet"
+ },
+ {
+  "file": "23_settings.png",
+  "id": "23",
+  "label": "23 23 Settings"
+ },
+ {
+  "file": "24_home-screen-widget-2-2-and-4-2.png",
+  "id": "24",
+  "label": "24 24 Home-screen widget – 2×2 and 4×2"
+ },
+ {
+  "file": "25_edge-no-video-available.png",
+  "id": "25",
+  "label": "25 25 Edge – no video available"
+ }
+]

@@ -1,0 +1,80 @@
+# 23 Settings
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,0 360x92] div
+      [20,32 320x56] div font=DynaPuff 24px w600 lh30px lsnormal color=rgb(16, 38, 26) text="Settings"
+    [0,92 360x620] div
+      [16,92 328x323] div bg=rgb(255, 255, 255) r=20px
+        [16,92 328x80] div
+          [32,121 22x22] svg svg viewBox=0 0 24 24
+          [68,114 194x36] div
+            [68,114 194x20] div
+              [68,115 43x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Sound"
+            [68,134 194x16] div
+              [68,135 186x14] span font="Albert Sans" 12px w400 lh16px lsnormal color=rgb(63, 82, 70) text="Pops, chirps and jungle ambience"
+          [276,116 52x32] div bg=rgb(31, 122, 77) r=16px
+            [300,120 24x24] div bg=rgb(255, 255, 255) r=50%
+        [16,172 328x81] div border=1px rgb(227, 231, 218)
+          [32,202 22x22] svg svg viewBox=0 0 24 24
+          [68,195 194x36] div
+            [68,195 194x20] div
+              [68,196 53x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Haptics"
+            [68,215 194x16] div
+              [68,216 124x14] span font="Albert Sans" 12px w400 lh16px lsnormal color=rgb(63, 82, 70) text="Buzz on taps and finds"
+          [276,197 52x32] div bg=rgb(31, 122, 77) r=16px
+            [300,201 24x24] div bg=rgb(255, 255, 255) r=50%
+        [16,253 328x81] div border=1px rgb(227, 231, 218)
+          [32,283 22x22] svg svg viewBox=0 0 24 24
+          [68,276 194x36] div
+            [68,276 194x20] div
+              [68,277 152x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Colour-vision friendly"
+            [68,296 194x16] div
+              [68,297 123x14] span font="Albert Sans" 12px w400 lh16px lsnormal color=rgb(63, 82, 70) text="Lightness-only boards"
+          [276,278 52x32] div bg=rgb(227, 231, 218) r=16px border=2px rgb(107, 122, 111)
+            [282,286 16x16] div bg=rgb(107, 122, 111) r=50%
+        [16,334 328x81] div border=1px rgb(227, 231, 218)
+          [32,364 22x22] svg svg viewBox=0 0 24 24
+          [68,357 194x36] div
+            [68,357 194x20] div
+              [68,358 117x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Brightness boost"
+            [68,377 194x16] div
+              [68,378 161x14] span font="Albert Sans" 12px w400 lh16px lsnormal color=rgb(63, 82, 70) text="Full brightness while you play"
+          [276,359 52x32] div bg=rgb(227, 231, 218) r=16px border=2px rgb(107, 122, 111)
+            [282,367 16x16] div bg=rgb(107, 122, 111) r=50%
+      [16,431 328x227] div bg=rgb(255, 255, 255) r=20px
+        [16,431 328x56] div
+          [32,448 22x22] svg svg viewBox=0 0 24 24
+          [68,449 228x20] div
+            [68,450 125x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Privacy & consent"
+          [310,450 18x18] svg svg viewBox=0 0 24 24
+        [16,487 328x57] div border=1px rgb(227, 231, 218)
+          [32,505 22x22] svg svg viewBox=0 0 24 24
+          [68,506 228x20] div
+            [68,507 98x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Privacy policy"
+          [310,507 18x18] svg svg viewBox=0 0 24 24
+        [16,544 328x57] div border=1px rgb(227, 231, 218)
+          [32,562 22x22] svg svg viewBox=0 0 24 24
+          [68,563 228x20] div
+            [68,564 42x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="About"
+          [310,564 18x18] svg svg viewBox=0 0 24 24
+        [16,601 328x57] div border=1px rgb(227, 231, 218)
+          [32,619 22x22] svg svg viewBox=0 0 24 24
+          [68,620 228x20] div
+            [68,621 104x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(179, 38, 30) text="Reset progress"
+          [310,621 18x18] svg svg viewBox=0 0 24 24
+      [16,674 328x16] div font="Albert Sans" 12px w400 lh16px lsnormal color=rgb(63, 82, 70) text="Version 1.0.0"
+    [0,712 360x88] div bg=rgb(233, 238, 220)
+      [0,724 120x52] div
+        [28,724 64x32] div r=16px
+          [48,728 24x24] svg svg viewBox=0 0 24 24
+        [47,760 26x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Hunt"
+      [120,724 120x52] div
+        [148,724 64x32] div r=16px
+          [168,728 24x24] svg svg viewBox=0 0 24 24
+        [148,760 64x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Field Guide"
+      [240,724 120x52] div
+        [268,724 64x32] div bg=rgb(167, 217, 74) r=16px
+          [288,728 24x24] svg svg viewBox=0 0 24 24
+        [277,760 46x16] div font="Albert Sans" 12px w700 lh16px lsnormal color=rgb(16, 38, 26) text="Settings"

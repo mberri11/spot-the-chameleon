@@ -1,0 +1,31 @@
+# 13 Run over
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,32 360x48] div
+      [304,32 48x48] div
+        [316,44 24x24] svg svg viewBox=0 0 24 24
+    [0,80 360x164] div
+      [80,80 200x80] div
+        [80,80 200x80] svg svg viewBox=14 26 226 90
+      [108,176 144x38] h3 font=DynaPuff 32px w600 lh38px lsnormal color=rgb(16, 38, 26) text="Run over"
+      [98,222 164x22] div font="Albert Sans" 16px w500 lh22px lsnormal color=rgb(63, 82, 70) text="It got away on level 17."
+    [0,244 360x104] div
+      [16,268 104x80] div bg=rgb(255, 255, 255) r=20px
+        [54,282 27x34] div font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="16"
+        [30,318 75x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="levels cleared"
+      [128,268 104x80] div bg=rgb(255, 255, 255) r=20px
+        [162,282 37x34] div font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="3.7"
+        [156,318 47x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="your eye"
+      [240,268 104x80] div bg=rgb(255, 243, 204) r=20px
+        [276,282 32x34] div font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="+8"
+        [270,318 44x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="crickets"
+    [0,348 360x30] div font="Albert Sans" 13px w400 lh18px lsnormal color=rgb(63, 82, 70) text="Your best: level 19 · eye 2.8"
+    [0,378 360x218] div
+    [0,596 360x180] div
+      [16,596 328x56] div bg=rgb(255, 200, 61) r=28px font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Second chance · watch a video"
+        [50,613 22x22] svg svg viewBox=0 0 24 24
+      [16,662 328x56] div bg=rgb(31, 122, 77) r=28px font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(255, 255, 255) text="Hunt again"
+        [124,679 22x22] svg svg viewBox=0 0 24 24
+      [16,728 328x48] div font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(31, 122, 77) text="Home"

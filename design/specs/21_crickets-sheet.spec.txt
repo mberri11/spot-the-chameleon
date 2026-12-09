@@ -1,0 +1,28 @@
+# 21 Crickets – sheet
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(31, 122, 77) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div bg=rgba(16, 38, 26, 0.55)
+  [0,390 360x410] div bg=rgb(255, 255, 255) r=28px 28px 0px 0px
+    [164,402 32x4] div bg=rgb(154, 167, 157) r=2px
+    [0,406 360x78] div
+      [24,427 56x56] div bg=rgb(255, 200, 61) r=18px
+        [37,440 30x30] svg svg viewBox=0 0 24 24
+      [94,426 51x58] div
+        [94,426 51x38] div font=DynaPuff 32px w600 lh38px lsnormal color=rgb(16, 38, 26) text="14"
+        [94,464 51x20] div font="Albert Sans" 14px w500 lh20px lsnormal color=rgb(63, 82, 70) text="crickets"
+    [24,496 312x44] p font="Albert Sans" 15px w400 lh22px lsnormal color=rgb(16, 38, 26) text="Spend them on Squint (3) and on new modes."
+    [16,560 328x116] div bg=rgb(255, 243, 204) r=20px
+      [32,576 296x24] div
+        [32,576 24x24] svg svg viewBox=0 0 24 24
+        [68,577 223x22] div font="Albert Sans" 16px w600 lh22px lsnormal color=rgb(16, 38, 26) text="Watch a video"
+        [303,577 25x22] div font="Albert Sans" 16px w700 lh22px lsnormal color=rgb(16, 38, 26) text="+10"
+      [32,612 296x48] div bg=rgb(16, 38, 26) r=24px font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(255, 255, 255) text="Watch · 3 of 5 left today"
+    [0,676 360x100] div
+      [24,696 312x16] div font="Albert Sans" 12px w700 lh16px ls0.6px color=rgb(63, 82, 70) text="ALSO EARN"
+      [24,724 312x20] div
+        [24,724 206x20] span font="Albert Sans" 15px w500 lh20px lsnormal color=rgb(16, 38, 26) text="Every 2 levels cleared in a run"
+        [322,724 14x20] b font="Albert Sans" 15px w700 lh20px lsnormal color=rgb(16, 38, 26) text="+1"
+      [24,756 312x20] div
+        [24,756 134x20] span font="Albert Sans" 15px w500 lh20px lsnormal color=rgb(16, 38, 26) text="Finish Today’s Hide"
+        [312,756 24x20] b font="Albert Sans" 15px w700 lh20px lsnormal color=rgb(16, 38, 26) text="+10"

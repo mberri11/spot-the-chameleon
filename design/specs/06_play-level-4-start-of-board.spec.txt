@@ -1,0 +1,46 @@
+# 06 Play – level 4, start of board
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,0 360x800] div bg=rgb(246, 247, 238)
+      [0,32 360x56] div
+        [8,36 48x48] div
+          [20,48 24x24] svg svg viewBox=0 0 24 24
+        [56,39 192x42] div
+          [116,39 72x26] div font=DynaPuff 20px w600 lh26px lsnormal color=rgb(16, 38, 26) text="Level"
+            [176,40 12x24] span font=DynaPuff 20px w600 lh26px lsnormal color=rgb(16, 38, 26) text="4"
+          [124,65 57x16] div
+            [124,66 57x14] span font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Hunt · 3×3"
+        [248,48 104x24] div
+          [268,48 24x24] svg svg viewBox=0 0 24 24
+          [294,48 24x24] svg svg viewBox=0 0 24 24
+          [320,48 24x24] svg svg viewBox=0 0 24 24
+      [0,88 360x44] div
+        [20,96 20x20] svg svg viewBox=0 0 24 24
+        [52,101 228x10] div bg=rgb(220, 227, 210) r=5px
+          [52,101 228x10] div bg=rgb(31, 122, 77) r=5px
+        [292,96 48x20] div
+          [298,96 42x19] span font="Albert Sans" 16px w700 lh20px lsnormal color=rgb(16, 38, 26) text="15.0 s"
+      [0,132 360x360] div bg=rgb(233, 229, 218)
+        [16,148 328x328] div
+          [16,148 328x328] div
+            [16,148 105x105] div bg=rgb(117, 147, 34) r=23.2px
+            [127,148 105x105] div bg=rgb(117, 147, 34) r=23.2px
+            [239,148 105x105] div bg=rgb(162, 195, 88) r=23.2px
+            [16,259 105x105] div bg=rgb(117, 147, 34) r=23.2px
+            [127,259 105x105] div bg=rgb(117, 147, 34) r=23.2px
+            [239,259 105x105] div bg=rgb(117, 147, 34) r=23.2px
+            [16,371 105x105] div bg=rgb(117, 147, 34) r=23.2px
+            [127,371 105x105] div bg=rgb(117, 147, 34) r=23.2px
+            [239,371 105x105] div bg=rgb(117, 147, 34) r=23.2px
+      [0,492 360x64] div
+        [114,508 131x48] div font="Albert Sans" 15px w500 lh20px lsnormal color=rgb(63, 82, 70) text="Tap the chameleon"
+      [0,556 360x164] div
+      [0,720 360x56] div
+        [16,720 251x56] div bg=rgb(255, 255, 255) r=28px border=1px rgb(107, 122, 111)
+          [90,736 24x24] svg svg viewBox=0 0 24 24
+          [124,738 70x20] span font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Squint · 3"
+        [279,728 65x40] div bg=rgb(255, 200, 61) r=20px
+          [289,738 20x20] svg svg viewBox=0 0 24 24
+          [315,738 15x20] span font="Albert Sans" 15px w700 lh20px lsnormal color=rgb(16, 38, 26) text="14"

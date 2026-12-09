@@ -1,0 +1,37 @@
+# 20 Species detail – equipped
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,0 360x243] div bg=rgb(217, 238, 247) r=0px 0px 28px 28px
+      [0,32 360x56] div
+        [8,36 48x48] div
+          [20,48 24x24] svg svg viewBox=0 0 24 24
+      [0,88 360x127] div
+        [35,104 290x111] div
+          [35,104 290x111] svg svg viewBox=-4 26 250 96
+    [0,243 360x84] div
+      [24,267 312x34] h3 font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="Panther chameleon"
+      [24,307 312x20] div font="Albert Sans" 15px w400 lh20px lsnormal color=rgb(63, 82, 70) text="Furcifer pardalis"
+    [0,327 360x216] div
+      [16,347 328x60] div bg=rgb(255, 255, 255) r=16px
+        [32,366 22x22] svg svg viewBox=0 0 24 24
+        [68,359 220x36] div
+          [68,359 220x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Lives in"
+          [68,375 220x20] div
+            [68,376 220x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Northern & eastern Madagascar"
+      [16,415 328x60] div bg=rgb(255, 255, 255) r=16px
+        [32,434 22x22] svg svg viewBox=0 0 24 24
+        [68,427 87x36] div
+          [68,427 87x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Size"
+          [68,443 87x20] div
+            [68,444 87x18] span font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Up to 50 cm"
+      [16,483 328x60] div bg=rgb(255, 255, 255) r=16px
+        [32,502 22x22] svg svg viewBox=0 0 24 24
+        [68,495 110x36] div
+          [68,495 110x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Found"
+          [68,511 110x20] div font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Reached level 6"
+    [0,543 360x177] div
+    [0,720 360x56] div
+      [16,720 328x56] div bg=rgb(228, 243, 196) r=28px font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Equipped"
+        [129,737 22x22] svg svg viewBox=0 0 24 24

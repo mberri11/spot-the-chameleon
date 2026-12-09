@@ -1,0 +1,370 @@
+{
+ "version": 1,
+ "rule": "24 slots: 12 Hunt (every 3 levels), 12 Today's Hide (every 3 hides). Every fact checked against the IUCN Red List before ship (factsChecked = true). Patterns: bands | spots | speckle | none.",
+ "species": [
+  {
+   "id": "panther",
+   "name": "Panther chameleon",
+   "latin": "Furcifer pardalis",
+   "range": "Northern & eastern Madagascar",
+   "size": "Up to 50 cm",
+   "unlock": {
+    "by": "hunt",
+    "at": 6
+   },
+   "colors": {
+    "body": "#2F9ED0",
+    "accent": "#FF7A3D",
+    "belly": "#9FE0F0"
+   },
+   "pattern": "bands",
+   "factsChecked": false
+  },
+  {
+   "id": "veiled",
+   "name": "Veiled chameleon",
+   "latin": "Chamaeleo calyptratus",
+   "range": "Yemen & south-west Saudi Arabia",
+   "size": "Up to 60 cm",
+   "unlock": {
+    "by": "hunt",
+    "at": 3
+   },
+   "colors": {
+    "body": "#47B04B",
+    "accent": "#F2C53D",
+    "belly": "#BFE58A"
+   },
+   "pattern": "bands",
+   "factsChecked": false
+  },
+  {
+   "id": "jacksons",
+   "name": "Jackson’s chameleon",
+   "latin": "Trioceros jacksonii",
+   "range": "Kenya & Tanzania",
+   "size": "Up to 38 cm",
+   "unlock": {
+    "by": "hunt",
+    "at": 9
+   },
+   "colors": {
+    "body": "#2FB36E",
+    "accent": "#B8E05A",
+    "belly": "#CFF0A0"
+   },
+   "pattern": "none",
+   "factsChecked": false
+  },
+  {
+   "id": "carpet",
+   "name": "Carpet chameleon",
+   "latin": "Furcifer lateralis",
+   "range": "Madagascar",
+   "size": "Up to 25 cm",
+   "unlock": {
+    "by": "hunt",
+    "at": 12
+   },
+   "colors": {
+    "body": "#7FAE4A",
+    "accent": "#F3E2A0",
+    "belly": "#E9D27A"
+   },
+   "pattern": "spots",
+   "factsChecked": false
+  },
+  {
+   "id": "flap_necked",
+   "name": "Flap-necked chameleon",
+   "latin": "Chamaeleo dilepis",
+   "range": "Sub-Saharan Africa",
+   "size": "Up to 35 cm",
+   "unlock": {
+    "by": "hunt",
+    "at": 15
+   },
+   "colors": {
+    "body": "#6FB341",
+    "accent": "#F5E07A",
+    "belly": "#CDE89A"
+   },
+   "pattern": "none",
+   "factsChecked": false
+  },
+  {
+   "id": "parsons",
+   "name": "Parson’s chameleon",
+   "latin": "Calumma parsonii",
+   "range": "Eastern Madagascar",
+   "size": "Up to 68 cm",
+   "unlock": {
+    "by": "hunt",
+    "at": 18
+   },
+   "colors": {
+    "body": "#3FA392",
+    "accent": "#F0B43C",
+    "belly": "#A8DCCB"
+   },
+   "pattern": "none",
+   "factsChecked": false
+  },
+  {
+   "id": "brookesia_micra",
+   "name": "Leaf chameleon",
+   "latin": "Brookesia micra",
+   "range": "Nosy Hara, Madagascar",
+   "size": "Up to 3 cm",
+   "unlock": {
+    "by": "hide",
+    "at": 3
+   },
+   "colors": {
+    "body": "#9A7448",
+    "accent": "#F08A3C",
+    "belly": "#C9A57A"
+   },
+   "pattern": "speckle",
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hunt_21",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hunt",
+    "at": 21
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hunt_24",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hunt",
+    "at": 24
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hunt_27",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hunt",
+    "at": 27
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hunt_30",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hunt",
+    "at": 30
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hunt_33",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hunt",
+    "at": 33
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hunt_36",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hunt",
+    "at": 36
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_6",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 6
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_9",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 9
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_12",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 12
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_15",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 15
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_18",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 18
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_21",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 21
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_24",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 24
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_27",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 27
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_30",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 30
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_33",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 33
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  },
+  {
+   "id": "TODO_hide_36",
+   "name": null,
+   "latin": null,
+   "range": null,
+   "size": null,
+   "unlock": {
+    "by": "hide",
+    "at": 36
+   },
+   "colors": null,
+   "pattern": null,
+   "factsChecked": false
+  }
+ ]
+}

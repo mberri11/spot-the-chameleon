@@ -1,0 +1,25 @@
+# 25 Edge – no video available
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(31, 122, 77) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div bg=rgba(16, 38, 26, 0.55)
+  [0,348 360x452] div bg=rgb(255, 255, 255) r=28px 28px 0px 0px
+    [164,360 32x4] div bg=rgb(154, 167, 157) r=2px
+    [0,364 360x78] div
+      [24,385 56x56] div bg=rgb(255, 200, 61) r=18px
+        [37,398 30x30] svg svg viewBox=0 0 24 24
+      [94,384 51x58] div
+        [94,384 51x38] div font=DynaPuff 32px w600 lh38px lsnormal color=rgb(16, 38, 26) text="2"
+        [94,422 51x20] div font="Albert Sans" 14px w500 lh20px lsnormal color=rgb(63, 82, 70) text="crickets"
+    [16,462 328x148] div bg=rgb(240, 242, 232) r=20px
+      [32,478 296x24] div
+        [32,478 24x24] svg svg viewBox=0 0 24 24
+        [68,479 260x22] div font="Albert Sans" 16px w600 lh22px lsnormal color=rgb(63, 82, 70) text="No videos right now"
+      [32,514 296x20] div font="Albert Sans" 14px w400 lh20px lsnormal color=rgb(63, 82, 70) text="Check your connection and try again in a bit."
+      [32,546 296x48] div bg=rgb(227, 231, 218) r=24px font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(90, 107, 95) text="Watch · unavailable"
+    [16,622 328x114] div bg=rgb(240, 242, 232) r=20px
+      [32,638 296x16] div font="Albert Sans" 12px w700 lh16px ls0.6px color=rgb(63, 82, 70) text="CAP REACHED VARIANT"
+      [32,660 296x60] div font="Albert Sans" 14px w400 lh20px lsnormal color=rgb(16, 38, 26) text="“You’ve watched 5 today. More tomorrow.” Same disabled button, label “Watch · 0 of 5 left today”."
+    [0,736 360x40] div
+      [24,756 134x20] span font="Albert Sans" 15px w500 lh20px lsnormal color=rgb(16, 38, 26) text="Finish Today’s Hide"
+      [312,756 24x20] b font="Albert Sans" 15px w700 lh20px lsnormal color=rgb(16, 38, 26) text="+10"

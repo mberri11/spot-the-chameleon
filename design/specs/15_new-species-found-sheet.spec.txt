@@ -1,0 +1,18 @@
+# 15 New species found – sheet
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div bg=rgba(16, 38, 26, 0.55)
+  [0,360 360x440] div bg=rgb(255, 255, 255) r=28px 28px 0px 0px
+    [164,372 32x4] div bg=rgb(154, 167, 157) r=2px
+    [16,396 328x144] div bg=rgb(216, 239, 233) r=24px
+      [55,420 250x96] div
+        [55,420 250x96] svg svg viewBox=-4 26 250 96
+    [0,540 360x156] div
+      [24,560 312x16] div font="Albert Sans" 12px w700 lh16px ls0.6px color=rgb(31, 122, 77) text="NEW IN YOUR FIELD GUIDE"
+      [24,582 312x32] h3 font=DynaPuff 26px w600 lh32px lsnormal color=rgb(16, 38, 26) text="Parson’s chameleon"
+      [24,620 312x20] div font="Albert Sans" 15px w400 lh20px lsnormal color=rgb(63, 82, 70) text="Calumma parsonii"
+      [24,652 312x44] p font="Albert Sans" 15px w400 lh22px lsnormal color=rgb(16, 38, 26) text="Found for reaching level 18. Equip it and it pops out of every tile you find."
+    [0,696 360x80] div
+      [16,720 160x56] div r=28px border=1px rgb(31, 122, 77) font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(31, 122, 77) text="Later"
+      [186,720 158x56] div bg=rgb(31, 122, 77) r=28px font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(255, 255, 255) text="Equip"

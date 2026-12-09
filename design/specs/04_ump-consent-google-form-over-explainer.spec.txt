@@ -1,0 +1,24 @@
+# 04 UMP consent – Google form over explainer
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [24,88 64x64] div bg=rgb(255, 200, 61) r=20px
+    [24,168 312x68] h3 font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="Free to play. Ads keep it that way."
+  [0,0 360x800] div bg=rgba(16, 38, 26, 0.55)
+    [20,189 320x439] div bg=rgb(255, 255, 255) r=20px border=2px rgb(255, 200, 61)
+      [38,207 269x23] div bg=rgb(255, 200, 61) r=6px font=ui-monospace 11px w700 lh15px ls0.4px color=rgb(16, 38, 26) text="GOOGLE UMP CONSENT FORM APPEARS HERE"
+      [38,242 284x68] div font="Albert Sans" 12px w400 lh17px lsnormal color=rgb(63, 82, 70) text="Rendered by the Google User Messaging Platform SDK. Layout, copy and buttons are Google’s and configured in AdMob → Privacy & messaging. We draw nothing inside "
+      [38,322 284x40] div
+        [38,322 40x40] div
+          [38,322 40x40] div r=32%
+            [38,322 40x40] svg svg viewBox=18 18 72 72
+        [88,336 234x12] div bg=rgb(227, 231, 218) r=6px
+      [38,374 284x10] div bg=rgb(227, 231, 218) r=5px
+      [38,396 244x10] div bg=rgb(227, 231, 218) r=5px
+      [38,418 261x10] div bg=rgb(227, 231, 218) r=5px
+      [38,440 170x10] div bg=rgb(227, 231, 218) r=5px
+      [38,462 284x148] div
+        [38,468 284x42] div r=20px border=1px rgb(154, 167, 157) font=ui-monospace 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="[Google: consent]"
+        [38,518 284x42] div r=20px border=1px rgb(154, 167, 157) font=ui-monospace 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="[Google: do not consent]"
+        [38,568 284x42] div r=20px border=1px rgb(154, 167, 157) font=ui-monospace 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="[Google: manage options]"

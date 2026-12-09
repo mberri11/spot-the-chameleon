@@ -1,0 +1,123 @@
+# 19 Field Guide – collection
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,0 360x136] div
+      [20,32 320x56] div
+        [20,45 236x30] div font=DynaPuff 24px w600 lh30px lsnormal color=rgb(16, 38, 26) text="Field Guide"
+        [256,50 84x20] div font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(31, 122, 77) text="7 / 24 found"
+      [20,96 320x32] div
+        [20,96 112x32] div bg=rgb(167, 217, 74) r=8px font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Hunt · 6/12"
+          [28,103 18x18] svg svg viewBox=0 0 24 24
+        [140,96 143x32] div r=8px border=1px rgb(107, 122, 111) font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(63, 82, 70) text="Today’s Hide · 1/12"
+    [0,136 360x576] div
+      [16,144 104x116] div bg=rgb(228, 243, 196) r=20px
+        [26,154 84x44] div
+          [26,155 84x42] div
+            [26,155 84x42] svg svg viewBox=14 26 182 90
+        [22,202 92x30] div
+          [38,202 61x29] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(16, 38, 26) text="Veiled chameleon"
+        [50,236 36x14] div
+          [50,236 36x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Level 3"
+      [128,144 104x116] div bg=rgb(217, 238, 247) r=20px shadow=rgb(31, 122, 77) 0px 0px 0px 2px inset
+        [138,154 84x44] div
+          [138,155 84x42] div
+            [138,155 84x42] svg svg viewBox=14 26 182 90
+        [134,202 92x30] div
+          [150,202 61x29] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(16, 38, 26) text="Panther chameleon"
+        [162,236 36x14] div
+          [162,236 36x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Level 6"
+      [240,144 104x116] div bg=rgb(221, 243, 228) r=20px
+        [250,154 84x44] div
+          [250,155 84x42] div
+            [250,155 84x42] svg svg viewBox=14 26 182 90
+        [246,202 92x30] div
+          [262,202 61x29] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(16, 38, 26) text="Jackson’s chameleon"
+        [274,236 36x14] div
+          [274,236 36x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Level 9"
+      [16,268 104x116] div bg=rgb(238, 242, 214) r=20px
+        [26,278 84x44] div
+          [26,279 84x42] div
+            [26,279 84x42] svg svg viewBox=14 26 182 90
+        [22,326 92x30] div
+          [38,326 61x29] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(16, 38, 26) text="Carpet chameleon"
+        [48,360 40x14] div
+          [48,360 40x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Level 12"
+      [128,268 104x116] div bg=rgb(231, 243, 210) r=20px
+        [138,278 84x44] div
+          [138,279 84x42] div
+            [138,279 84x42] svg svg viewBox=14 26 182 90
+        [134,326 92x30] div
+          [145,326 70x29] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(16, 38, 26) text="Flap-necked chameleon"
+        [160,360 40x14] div
+          [160,360 40x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Level 15"
+      [240,268 104x116] div bg=rgb(216, 239, 233) r=20px
+        [250,278 84x44] div
+          [250,279 84x42] div
+            [250,279 84x42] svg svg viewBox=14 26 182 90
+        [246,326 92x30] div
+          [262,326 61x29] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(16, 38, 26) text="Parson’s chameleon"
+        [272,360 40x14] div
+          [272,360 40x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Level 18"
+      [16,392 104x116] div bg=rgb(236, 239, 223) r=20px
+        [26,402 84x44] div
+          [26,403 84x42] div
+            [26,403 84x42] svg svg viewBox=14 26 182 90
+        [30,450 75x30] div
+          [30,450 75x14] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(90, 107, 95) text="Not found yet"
+        [33,484 71x14] div
+          [33,484 71x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Reach level 21"
+      [128,392 104x116] div bg=rgb(236, 239, 223) r=20px
+        [138,402 84x44] div
+          [138,403 84x42] div
+            [138,403 84x42] svg svg viewBox=14 26 182 90
+        [142,450 75x30] div
+          [142,450 75x14] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(90, 107, 95) text="Not found yet"
+        [143,484 75x14] div
+          [143,484 75x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Reach level 24"
+      [240,392 104x116] div bg=rgb(236, 239, 223) r=20px
+        [250,402 84x44] div
+          [250,403 84x42] div
+            [250,403 84x42] svg svg viewBox=14 26 182 90
+        [254,450 75x30] div
+          [254,450 75x14] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(90, 107, 95) text="Not found yet"
+        [255,484 73x14] div
+          [255,484 73x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Reach level 27"
+      [16,516 104x116] div bg=rgb(236, 239, 223) r=20px
+        [26,526 84x44] div
+          [26,527 84x42] div
+            [26,527 84x42] svg svg viewBox=14 26 182 90
+        [30,574 75x30] div
+          [30,574 75x14] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(90, 107, 95) text="Not found yet"
+        [31,608 74x14] div
+          [31,608 74x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Reach level 30"
+      [128,516 104x116] div bg=rgb(236, 239, 223) r=20px
+        [138,526 84x44] div
+          [138,527 84x42] div
+            [138,527 84x42] svg svg viewBox=14 26 182 90
+        [142,574 75x30] div
+          [142,574 75x14] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(90, 107, 95) text="Not found yet"
+        [143,608 74x14] div
+          [143,608 74x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Reach level 33"
+      [240,516 104x116] div bg=rgb(236, 239, 223) r=20px
+        [250,526 84x44] div
+          [250,527 84x42] div
+            [250,527 84x42] svg svg viewBox=14 26 182 90
+        [254,574 75x30] div
+          [254,574 75x14] span font="Albert Sans" 12px w600 lh15px lsnormal color=rgb(90, 107, 95) text="Not found yet"
+        [255,608 74x14] div
+          [255,608 74x13] span font="Albert Sans" 11px w500 lh14px lsnormal color=rgb(63, 82, 70) text="Reach level 36"
+    [0,712 360x88] div bg=rgb(233, 238, 220)
+      [0,724 120x52] div
+        [28,724 64x32] div r=16px
+          [48,728 24x24] svg svg viewBox=0 0 24 24
+        [47,760 26x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Hunt"
+      [120,724 120x52] div
+        [148,724 64x32] div bg=rgb(167, 217, 74) r=16px
+          [168,728 24x24] svg svg viewBox=0 0 24 24
+        [148,760 64x16] div font="Albert Sans" 12px w700 lh16px lsnormal color=rgb(16, 38, 26) text="Field Guide"
+      [240,724 120x52] div
+        [268,724 64x32] div r=16px
+          [288,728 24x24] svg svg viewBox=0 0 24 24
+        [277,760 45x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Settings"

@@ -1,0 +1,56 @@
+# 02 Tutorial – reveal, it gets harder
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,32 360x48] div
+      [292,32 60x48] div font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(31, 122, 77) text="Skip"
+    [0,80 360x60] div
+      [24,88 312x36] h3 font=DynaPuff 30px w600 lh36px lsnormal color=rgb(16, 38, 26) text="Got it! It hid for 2.1 s."
+    [0,140 360x360] div bg=rgb(233, 229, 218)
+      [16,156 328x328] div
+        [16,156 328x328] div
+          [16,156 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [127,156 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [239,156 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [16,267 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [127,267 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [239,267 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [16,379 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [127,379 105x105] div bg=rgb(81, 129, 26) r=23.2px opacity=0.35
+          [239,379 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [87,365 27x27] div bg=rgb(81, 129, 26) r=3px transform=matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)
+          [234,380 28x28] div bg=rgb(81, 129, 26) r=3px transform=matrix(0.906308, -0.422618, 0.422618, 0.906308, 0, 0)
+          [102,475 29x29] div bg=rgb(81, 129, 26) r=3px transform=matrix(0.819152, 0.573576, -0.573576, 0.819152, 0, 0)
+          [225,471 26x26] div bg=rgb(81, 129, 26) r=3px transform=matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)
+          [96,369 200x80] div
+            [96,369 200x80] div
+              [96,369 200x80] svg svg viewBox=14 26 226 90
+    [0,500 360x118] div
+      [24,520 312x26] h4 font=DynaPuff 20px w600 lh26px lsnormal color=rgb(16, 38, 26) text="It gets harder every level"
+      [24,560 312x58] div
+        [24,560 96x58] div
+          [24,560 96x36] div
+            [24,560 46x36] div bg=rgb(77, 140, 62) r=8px
+            [74,560 46x36] div bg=rgb(150, 217, 135) r=8px
+          [24,602 96x16] div
+            [24,603 61x14] span font="Albert Sans" 12px w600 lh16px lsnormal color=rgb(63, 82, 70) text="Level 1 · 24"
+        [132,560 96x58] div
+          [132,560 96x36] div
+            [132,560 46x36] div bg=rgb(175, 120, 78) r=8px
+            [182,560 46x36] div bg=rgb(151, 129, 114) r=8px
+          [132,602 96x16] div
+            [132,603 71x14] span font="Albert Sans" 12px w600 lh16px lsnormal color=rgb(63, 82, 70) text="Level 12 · 5.5"
+        [240,560 96x58] div
+          [240,560 96x36] div
+            [240,560 46x36] div bg=rgb(181, 147, 220) r=8px
+            [290,560 46x36] div bg=rgb(192, 143, 211) r=8px
+          [240,602 96x16] div
+            [240,603 74x14] span font="Albert Sans" 12px w600 lh16px lsnormal color=rgb(63, 82, 70) text="Level 22 · 2.2"
+    [0,618 360x110] div
+    [0,728 360x48] div
+      [24,748 56x8] div
+        [24,748 8x8] div bg=rgb(196, 204, 191) r=4px
+        [40,748 24x8] div bg=rgb(31, 122, 77) r=4px
+        [72,748 8x8] div bg=rgb(196, 204, 191) r=4px
+      [256,728 80x48] div bg=rgb(31, 122, 77) r=24px font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(255, 255, 255) text="Next"

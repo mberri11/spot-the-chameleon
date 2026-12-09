@@ -1,0 +1,66 @@
+# 05 Home – daily not done
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,0 360x240] div bg=rgb(31, 122, 77) r=0px 0px 28px 28px
+      [260,40 120x120] svg svg viewBox=0 0 120 120
+      [-24,96 96x96] svg svg viewBox=0 0 96 96
+      [0,32 360x56] div
+        [20,47 208x26] div font=DynaPuff 20px w600 lh26px lsnormal color=rgb(255, 255, 255) text="Spot the Chameleon"
+        [279,42 65x36] div bg=rgb(255, 200, 61) r=18px font="Albert Sans" 15px w700 lh20px lsnormal color=rgb(16, 38, 26) text="14"
+          [289,50 20x20] svg svg viewBox=0 0 24 24
+      [0,88 360x108] div
+        [45,92 270x104] div
+          [45,92 270x104] svg svg viewBox=-4 26 250 96
+      [0,196 360x28] div font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(228, 243, 196) text="Best: level 19 · your eye 2.8"
+    [0,240 360x472] div
+      [16,256 328x72] div
+        [16,256 75x32] div bg=rgb(167, 217, 74) r=8px font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Hunt"
+          [24,263 18x18] svg svg viewBox=0 0 24 24
+        [99,256 116x32] div r=8px border=1px rgb(107, 122, 111) font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(63, 82, 70) text="Speed · 40"
+          [108,263 18x18] svg svg viewBox=0 0 24 24
+        [16,296 174x32] div r=8px border=1px rgb(107, 122, 111) font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(63, 82, 70) text="Wallpaper Hunt · 60"
+          [25,303 18x18] svg svg viewBox=0 0 24 24
+      [16,340 328x64] div bg=rgb(31, 122, 77) r=32px shadow=rgb(21, 92, 57) 0px 2px 0px 0px font=DynaPuff 20px w600 lh24px ls0.5px color=rgb(255, 255, 255) text="START HUNTING"
+        [84,360 24x24] svg svg viewBox=0 0 24 24
+      [16,416 328x68] div bg=rgb(255, 255, 255) r=20px
+        [32,428 44x44] div bg=rgb(255, 200, 61) r=14px
+          [42,438 24x24] svg svg viewBox=0 0 24 24
+        [88,429 169x42] div
+          [88,429 169x22] div font="Albert Sans" 16px w600 lh22px lsnormal color=rgb(16, 38, 26) text="Today’s Hide · Day 41"
+          [88,453 169x18] div font="Albert Sans" 13px w400 lh18px lsnormal color=rgb(63, 82, 70) text="20 boards · not done yet"
+        [269,430 63x40] div bg=rgb(167, 217, 74) r=20px font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(16, 38, 26) text="Play"
+      [16,496 328x128] div bg=rgb(255, 255, 255) r=20px
+        [32,510 300x22] div
+          [32,510 226x22] div font="Albert Sans" 16px w600 lh22px lsnormal color=rgb(16, 38, 26) text="Field Guide"
+          [266,511 38x20] div font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(31, 122, 77) text="7 / 24"
+          [312,511 20x20] svg svg viewBox=0 0 24 24
+        [32,542 300x6] div bg=rgb(227, 231, 218) r=3px
+          [32,542 87x6] div bg=rgb(31, 122, 77) r=3px
+        [32,558 300x52] div
+          [32,558 69x52] div bg=rgb(216, 239, 233) r=14px
+            [39,570 56x28] div
+              [39,570 56x28] svg svg viewBox=14 26 182 90
+          [109,558 69x52] div bg=rgb(231, 243, 210) r=14px
+            [116,570 56x28] div
+              [116,570 56x28] svg svg viewBox=14 26 182 90
+          [186,558 69x52] div bg=rgb(241, 230, 214) r=14px
+            [193,570 56x28] div
+              [193,570 56x28] svg svg viewBox=14 26 182 90
+          [263,558 69x52] div bg=rgb(238, 242, 214) r=14px
+            [270,570 56x28] div
+              [270,570 56x28] svg svg viewBox=14 26 182 90
+    [0,712 360x88] div bg=rgb(233, 238, 220)
+      [0,724 120x52] div
+        [28,724 64x32] div bg=rgb(167, 217, 74) r=16px
+          [48,728 24x24] svg svg viewBox=0 0 24 24
+        [47,760 26x16] div font="Albert Sans" 12px w700 lh16px lsnormal color=rgb(16, 38, 26) text="Hunt"
+      [120,724 120x52] div
+        [148,724 64x32] div r=16px
+          [168,728 24x24] svg svg viewBox=0 0 24 24
+        [148,760 64x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Field Guide"
+      [240,724 120x52] div
+        [268,724 64x32] div r=16px
+          [288,728 24x24] svg svg viewBox=0 0 24 24
+        [277,760 45x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Settings"

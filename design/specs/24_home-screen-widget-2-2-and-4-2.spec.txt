@@ -1,0 +1,27 @@
+# 24 Home-screen widget – 2×2 and 4×2
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(62, 90, 76) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [16,72 328x100] div bg=rgb(246, 247, 238) r=24px
+      [32,88 217x68] div
+        [32,88 217x16] div font="Albert Sans" 12px w700 lh16px ls0.5px color=rgb(31, 122, 77) text="TODAY’S HIDE · DAY 41"
+        [32,108 217x26] div font=DynaPuff 20px w600 lh26px lsnormal color=rgb(16, 38, 26) text="Not done yet"
+        [32,138 217x18] div font="Albert Sans" 13px w500 lh18px lsnormal color=rgb(63, 82, 70) text="Streak 5 days"
+      [265,100 63x44] div bg=rgb(31, 122, 77) r=22px font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(255, 255, 255) text="Play"
+    [16,192 328x150] div
+      [16,192 150x150] div bg=rgb(31, 122, 77) r=24px
+        [30,206 122x14] div font="Albert Sans" 11px w700 lh14px ls0.5px color=rgb(228, 243, 196) text="DAY 41"
+        [30,239 122x49] div
+          [41,239 100x49] div
+            [41,239 100x49] svg svg viewBox=14 26 182 90
+        [30,308 122x20] div font=DynaPuff 16px w600 lh20px lsnormal color=rgb(255, 255, 255) text="17 / 20"
+      [186,192 150x150] div bg=rgb(246, 247, 238) r=24px
+        [200,206 122x14] div font="Albert Sans" 11px w700 lh14px ls0.5px color=rgb(31, 122, 77) text="DAY 41"
+        [200,247 122x38] div font=DynaPuff 15px w600 lh19px lsnormal color=rgb(16, 38, 26) text="Today’s Hide is ready"
+        [200,312 122x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="Streak 5"
+    [16,720 328x56] div
+      [29,720 56x56] div bg=rgb(233, 238, 220) r=50%
+      [111,720 56x56] div bg=rgb(201, 214, 200) r=50%
+      [193,720 56x56] div bg=rgb(233, 238, 220) r=50%
+      [275,720 56x56] div bg=rgb(201, 214, 200) r=50%

@@ -1,0 +1,50 @@
+# 18 Today’s Hide – result
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,32 360x56] div
+      [8,36 48x48] div
+        [20,48 24x24] svg svg viewBox=0 0 24 24
+      [56,47 248x26] div font=DynaPuff 20px w600 lh26px lsnormal color=rgb(16, 38, 26) text="Day 41"
+      [304,36 48x48] div
+        [316,48 24x24] svg svg viewBox=0 0 24 24
+    [0,88 360x117] div
+      [121,96 117x83] div font=DynaPuff 64px w600 lh70px lsnormal color=rgb(16, 38, 26) text="17"
+        [179,127 60x34] span font=DynaPuff 28px w600 lh70px lsnormal color=rgb(63, 82, 70) text="/ 20"
+      [113,183 135x22] div font="Albert Sans" 16px w500 lh22px lsnormal color=rgb(63, 82, 70) text="chameleons found"
+    [24,225 312x58] div
+      [24,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [56,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [88,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [119,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [151,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [183,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [215,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [247,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [278,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [310,225 26x26] div bg=rgb(31, 122, 77) r=6px
+      [24,257 26x26] div bg=rgb(31, 122, 77) r=6px
+      [56,257 26x26] div bg=rgb(31, 122, 77) r=6px
+      [88,257 26x26] div bg=rgb(31, 122, 77) r=6px
+      [119,257 26x26] div bg=rgb(31, 122, 77) r=6px
+      [151,257 26x26] div bg=rgb(213, 218, 203) r=6px
+      [183,257 26x26] div bg=rgb(31, 122, 77) r=6px
+      [215,257 26x26] div bg=rgb(31, 122, 77) r=6px
+      [247,257 26x26] div bg=rgb(213, 218, 203) r=6px
+      [278,257 26x26] div bg=rgb(31, 122, 77) r=6px
+      [310,257 26x26] div bg=rgb(213, 218, 203) r=6px
+    [0,283 360x28] div font="Albert Sans" 13px w400 lh18px lsnormal color=rgb(63, 82, 70) text="Missed boards 15, 18 and 20"
+    [0,311 360x100] div
+      [16,331 160x80] div bg=rgb(255, 255, 255) r=20px
+        [51,345 90x34] div font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="6 days"
+        [79,381 34x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="streak"
+      [184,331 160x80] div bg=rgb(255, 243, 204) r=20px
+        [242,345 44x34] div font=DynaPuff 28px w600 lh34px lsnormal color=rgb(16, 38, 26) text="+10"
+        [242,381 44x16] div font="Albert Sans" 12px w500 lh16px lsnormal color=rgb(63, 82, 70) text="crickets"
+    [0,411 360x219] div
+    [0,630 360x32] div font="Albert Sans" 14px w500 lh20px lsnormal color=rgb(63, 82, 70) text="Next hide in 6 h 12 min"
+    [0,662 360x114] div
+      [16,662 328x56] div bg=rgb(31, 122, 77) r=28px font="Albert Sans" 16px w600 lh20px lsnormal color=rgb(255, 255, 255) text="Share result"
+        [120,679 22x22] svg svg viewBox=0 0 24 24
+      [16,728 328x48] div font="Albert Sans" 15px w600 lh20px lsnormal color=rgb(31, 122, 77) text="Done"

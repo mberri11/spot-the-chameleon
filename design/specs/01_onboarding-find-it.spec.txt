@@ -1,0 +1,29 @@
+# 01 Onboarding – find it
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(246, 247, 238) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [0,32 360x48] div
+      [292,32 60x48] div font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(31, 122, 77) text="Skip"
+    [0,80 360x134] div
+      [24,88 312x72] h3 font=DynaPuff 30px w600 lh36px lsnormal color=rgb(16, 38, 26) text="One of these tiles is a chameleon."
+      [24,170 312x24] p font="Albert Sans" 16px w400 lh24px lsnormal color=rgb(63, 82, 70) text="It’s a tiny shade off from the rest. Tap it."
+    [0,214 360x360] div bg=rgb(233, 229, 218)
+      [16,230 328x328] div
+        [16,230 328x328] div
+          [16,230 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [127,230 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [239,230 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [16,341 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [127,341 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [239,341 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [16,453 105x105] div bg=rgb(131, 183, 85) r=23.2px
+          [127,453 105x105] div bg=rgb(81, 129, 26) r=23.2px
+          [239,453 105x105] div bg=rgb(131, 183, 85) r=23.2px
+    [0,574 360x154] div
+    [0,728 360x48] div
+      [24,748 56x8] div
+        [24,748 24x8] div bg=rgb(31, 122, 77) r=4px
+        [56,748 8x8] div bg=rgb(196, 204, 191) r=4px
+        [72,748 8x8] div bg=rgb(196, 204, 191) r=4px
+      [253,728 91x48] div font="Albert Sans" 14px w600 lh20px lsnormal color=rgb(31, 122, 77) text="Show me"

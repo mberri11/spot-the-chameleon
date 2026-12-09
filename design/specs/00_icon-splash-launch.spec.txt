@@ -1,0 +1,8 @@
+# 00 Icon + splash – launch
+# 360x800 dp frame; [x,y wxh] in dp relative to the frame
+[0,0 360x800] div bg=rgb(31, 122, 77) r=34px shadow=rgb(16, 38, 26) 0px 0px 0px 8px, rgba(16, 38, 26, 0.22) 0px 24px 48px 0px
+  [174,12 12x12] div bg=rgb(10, 15, 12) r=50%
+  [0,0 360x800] div
+    [60,280 240x240] div
+      [60,280 240x240] div
+        [60,280 240x240] svg svg viewBox=0 0 108 108
