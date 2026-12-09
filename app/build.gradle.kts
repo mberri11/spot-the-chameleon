@@ -133,7 +133,18 @@ android {
             resources.srcDir(rootProject.file("tools/ref"))
             resources.srcDir(rootProject.file("content"))
         }
+        getByName("debug") {
+            // Room schema JSON for MigrationTestHelper: Robolectric reads the debug variant's merged
+            // assets (unit-test assets are not merged). Debug APK only, never release.
+            assets.srcDir(layout.projectDirectory.dir("schemas"))
+        }
     }
+}
+
+// Room: every schema version is exported to app/schemas/ and committed. From v1 on, every
+// schema change needs a Migration and a MigrationTestHelper test.
+ksp {
+    arg("room.schemaLocation", layout.projectDirectory.dir("schemas").asFile.path)
 }
 
 kotlin {
@@ -182,7 +193,7 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
-    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.datastore)
     implementation(libs.kotlinx.serialization.json)
 
     implementation(libs.androidx.glance.appwidget)
