@@ -11,6 +11,14 @@
 - Pattern "none" uses the art_species_teal template.
 - Bark tile texture: corner radius 20 % and stroke 11 % of the tile come from the source HTML (it rendered the design PNGs).
 - Fonts are static TTFs in res/font; the TOKENS.md "downloadable" line is wrong.
+- Hunt starts with 3 lives (screen 07 caption: "Lives: 2 of 3").
+- App open's "never after an interstitial in the last 90 s" uses lastFullScreenAdAt (any full-screen ad): stricter, no new field.
+- "Never during a board, Today's Hide, onboarding or any sheet" applies to interstitial and app open; a rewarded ad is always started by a tap.
+- App open: cold start, session >= 3, only if the ad loaded less than 4 h ago.
+- Session = cold start, or a return after >= 30 min in the background.
+- Today's Hide uses the local date (the screen 16 caption "UTC date" is wrong).
+- Colour maths uses StrictMath, so a board is the same colour on every phone.
+- Later phases: Today's Hide flow P08, Squint once per board P06, crickets payout around a second chance P07.
 
 ## The LOGIC board, verbatim from the design
 ```
