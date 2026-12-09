@@ -1,6 +1,7 @@
 # Spot the Chameleon — LOGIC (source of truth)
 
 ## Kit decisions (made while building this kit — they override the board where they touch it)
+- Storage (overrides L5 "stored as Int in DataStore" and the crickets / unlockedModes fields of L10): Room holds only the crickets ledger (amount, reason, timeMs). Earns and spends are ledger rows (earn: install +6, hunt_levels, hide, rewarded; spend: squint, unlock_speed, unlock_wallpaper), so a purchase is one atomic insert. Balance = SUM(amount), never below 0. Unlocked modes = HUNT + every unlock_* reason in the ledger. DataStore keeps L10 Progress without crickets and unlockedModes, plus Settings.
 - RNG: the board says SplittableRandom; the kit pins SplitMix64 (tools/ref/rng.py) because platform RNGs are not pinned across Android versions. Today's Hide seed = fnv1a64("hide-" + yyyymmdd).
 - Level 12 (Chroma, 5.5) is still easy to see on the canvas. The curve is data: content/levels.json has channelScale (L/C/H). Tune on a real phone in the studio chat, regenerate golden, paste. Never tune inside Kotlin.
 - Field Guide needs 17 more species (content/species.json has TODO slots). Each fact must be checked against the IUCN Red List — that is studio-chat work, not Claude Code.

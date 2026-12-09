@@ -9,7 +9,7 @@ Sounds + haptics exactly as each caption and docs/SOUND.md.
 
 Verify (paste real output):
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug ; echo EXIT=$?
-./gradlew :app:recordRoborazziDebug && python tools/design_compare.py 24
+./gradlew :app:recordRoborazziDebug && python3 tools/design_compare.py 24
 grep -rnE "Color\(0x" app/src/main/java --include=*.kt | grep -v core/designsystem   # expect: nothing
 grep -rnE "kotlin\.random|java\.util\.Random|SplittableRandom" app/src/main   # expect: nothing
 grep -rnE 'Text\("[A-Za-z]' app/src/main/java --include=*.kt   # expect: nothing (strings.xml only)

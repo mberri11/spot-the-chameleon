@@ -11,7 +11,7 @@ Tests:
 
 Verify (paste real output):
 ./gradlew :app:testDebugUnitTest ; echo EXIT=$?   # paste the test count
-python tools/ref/chameleon_ref.py > /tmp/g.json && diff <(python -m json.tool /tmp/g.json) <(python -m json.tool tools/ref/chameleon_golden.json) && echo GOLDEN_UNCHANGED
+python3 tools/ref/chameleon_ref.py > /tmp/g.json && diff <(python3 -m json.tool /tmp/g.json) <(python3 -m json.tool tools/ref/chameleon_golden.json) && echo GOLDEN_UNCHANGED
 grep -rn "import android" app/src/main/java/com/simobr/spotthechameleon/core/domain   # expect: nothing
 grep -rnE "kotlin\.random|java\.util\.Random|SplittableRandom|Math\.random" app/src/main   # expect: nothing
 Commit `phase/P03`. STOP.
