@@ -70,6 +70,7 @@ private fun ChameleonTypography.toMaterial() = Typography(
 object ChameleonShapes {
     val sm: Shape = RoundedCornerShape(ChameleonRadii.sm)
     val md: Shape = RoundedCornerShape(ChameleonRadii.md)
+    val mdLarge: Shape = RoundedCornerShape(ChameleonRadii.mdLarge)
     val lg: Shape = RoundedCornerShape(ChameleonRadii.lg)
     val xl: Shape = RoundedCornerShape(ChameleonRadii.xl)
     /** radius.full (buttons, crickets chip). */

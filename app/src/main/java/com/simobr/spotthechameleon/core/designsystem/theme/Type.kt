@@ -115,6 +115,14 @@ data class ChameleonTypography(
     val toast: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.SemiBold, 20f),
     /** Crickets chip count: 700 15px/20px, tabular figures (a counter). */
     val cricketsCount: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Bold, 20f, tabular = true),
+
+    // ---- Play screens (specs 06–12) ----
+    /** Timer number "7.8 s": 700 16px/20px, tabular figures. */
+    val timer: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 16f, FontWeight.Bold, 20f, tabular = true),
+    /** "Tap the chameleon": 500 15px/20px, Ink 2. */
+    val hint: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Medium, 20f),
+    /** Play toasts "Found in 4.2 s" / "Not that one. 2 lives left.": 600 15px/20px (specs 09, 10). */
+    val playToast: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.SemiBold, 20f),
 ) {
     /** Every style by name, for the line-height and font-resolution tests. */
     fun all(): Map<String, TextStyle> = linkedMapOf(
@@ -122,5 +130,6 @@ data class ChameleonTypography(
         "label" to label, "body" to body, "caption" to caption,
         "buttonLabel" to buttonLabel, "textButton" to textButton, "chip" to chip, "toast" to toast,
         "cricketsCount" to cricketsCount,
+        "timer" to timer, "hint" to hint, "playToast" to playToast,
     )
 }
