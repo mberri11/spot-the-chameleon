@@ -1,5 +1,6 @@
 package com.simobr.spotthechameleon
 
+import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
 import android.app.Application
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.simobr.spotthechameleon.core.audio.AudioController
@@ -23,6 +24,8 @@ class ChameleonApp : Application() {
 
     @Inject lateinit var haptics: Haptics
 
+    @Inject lateinit var progress: ProgressRepository
+
     @Inject @ApplicationScope
     lateinit var appScope: CoroutineScope
 
@@ -34,6 +37,9 @@ class ChameleonApp : Application() {
         audio.start()
         lifecycle.addObserver(audio)
         haptics.start()
-        appScope.launch { crickets.ensureInstallGrant() }
+        appScope.launch {
+            crickets.ensureInstallGrant()
+            progress.ensureStarterSpecies()
+        }
     }
 }

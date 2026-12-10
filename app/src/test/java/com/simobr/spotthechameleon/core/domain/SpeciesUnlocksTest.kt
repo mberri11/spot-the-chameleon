@@ -16,11 +16,14 @@ class SpeciesUnlocksTest {
     private fun due(found: Set<String> = emptySet(), level: Int = 0, hides: Int = 0) =
         SpeciesUnlocks.due(all, found, level, hides).map { it.id }
 
+    /** Install: veiled (the starter) is already found, so level 3 brings no sheet. */
+    private val install = setOf("veiled")
+
     @Test
-    fun nothingAtInstallTheDefaultVeiledIsNotFoundUntilLevel3() {
-        assertEquals(emptyList<String>(), due(level = 1))
-        assertEquals(emptyList<String>(), due(level = 2))
-        assertEquals(listOf("veiled"), due(level = 3))
+    fun theStarterVeiledNeverComesUpAgainAtLevel3() {
+        assertEquals(emptyList<String>(), due(found = install, level = 3))
+        assertEquals(emptyList<String>(), due(found = install, level = 5))
+        assertEquals(listOf("panther"), due(found = install, level = 6))
     }
 
     @Test

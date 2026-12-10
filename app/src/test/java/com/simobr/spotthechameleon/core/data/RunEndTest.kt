@@ -73,8 +73,8 @@ class RunEndTest {
     private fun huntRows() = runBlocking { crickets.entries.first().filter { it.reason == LedgerReason.HUNT_LEVELS } }
 
     @Test
-    fun installHasNoFoundSpeciesAndVeiledEquipped() {
-        assertEquals(emptySet<String>(), saved().foundSpecies)
+    fun installHasTheStarterVeiledFoundAndEquipped() {
+        assertEquals(setOf("veiled"), saved().foundSpecies)
         assertEquals("veiled", saved().equipped)
     }
 
@@ -144,7 +144,8 @@ class RunEndTest {
 
     @Test
     fun speciesAreFoundAtTheRunEndOnceAndQueuedLowestFirst() = runBlocking {
-        assertEquals(listOf("veiled", "panther"), runEnd.over(over(level = 7, eye = 9.0)).newSpecies)
+        assertEquals(emptyList<String>(), runEnd.over(over(level = 3, eye = 9.0)).newSpecies) // veiled: the starter
+        assertEquals(listOf("panther"), runEnd.over(over(level = 7, eye = 9.0)).newSpecies)
         assertEquals(setOf("veiled", "panther"), saved().foundSpecies)
         assertEquals(emptyList<String>(), runEnd.over(over(level = 8, eye = 9.0)).newSpecies)
         assertEquals(listOf("jacksons"), runEnd.over(over(level = 9, eye = 9.0)).newSpecies)
@@ -159,7 +160,7 @@ class RunEndTest {
     @Test
     fun theStoredBestLevelCountsForSpeciesEvenOnAShortRun() = runBlocking {
         progress.update { it.copy(bestLevel = 6) } // e.g. a best stored before species were awarded
-        assertEquals(listOf("veiled", "panther"), runEnd.over(over(level = 1, eye = null)).newSpecies)
+        assertEquals(listOf("panther"), runEnd.over(over(level = 1, eye = null)).newSpecies)
     }
 
     private companion object {
