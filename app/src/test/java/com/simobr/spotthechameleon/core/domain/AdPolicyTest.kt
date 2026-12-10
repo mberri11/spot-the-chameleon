@@ -28,7 +28,6 @@ class AdPolicyTest {
         sessions = 3,
         runsSinceInterstitial = 3,
         lastFullScreenAdAtMs = now - 90 * sec,
-        lastInterstitialAtMs = now - 90 * sec,
         rewardedToday = 4,
         rewardedDate = today,
     )
@@ -155,10 +154,10 @@ class AdPolicyTest {
     }
 
     @Test
-    fun appOpenNeverWithin90sOfAnInterstitial() {
-        assertFalse(appOpen(ok.copy(lastInterstitialAtMs = now - (90 * sec - 1))))
-        assertTrue(appOpen(ok.copy(lastInterstitialAtMs = now - 90 * sec)))
-        assertTrue(appOpen(ok.copy(lastInterstitialAtMs = 0)))
+    fun appOpenNeverWithin90sOfAnyFullScreenAd() {
+        assertFalse(appOpen(ok.copy(lastFullScreenAdAtMs = now - (90 * sec - 1))))
+        assertTrue(appOpen(ok.copy(lastFullScreenAdAtMs = now - 90 * sec)))
+        assertTrue(appOpen(ok.copy(lastFullScreenAdAtMs = 0)))
     }
 
     @Test

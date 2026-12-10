@@ -5,6 +5,7 @@ import com.simobr.spotthechameleon.core.domain.crickets.LedgerEntry
 import com.simobr.spotthechameleon.core.domain.crickets.LedgerReason
 import com.simobr.spotthechameleon.core.domain.crickets.Mode
 import com.simobr.spotthechameleon.core.domain.crickets.Purchase
+import com.simobr.spotthechameleon.core.domain.crickets.SpendDecision
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -65,33 +66,44 @@ class CricketsTest {
     fun spendNeedsTheFullPrice() {
         val two = listOf(e(2, LedgerReason.INSTALL))
         val three = listOf(e(3, LedgerReason.INSTALL))
-        assertNull(Crickets.spend(two, Purchase.SQUINT, now))
-        assertEquals(e(-3, LedgerReason.SQUINT), Crickets.spend(three, Purchase.SQUINT, now))
+        assertEquals(SpendDecision.TooFewCrickets, Crickets.spend(two, Purchase.SQUINT, now))
+        assertEquals(SpendDecision.Allowed(e(-3, LedgerReason.SQUINT)), Crickets.spend(three, Purchase.SQUINT, now))
         val ledger39 = listOf(install, e(33, LedgerReason.REWARDED))
         val ledger40 = listOf(install, e(34, LedgerReason.REWARDED))
-        assertNull(Crickets.spend(ledger39, Purchase.UNLOCK_SPEED, now))
-        assertEquals(e(-40, LedgerReason.UNLOCK_SPEED), Crickets.spend(ledger40, Purchase.UNLOCK_SPEED, now))
+        assertEquals(SpendDecision.TooFewCrickets, Crickets.spend(ledger39, Purchase.UNLOCK_SPEED, now))
+        assertEquals(SpendDecision.Allowed(e(-40, LedgerReason.UNLOCK_SPEED)), Crickets.spend(ledger40, Purchase.UNLOCK_SPEED, now))
         val ledger59 = listOf(install, e(53, LedgerReason.REWARDED))
         val ledger60 = listOf(install, e(54, LedgerReason.REWARDED))
-        assertNull(Crickets.spend(ledger59, Purchase.UNLOCK_WALLPAPER, now))
-        assertEquals(e(-60, LedgerReason.UNLOCK_WALLPAPER), Crickets.spend(ledger60, Purchase.UNLOCK_WALLPAPER, now))
+        assertEquals(SpendDecision.TooFewCrickets, Crickets.spend(ledger59, Purchase.UNLOCK_WALLPAPER, now))
+        assertEquals(SpendDecision.Allowed(e(-60, LedgerReason.UNLOCK_WALLPAPER)), Crickets.spend(ledger60, Purchase.UNLOCK_WALLPAPER, now))
     }
 
     @Test
     fun unlockedModesComeFromUnlockRows() {
-        assertEquals(setOf(Mode.HUNT), Crickets.unlockedModes(emptyList()))
-        assertEquals(setOf(Mode.HUNT), Crickets.unlockedModes(listOf(install, e(-3, LedgerReason.SQUINT))))
-        assertEquals(setOf(Mode.HUNT, Mode.SPEED), Crickets.unlockedModes(listOf(e(-40, LedgerReason.UNLOCK_SPEED))))
+        assertEquals(setOf(Mode.HUNT), Crickets.modes(emptyList()))
+        assertEquals(setOf(Mode.HUNT), Crickets.modes(listOf(install, e(-3, LedgerReason.SQUINT))))
+        assertEquals(setOf(Mode.HUNT, Mode.SPEED), Crickets.modes(listOf(e(-40, LedgerReason.UNLOCK_SPEED))))
         assertEquals(
             setOf(Mode.HUNT, Mode.SPEED, Mode.WALLPAPER),
-            Crickets.unlockedModes(listOf(e(-40, LedgerReason.UNLOCK_SPEED), e(-60, LedgerReason.UNLOCK_WALLPAPER))),
+            Crickets.modes(listOf(e(-40, LedgerReason.UNLOCK_SPEED), e(-60, LedgerReason.UNLOCK_WALLPAPER))),
         )
     }
 
     @Test
     fun anUnlockedModeCannotBeBoughtAgain() {
         val ledger = listOf(e(200, LedgerReason.REWARDED), e(-40, LedgerReason.UNLOCK_SPEED))
-        assertNull(Crickets.spend(ledger, Purchase.UNLOCK_SPEED, now))
+        assertEquals(SpendDecision.AlreadyUnlocked, Crickets.spend(ledger, Purchase.UNLOCK_SPEED, now))
+        assertEquals(SpendDecision.AlreadyUnlocked, Crickets.spend(0, setOf(Mode.HUNT, Mode.SPEED), Purchase.UNLOCK_SPEED, now))
+    }
+
+    @Test
+    fun sumOverloadsAgreeWithTheListRules() {
+        assertEquals(0, Crickets.balanceOfSum(-3))
+        assertEquals(7, Crickets.balanceOfSum(7))
+        assertEquals(SpendDecision.TooFewCrickets, Crickets.spend(2, setOf(Mode.HUNT), Purchase.SQUINT, now))
+        assertEquals(SpendDecision.Allowed(e(-3, LedgerReason.SQUINT)), Crickets.spend(3, setOf(Mode.HUNT), Purchase.SQUINT, now))
+        assertEquals(setOf(Mode.HUNT, Mode.WALLPAPER), Crickets.modesOf(setOf(LedgerReason.UNLOCK_WALLPAPER)))
+        assertNull(Crickets.installGrant(hasInstallRow = true, nowMs = now))
     }
 
     @Test

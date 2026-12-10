@@ -29,10 +29,19 @@ enum class Purchase(val reason: LedgerReason, val cost: Int, val unlocks: Mode?)
     UNLOCK_WALLPAPER(LedgerReason.UNLOCK_WALLPAPER, cost = 60, unlocks = Mode.WALLPAPER),
 }
 
+/** The answer to "may I buy this?": the row to insert, or why not. */
+sealed interface SpendDecision {
+    data class Allowed(val entry: LedgerEntry) : SpendDecision
+
+    data object TooFewCrickets : SpendDecision
+
+    data object AlreadyUnlocked : SpendDecision
+}
+
 /**
- * Crickets rules (LOGIC L5 + kit decision): pure functions over ledger entries. Balance is the sum
- * of the ledger, never below 0, never stored. Earn functions return the row to insert, or null when
- * there is nothing to earn; [spend] returns null when the purchase is not allowed.
+ * Crickets rules (LOGIC L5 + kit decision): pure functions over the ledger. Balance is the sum of
+ * the ledger, never below 0, never stored. Each rule has one body; the list overloads and the
+ * SUM / reason-set overloads (what the database reads) share it.
  */
 object Crickets {
     const val INSTALL_GRANT = 6
@@ -42,11 +51,17 @@ object Crickets {
     /** floor(cleared ÷ 2): +1 for every 2 levels cleared in a Hunt run. */
     private const val LEVELS_PER_CRICKET = 2
 
-    fun balance(entries: List<LedgerEntry>): Int = entries.sumOf { it.amount }.coerceAtLeast(0)
+    /** Balance from SUM(amount): never below 0. */
+    fun balanceOfSum(sum: Int): Int = sum.coerceAtLeast(0)
 
-    /** The +6 a new install starts with; null once the ledger has it. */
+    fun balance(entries: List<LedgerEntry>): Int = balanceOfSum(entries.sumOf { it.amount })
+
+    /** The +6 a new install starts with; null once the ledger has an install row. */
+    fun installGrant(hasInstallRow: Boolean, nowMs: Long): LedgerEntry? =
+        if (hasInstallRow) null else LedgerEntry(INSTALL_GRANT, LedgerReason.INSTALL, nowMs)
+
     fun installGrant(entries: List<LedgerEntry>, nowMs: Long): LedgerEntry? =
-        if (entries.any { it.reason == LedgerReason.INSTALL }) null else LedgerEntry(INSTALL_GRANT, LedgerReason.INSTALL, nowMs)
+        installGrant(entries.any { it.reason == LedgerReason.INSTALL }, nowMs)
 
     fun huntCrickets(levelsCleared: Int): Int = levelsCleared.coerceAtLeast(0) / LEVELS_PER_CRICKET
 
@@ -59,22 +74,25 @@ object Crickets {
     /** Rewarded video from the crickets sheet: +10 (credit only in onUserEarnedReward). */
     fun rewardedEarn(nowMs: Long): LedgerEntry = LedgerEntry(REWARDED_REWARD, LedgerReason.REWARDED, nowMs)
 
-    fun canAfford(entries: List<LedgerEntry>, purchase: Purchase): Boolean = balance(entries) >= purchase.cost
+    fun canAfford(balance: Int, purchase: Purchase): Boolean = balance >= purchase.cost
 
-    /** The spend row, or null if the balance is too low or the mode is already unlocked. */
-    fun spend(entries: List<LedgerEntry>, purchase: Purchase, nowMs: Long): LedgerEntry? {
-        val mode = purchase.unlocks
-        if (mode != null && mode in unlockedModes(entries)) return null
-        if (!canAfford(entries, purchase)) return null
-        return LedgerEntry(-purchase.cost, purchase.reason, nowMs)
+    fun canAfford(entries: List<LedgerEntry>, purchase: Purchase): Boolean = canAfford(balance(entries), purchase)
+
+    /** Refuses an unlock that is already owned, then a balance below the price. */
+    fun spend(balance: Int, unlocked: Set<Mode>, purchase: Purchase, nowMs: Long): SpendDecision = when {
+        purchase.unlocks != null && purchase.unlocks in unlocked -> SpendDecision.AlreadyUnlocked
+        !canAfford(balance, purchase) -> SpendDecision.TooFewCrickets
+        else -> SpendDecision.Allowed(LedgerEntry(-purchase.cost, purchase.reason, nowMs))
     }
+
+    fun spend(entries: List<LedgerEntry>, purchase: Purchase, nowMs: Long): SpendDecision =
+        spend(balance(entries), modes(entries), purchase, nowMs)
 
     /** HUNT + every mode with an unlock_* row in the ledger. */
-    fun unlockedModes(entries: List<LedgerEntry>): Set<Mode> {
-        val reasons = entries.mapTo(HashSet()) { it.reason }
-        return buildSet {
-            add(Mode.HUNT)
-            Purchase.entries.forEach { p -> if (p.unlocks != null && p.reason in reasons) add(p.unlocks) }
-        }
+    fun modesOf(reasons: Set<LedgerReason>): Set<Mode> = buildSet {
+        add(Mode.HUNT)
+        Purchase.entries.forEach { p -> if (p.unlocks != null && p.reason in reasons) add(p.unlocks) }
     }
+
+    fun modes(entries: List<LedgerEntry>): Set<Mode> = modesOf(entries.mapTo(HashSet()) { it.reason })
 }

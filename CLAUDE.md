@@ -56,7 +56,7 @@ Source of truth lives in `design/`. Read it before touching any screen.
 
 ## Ads (exact rules — LOGIC wins if this summary is ever wrong)
 - UMP consent runs before any ad request; `MobileAds.initialize()` only after `canRequestAds()`.
-- Rewarded only after an explicit tap. Interstitial only at the natural end listed on LOGIC. One adaptive banner on one secondary screen only. App-open from the 3rd session, max once per 4 h, never when resuming mid-game.
+- Rewarded only after an explicit tap. Interstitial only at the natural end listed on LOGIC. One adaptive banner on one secondary screen only. App-open: cold start, session >= 3, only if the ad loaded less than 4 h ago; never when resuming mid-game.
 - Never an ad over gameplay. Session = cold start or return after ≥ 30 min in background.
 - Test ads are controlled by the gradle property `chameleon.useTestAds` (default true). Real IDs come from `local.properties` into BuildConfig, never from code or prompts. Simo never taps his own real ads.
 
