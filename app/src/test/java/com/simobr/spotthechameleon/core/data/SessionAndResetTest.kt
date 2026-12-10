@@ -106,12 +106,27 @@ class SessionAndResetTest {
     // ---- reset -------------------------------------------------------------------------------
 
     @Test
-    fun resetIsAFreshInstallThatSkipsOnboardingAndKeepsSettings() = runBlocking {
+    fun resetIsAFreshInstallThatSkipsOnboardingAndKeepsSettingsAndAdPacing() = runBlocking {
         crickets.ensureInstallGrant()
         repeat(6) { crickets.earnRewarded() }
         crickets.spend(Purchase.UNLOCK_SPEED)
         progress.update {
-            it.copy(bestLevel = 21, foundSpecies = setOf("veiled", "panther"), equipped = "panther", sessions = 9, onboarded = true)
+            it.copy(
+                bestLevel = 21,
+                bestEye = 2.6f,
+                foundSpecies = setOf("veiled", "panther"),
+                equipped = "panther",
+                dailyLastDate = LocalDate.of(2026, 12, 8),
+                dailyLastScore = 17,
+                dailyStreak = 5,
+                dailyTotal = 41,
+                sessions = 9,
+                runsSinceInterstitial = 2,
+                rewardedToday = 5,
+                rewardedDate = LocalDate.of(2026, 12, 9),
+                lastFullScreenAdAt = 123_456L,
+                onboarded = true,
+            )
         }
         settings.setSound(false)
         settings.setBrightnessBoost(true)
@@ -122,7 +137,15 @@ class SessionAndResetTest {
         assertEquals(listOf(LedgerEntry(6, LedgerReason.INSTALL, NOW)), crickets.entries.first())
         assertEquals(6, crickets.balance.first())
         assertEquals(setOf(Mode.HUNT), crickets.modes.first())
-        assertEquals(Progress(onboarded = true), progress.progress.first())
+        val expected = Progress(
+            onboarded = true,
+            sessions = 9,
+            runsSinceInterstitial = 2,
+            rewardedToday = 5,
+            rewardedDate = LocalDate.of(2026, 12, 9),
+            lastFullScreenAdAt = 123_456L,
+        )
+        assertEquals(expected, progress.progress.first())
         assertEquals(settingsBefore, settings.settings.first())
     }
 
