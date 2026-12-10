@@ -36,6 +36,54 @@
       "hex": "#CFCABF",
       "use": "tile greyed out by Squint",
       "source": "Components > Tile states 'squinted (disabled)': Board tile bg '#CFCABF'"
+    },
+    {
+      "name": "species tint veiled",
+      "hex": "#E4F3C4",
+      "use": "15 / 20 species art panel: veiled",
+      "source": "Source SP.veiled.tint: '#E4F3C4'"
+    },
+    {
+      "name": "species tint panther",
+      "hex": "#D9EEF7",
+      "use": "15 / 20 species art panel: panther",
+      "source": "Source SP.panther.tint: '#D9EEF7'"
+    },
+    {
+      "name": "species tint jacksons",
+      "hex": "#DDF3E4",
+      "use": "15 / 20 species art panel: jacksons",
+      "source": "Source SP.jackson.tint: '#DDF3E4'"
+    },
+    {
+      "name": "species tint carpet",
+      "hex": "#EEF2D6",
+      "use": "15 / 20 species art panel: carpet",
+      "source": "Source SP.carpet.tint: '#EEF2D6'"
+    },
+    {
+      "name": "species tint flap necked",
+      "hex": "#E7F3D2",
+      "use": "15 / 20 species art panel: flap_necked",
+      "source": "Source SP.flap.tint: '#E7F3D2'"
+    },
+    {
+      "name": "species tint parsons",
+      "hex": "#D8EFE9",
+      "use": "15 / 20 species art panel: parsons",
+      "source": "Source SP.parson.tint: '#D8EFE9'"
+    },
+    {
+      "name": "species tint brookesia micra",
+      "hex": "#F1E6D6",
+      "use": "15 / 20 species art panel: brookesia_micra",
+      "source": "Source SP.micra.tint: '#F1E6D6'"
+    },
+    {
+      "name": "species tint unfound",
+      "hex": "#ECEFDF",
+      "use": "19 slot not found yet; 15 fallback for a species with no tint",
+      "source": "Source Field Guide slots: tint: id ? SP[id].tint : '#ECEFDF'"
     }
   ]
 }

@@ -53,6 +53,12 @@ object ChameleonRadii {
     val timerBar: Dp = 5.dp
     /** Reveal shards: border-radius 3px. */
     val shard: Dp = 3.dp
+    /** 15: species art panel, border-radius 24px (source). */
+    val sheetArt: Dp = 24.dp
+    /** 15: sheet drag handle 32 × 4, radius 2. */
+    val sheetHandle: Dp = 2.dp
+    /** 14: confetti piece rx 2 (source svg). */
+    val confetti: Dp = 2.dp
 }
 
 /**
@@ -99,6 +105,8 @@ object ChameleonAlpha {
     /** Blossom speckle: 30 % white / 9 % black. */
     const val speckleWhite = 0.30f
     const val speckleBlack = 0.09f
+    /** 15: sheet scrim rgba(16,38,26,.55) = Ink at 55 %. */
+    const val scrim = 0.55f
 }
 
 /** Motion tokens. "Remove animations" (system animator scale 0) makes every duration 0. */
@@ -139,6 +147,19 @@ data class ChameleonMotion(val reduced: Boolean = false) {
     /** 11: bar pulses opacity 1 → .6, 500 ms, each second (reduced motion: colour change only). */
     val timerPulse: Int get() = d(500)
 
+    // Run over (captions 13, 14, 15)
+    /** 13: chameleon slides up 24 dp + fade, 300 ms. */
+    val runOverEnter: Int get() = d(300)
+    /** 13: stats count up 500 ms, 80 ms stagger. */
+    val statCount: Int get() = d(500)
+    val statStagger: Int get() = d(80)
+    /** 14: badge scales 0 → 1.1 → 1, 350 ms. */
+    val badgePop: Int get() = d(350)
+    /** 14: confetti gravity fall 1600 ms (reduced motion: no confetti). */
+    val confettiFall: Int get() = d(1600)
+    /** 15: chameleon drops onto the branch, 250 ms overshoot. */
+    val speciesDrop: Int get() = d(250)
+
     private fun d(ms: Int) = if (reduced) 0 else ms
 
     companion object {
@@ -177,6 +198,11 @@ data class ChameleonMotion(val reduced: Boolean = false) {
         const val lifeLostRotation = -8f
         /** 11: bar opacity dips to .6. */
         const val timerPulseAlpha = 0.6f
+        /** 14: badge peak scale 1.1; choreography (not on the board): the peak at 60 % of the 350 ms. */
+        const val badgePopPeak = 1.1f
+        const val badgePopPeakAt = 0.6f
+        /** 14: 40 confetti pieces. */
+        const val confettiCount = 40
     }
 }
 
@@ -267,6 +293,49 @@ object ChameleonSizes {
     val playToastPaddingV: Dp = 10.dp
     /** Pause cover icon: no frame draws the cover; 48 dp chosen in the P06 review (not from the design). */
     val pauseCoverIcon: Dp = 48.dp
+    // Run over 13 / 14 (source CSS)
+    /** 13: chameleon art width 200 (viewBox 226 × 90 with the tongue). */
+    val runOverArt: Dp = 200.dp
+    /** 13: 8 dp column gap + 8 dp h3 margin above the title. */
+    val runOverTitleTop: Dp = 16.dp
+    /** 13: stats grid gap 8, padding 24 above. */
+    val statsGap: Dp = 8.dp
+    val statsTop: Dp = 24.dp
+    /** 13: stat card padding 14 × 8, value/label gap 2. */
+    val statPaddingV: Dp = 14.dp
+    val statPaddingH: Dp = 8.dp
+    val statGap: Dp = 2.dp
+    /** 14: gold ring inset 0 0 0 2px Sun. */
+    val statRing: Dp = 2.dp
+    /** 13: "Your best" line padding 12 above. */
+    val bestLineTop: Dp = 12.dp
+    /** 13: the share icon row padding 0 8. */
+    val runOverTopBarEnd: Dp = 8.dp
+    /** 14: badge height 32, padding 0 12, gap 6, star 18. */
+    val badgePaddingH: Dp = 12.dp
+    val badgeGap: Dp = 6.dp
+    /** 13: the chameleon slides up 24 dp (also the 15 drop height; the 15 caption gives none). */
+    val runOverSlide: Dp = 24.dp
+    /** 14: confetti piece 10 × 6 (source svg). */
+    val confettiWidth: Dp = 10.dp
+    val confettiHeight: Dp = 6.dp
+
+    // 15 sheet (source CSS)
+    /** Drag handle 32 × 4, 12 dp from the top. */
+    val sheetHandleWidth: Dp = 32.dp
+    val sheetHandleHeight: Dp = 4.dp
+    val sheetHandleTop: Dp = 12.dp
+    /** Art panel: margin 20 above, padding 24 above and below; art 250 × 96. */
+    val sheetArtTop: Dp = 20.dp
+    val sheetArtPadding: Dp = 24.dp
+    val sheetArtWidth: Dp = 250.dp
+    /** Text block: padding 20 above, 6 dp gaps, body margin 6 more. */
+    val sheetTextTop: Dp = 20.dp
+    val sheetTextGap: Dp = 6.dp
+    /** Buttons: padding 24 above and below (bottom = safe bottom), gap 10. */
+    val sheetButtonsTop: Dp = 24.dp
+    val sheetBottom: Dp = 24.dp
+
     /** Squint button icon (specs 06, 12: 24 dp). */
     val squintIcon: Dp = 24.dp
 }
@@ -276,6 +345,25 @@ object ChameleonSizes {
  * the tile size t = (board − gap · (n − 1)) / n.
  */
 @Immutable
+/**
+ * 14 confetti flight. The caption gives the count (40), the fall (1600 ms, gravity) and the origin
+ * (the chameleon); the source svg gives size 10 × 6, rx 2, scale .9–1.6 and the four colours. The
+ * spread, lift and gravity below are not in the design (chosen so the pieces cover the screen as in
+ * the 14 frame and leave it by the end of the fall). Fractions of the screen; time 0..1.
+ */
+object ChameleonConfetti {
+    const val spreadX = 0.6f
+    const val liftMin = 0.3f
+    const val liftMax = 0.9f
+    const val gravity = 3.6f
+    const val scaleMin = 0.9f
+    const val scaleMax = 1.6f
+    /** Turns of spin over the fall. */
+    const val spinTurns = 2f
+    /** Fixed seed: the burst looks the same every time (SplitMix64, core/domain). */
+    const val SEED = 14L
+}
+
 object ChameleonTileGeometry {
     /** TOKENS.md "tile = 22% of tile size" (Leaf). */
     const val radiusFraction = 0.22f
@@ -311,4 +399,9 @@ object ChameleonTileGeometry {
     const val tongueRootFraction = 170f / 226f
     /** Kit decision: the species drawable takes 182 / 226 of the tongue art's width, left-aligned. */
     const val tongueSpeciesWidthFraction = 182f / 226f
+
+    /** 15: the art box is the viewBox −4 26 250 96 (branch art, not in the kit); the species (182 × 90) sits at x 14. */
+    const val sheetArtAspect = 250f / 96f
+    const val sheetSpeciesX = 18f / 250f
+    const val sheetSpeciesWidth = 182f / 250f
 }

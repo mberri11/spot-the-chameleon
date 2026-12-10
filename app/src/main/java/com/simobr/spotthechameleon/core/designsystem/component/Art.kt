@@ -1,5 +1,8 @@
 package com.simobr.spotthechameleon.core.designsystem.component
 
+import com.simobr.spotthechameleon.core.designsystem.theme.hexColor
+import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
+import com.simobr.spotthechameleon.core.domain.content.SpeciesPattern
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -207,4 +210,15 @@ fun ChameleonArt(
         contentScale = ContentScale.Fit,
         modifier = modifier.aspectRatio(drawn.viewportWidth / drawn.viewportHeight),
     )
+}
+
+/** A drawn species' colours (content/species.json) as a palette. */
+fun SpeciesArt.palette(): ChameleonPalette = ChameleonPalette(hexColor(body), hexColor(accent), hexColor(belly))
+
+/** content/species.json pattern → drawing template. */
+fun SpeciesArt.chameleonPattern(): ChameleonPattern = when (pattern) {
+    SpeciesPattern.BANDS -> ChameleonPattern.Bands
+    SpeciesPattern.SPOTS -> ChameleonPattern.Spots
+    SpeciesPattern.SPECKLE -> ChameleonPattern.Speckle
+    SpeciesPattern.NONE -> ChameleonPattern.None
 }

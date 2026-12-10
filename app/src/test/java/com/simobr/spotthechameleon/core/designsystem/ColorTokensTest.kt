@@ -38,6 +38,14 @@ class ColorTokensTest {
             "error toast fill" to ChameleonColors.ErrorToastFill,
             "error toast text" to ChameleonColors.ErrorToastText,
             "squinted tile" to ChameleonColors.SquintedTile,
+            "species tint veiled" to ChameleonColors.SpeciesTintVeiled,
+            "species tint panther" to ChameleonColors.SpeciesTintPanther,
+            "species tint jacksons" to ChameleonColors.SpeciesTintJacksons,
+            "species tint carpet" to ChameleonColors.SpeciesTintCarpet,
+            "species tint flap necked" to ChameleonColors.SpeciesTintFlapNecked,
+            "species tint parsons" to ChameleonColors.SpeciesTintParsons,
+            "species tint brookesia micra" to ChameleonColors.SpeciesTintBrookesiaMicra,
+            "species tint unfound" to ChameleonColors.SpeciesTintUnfound,
         )
         assertEquals(extra.keys, kotlin.keys)
         extra.forEach { (name, hex) -> assertEquals(name, color(hex), kotlin.getValue(name)) }
