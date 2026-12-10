@@ -93,3 +93,11 @@ fun Route.label(): Int = when (this) {
     is Route.LockedMode -> if (mode == PlayMode.SPEED) R.string.shell_22_speed else R.string.shell_22_wallpaper
     Route.Settings -> R.string.shell_23
 }
+
+/** The mode's name as the play screen subtitle shows it ("Hunt · 3×3"). */
+@StringRes
+fun PlayMode.nameRes(): Int = when (this) {
+    PlayMode.HUNT -> R.string.mode_hunt
+    PlayMode.SPEED -> R.string.mode_speed
+    PlayMode.WALLPAPER -> R.string.mode_wallpaper
+}

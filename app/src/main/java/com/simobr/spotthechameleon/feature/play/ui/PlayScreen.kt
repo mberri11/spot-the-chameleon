@@ -1,0 +1,297 @@
+package com.simobr.spotthechameleon.feature.play.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.min
+import com.simobr.spotthechameleon.R
+import com.simobr.spotthechameleon.core.designsystem.component.ButtonStyle
+import com.simobr.spotthechameleon.core.designsystem.component.ChameleonButton
+import com.simobr.spotthechameleon.core.designsystem.component.ChameleonIcon
+import com.simobr.spotthechameleon.core.designsystem.component.ChameleonIconButton
+import com.simobr.spotthechameleon.core.designsystem.component.ChameleonPalette
+import com.simobr.spotthechameleon.core.designsystem.component.ChameleonPattern
+import com.simobr.spotthechameleon.core.designsystem.component.ChameleonToast
+import com.simobr.spotthechameleon.core.designsystem.component.CricketsChip
+import com.simobr.spotthechameleon.core.designsystem.component.Habitat
+import com.simobr.spotthechameleon.core.designsystem.component.LeaveDialog
+import com.simobr.spotthechameleon.core.designsystem.component.LivesRow
+import com.simobr.spotthechameleon.core.designsystem.component.PlayBoard
+import com.simobr.spotthechameleon.core.designsystem.component.PlayBoardState
+import com.simobr.spotthechameleon.core.designsystem.component.RevealKind
+import com.simobr.spotthechameleon.core.designsystem.component.TimerBar
+import com.simobr.spotthechameleon.core.designsystem.component.ToastSize
+import com.simobr.spotthechameleon.core.designsystem.component.ToastTone
+import com.simobr.spotthechameleon.core.designsystem.component.WrongTap
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
+import com.simobr.spotthechameleon.core.designsystem.theme.hexColor
+import com.simobr.spotthechameleon.core.domain.content.SpeciesPattern
+import com.simobr.spotthechameleon.core.domain.run.Countdown
+import com.simobr.spotthechameleon.core.domain.run.RunReducer
+import com.simobr.spotthechameleon.core.domain.run.RunTiming
+import com.simobr.spotthechameleon.feature.play.state.Equipped
+import com.simobr.spotthechameleon.feature.play.state.Phase
+import com.simobr.spotthechameleon.feature.play.state.PlayMessage
+import com.simobr.spotthechameleon.feature.play.state.PlayState
+import com.simobr.spotthechameleon.feature.play.state.PlayUiState
+
+/** What the play screen calls back. */
+class PlayActions(
+    val onClose: () -> Unit,
+    val onTileDown: (Int) -> Unit,
+    val onDealt: () -> Unit,
+    val onSquint: () -> Unit,
+    val onKeep: () -> Unit,
+    val onLeave: () -> Unit,
+)
+
+/**
+ * 06–12 Play, stateless. [remainingMs] is the running timer: the bar reads it in the draw phase,
+ * the number recomposes only when the tenth changes.
+ */
+@Composable
+fun PlayScreen(
+    state: PlayUiState,
+    @StringRes modeName: Int,
+    remainingMs: () -> Long,
+    actions: PlayActions,
+    modifier: Modifier = Modifier,
+    drawOverBoard: (DrawScope.(tile: (Int) -> Rect) -> Unit)? = null,
+) {
+    val play = state.play
+    val sizes = ChameleonTheme.sizes
+    val spacing = ChameleonTheme.spacing
+    val safe = WindowInsets.safeDrawing.union(WindowInsets(top = spacing.safeTop, bottom = spacing.safeBottom))
+    Column(
+        modifier
+            .fillMaxSize()
+            .background(ChameleonColors.Surface)
+            .windowInsetsPadding(safe),
+    ) {
+        TopBar(play.level, modeName, play.board.grid, play.lives, actions.onClose)
+        TimerRow(remainingMs, play.boardTimeMs)
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            // LOGIC L3: board = min(width, height available) − 32 dp, always square.
+            val board = min(maxWidth, maxHeight - sizes.playHintHeight) - sizes.boardInset * 2
+            Column(Modifier.fillMaxSize()) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(board + sizes.boardInset * 2)
+                        .background(ChameleonColors.PlayPanel),
+                ) {
+                    PlayBoard(
+                        state = play.toBoardState(),
+                        equipped = state.equipped.toPalette(),
+                        equippedPattern = state.equipped.pattern.toArt(),
+                        onTileDown = actions.onTileDown,
+                        onDealt = actions.onDealt,
+                        enabled = play.phase == Phase.PLAYING,
+                        drawOver = drawOverBoard,
+                        modifier = Modifier.size(board + sizes.tileTouchOutset * 2),
+                    )
+                }
+                MessageRow(play.message)
+            }
+        }
+        BottomRow(state, actions.onSquint)
+    }
+    if (play.phase == Phase.PAUSED) {
+        LeaveDialog(
+            title = stringResource(R.string.leave_run_title),
+            body = stringResource(R.string.leave_run_body),
+            keep = stringResource(R.string.leave_keep),
+            leave = stringResource(R.string.leave_leave),
+            onKeep = actions.onKeep,
+            onLeave = actions.onLeave,
+        )
+    }
+}
+
+@Composable
+private fun TopBar(level: Int, @StringRes modeName: Int, grid: Int, lives: Int, onClose: () -> Unit) {
+    val sizes = ChameleonTheme.sizes
+    // Spec: ✕ 48 dp at x 8 · title centred in x 56–248 · lives box 104 dp (hearts end 8 dp inside it).
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(sizes.playTopBarHeight)
+            .padding(horizontal = sizes.playTopBarStart),
+    ) {
+        ChameleonIconButton(
+            R.drawable.ic_close,
+            contentDescription = stringResource(R.string.play_close),
+            onClick = onClose,
+        )
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(stringResource(R.string.play_level, level), style = ChameleonTheme.type.title, color = ChameleonColors.Ink)
+            Text(
+                stringResource(R.string.play_subtitle, stringResource(modeName), grid, grid),
+                style = ChameleonTheme.type.caption,
+                color = ChameleonColors.Ink2,
+            )
+        }
+        Box(Modifier.width(sizes.playLivesBox), contentAlignment = Alignment.CenterEnd) {
+            LivesRow(
+                lives = lives,
+                max = RunReducer.START_LIVES,
+                modifier = Modifier.padding(end = sizes.playTopBarStart),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TimerRow(remainingMs: () -> Long, boardTimeMs: Long) {
+    val sizes = ChameleonTheme.sizes
+    val remaining by rememberUpdatedState(remainingMs)
+    val tenths by remember { derivedStateOf { Countdown.tenths(remaining()) } }
+    val low by remember { derivedStateOf { Countdown.isLow(remaining()) } }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(sizes.playTimerRowHeight),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(sizes.playTimerGap),
+            modifier = Modifier
+                .padding(top = ChameleonTheme.spacing.s8, start = sizes.playTimerRowPadding, end = sizes.playTimerRowPadding)
+                .height(sizes.timerIcon),
+        ) {
+            ChameleonIcon(
+                R.drawable.ic_timer,
+                contentDescription = null,
+                tint = if (low) ChameleonColors.Tongue else ChameleonColors.Jungle,
+                size = sizes.timerIcon,
+            )
+            TimerBar(
+                fraction = { remaining().toFloat() / boardTimeMs },
+                low = low,
+                msIntoSecond = { ((RunTiming.MS_PER_S - remaining() % RunTiming.MS_PER_S) % RunTiming.MS_PER_S).toInt() },
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                stringResource(R.string.play_seconds, tenths / TENTHS_PER_S),
+                style = ChameleonTheme.type.timer,
+                color = if (low) ChameleonColors.TongueText else ChameleonColors.Ink,
+                textAlign = TextAlign.End,
+                maxLines = 1,
+                modifier = Modifier.width(sizes.playTimerLabelWidth),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MessageRow(message: PlayMessage) {
+    val sizes = ChameleonTheme.sizes
+    Box(
+        contentAlignment = Alignment.TopCenter,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(sizes.playHintHeight)
+            .padding(top = sizes.playHintTop),
+    ) {
+        when (message) {
+            PlayMessage.Hint -> Text(
+                stringResource(R.string.play_hint),
+                style = ChameleonTheme.type.hint,
+                color = ChameleonColors.Ink2,
+                textAlign = TextAlign.Center,
+            )
+            is PlayMessage.Found -> ChameleonToast(
+                stringResource(R.string.play_found, message.tenths / TENTHS_PER_S),
+                ToastTone.Success,
+                size = ToastSize.Play,
+            )
+            is PlayMessage.Wrong -> ChameleonToast(
+                pluralStringResource(R.plurals.play_wrong, message.livesLeft, message.livesLeft),
+                ToastTone.Error,
+                size = ToastSize.Play,
+            )
+        }
+    }
+}
+
+@Composable
+private fun BottomRow(state: PlayUiState, onSquint: () -> Unit) {
+    val sizes = ChameleonTheme.sizes
+    val on = state.play.squintUsed
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(sizes.playBottomGap),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(sizes.playBottomRowHeight)
+            .padding(horizontal = ChameleonTheme.spacing.screenMarginCards),
+    ) {
+        ChameleonButton(
+            text = if (on) stringResource(R.string.play_squint_on) else stringResource(R.string.play_squint, state.squintCost),
+            onClick = onSquint,
+            style = if (on) ButtonStyle.Active else ButtonStyle.Neutral,
+            icon = R.drawable.ic_squint,
+            iconSize = sizes.squintIcon,
+            modifier = Modifier.weight(1f),
+        )
+        CricketsChip(count = state.crickets, onClick = null, height = sizes.playCricketsChipHeight)
+    }
+}
+
+private fun PlayState.toBoardState() = PlayBoardState(
+    boardKey = boardKey,
+    n = board.grid,
+    base = hexColor(board.base),
+    odd = hexColor(board.odd),
+    oddIndex = board.oddIndex,
+    habitat = Habitat.valueOf(habitat),
+    dealing = phase == Phase.DEALING,
+    squinted = squinted,
+    reveal = when (phase) {
+        Phase.REVEAL_FOUND -> RevealKind.Found
+        Phase.REVEAL_TIMEOUT -> RevealKind.TimedOut
+        else -> null
+    },
+    wrong = wrong?.let { WrongTap(it.index, it.serial) },
+)
+
+private fun Equipped.toPalette() = ChameleonPalette(hexColor(body), hexColor(accent), hexColor(belly))
+
+private fun SpeciesPattern.toArt(): ChameleonPattern = when (this) {
+    SpeciesPattern.BANDS -> ChameleonPattern.Bands
+    SpeciesPattern.SPOTS -> ChameleonPattern.Spots
+    SpeciesPattern.SPECKLE -> ChameleonPattern.Speckle
+    SpeciesPattern.NONE -> ChameleonPattern.None
+}
+
+private const val TENTHS_PER_S = 10f

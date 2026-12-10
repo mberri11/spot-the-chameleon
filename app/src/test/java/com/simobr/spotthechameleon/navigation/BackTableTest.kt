@@ -1,6 +1,7 @@
 package com.simobr.spotthechameleon.navigation
 
 import android.app.Application
+import androidx.activity.compose.BackHandler
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -31,12 +32,20 @@ class BackTableTest {
 
     private lateinit var nav: NavHostController
     private val ambience = mutableListOf<AmbienceLevel>()
+    private var playBacks = 0
+    private var endRun: () -> Unit = {}
+
+    /** Stands in for 06–12 (the real screen needs Hilt; PlaySessionTest covers its rules). */
+    private val playStub = PlayScreenSlot { _, onRunOver, _ ->
+        BackHandler { playBacks += 1 }
+        endRun = onRunOver
+    }
 
     private fun host(start: Route = Route.Home) {
         compose.setContent {
             ChameleonTheme {
                 nav = rememberNavController()
-                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it })
+                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it }, playScreen = playStub)
             }
         }
         compose.waitForIdle()
@@ -107,20 +116,17 @@ class BackTableTest {
     }
 
     @Test
-    fun backOnABoardPausesThenKeepOrLeave() {
+    fun backOnABoardStaysOnTheBoardAndRunOverReplacesIt() {
         host()
         open(Route.Play(PlayMode.HUNT))
         back()
         assertAt(Route.Play::class)
-        compose.onNodeWithText(text(com.simobr.spotthechameleon.R.string.leave_run_title)).assertExists()
-        compose.onNodeWithText(text(com.simobr.spotthechameleon.R.string.leave_keep)).performClick()
-        compose.waitForIdle()
-        compose.onNodeWithText(text(com.simobr.spotthechameleon.R.string.leave_run_title)).assertDoesNotExist()
-        assertAt(Route.Play::class)
-        back()
-        compose.onNodeWithText(text(com.simobr.spotthechameleon.R.string.leave_leave)).performClick()
+        assertEquals(1, playBacks) // the screen got it (→ pause, L8)
+        compose.runOnUiThread { endRun() }
         compose.waitForIdle()
         assertAt(Route.RunOver::class)
+        back()
+        assertAt(Route.Home::class) // Play was popped: 13 → 05
     }
 
     @Test

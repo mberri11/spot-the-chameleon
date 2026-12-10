@@ -10,6 +10,19 @@
     <string name="nav_field_guide_short">Guide</string>
     <string name="nav_settings">Settings</string>
 
+    <!-- 06–12 Play (specs 06–12) -->
+    <string name="play_level">Level %1$d</string>
+    <string name="play_subtitle">%1$s · %2$d×%3$d</string>
+    <string name="mode_hunt">Hunt</string>
+    <string name="mode_speed">Speed</string>
+    <string name="mode_wallpaper">Wallpaper Hunt</string>
+    <string name="play_seconds">%1$.1f s</string>
+    <string name="play_hint">Tap the chameleon</string>
+    <string name="play_found">Found in %1$.1f s</string>
+    <string name="play_squint">Squint · %1$d</string>
+    <string name="play_squint_on">Squint on · half hidden</string>
+    <string name="play_close">Leave this run</string>
+
     <!-- 06 Back / ✕: Leave run? dialog (caption 06) -->
     <string name="leave_run_title">Leave this run?</string>
     <string name="leave_run_body">Your progress on this run is lost.</string>

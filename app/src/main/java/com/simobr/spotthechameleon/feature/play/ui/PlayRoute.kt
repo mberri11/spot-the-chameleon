@@ -1,0 +1,83 @@
+package com.simobr.spotthechameleon.feature.play.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.simobr.spotthechameleon.feature.play.state.Phase
+import com.simobr.spotthechameleon.feature.play.state.PlayEvent
+import com.simobr.spotthechameleon.feature.play.state.PlayUiState
+import com.simobr.spotthechameleon.feature.play.state.PlayViewModel
+
+/**
+ * 06–12 wired to [PlayViewModel]: the frame-time timer, Back / ✕ → pause (L8), ON_STOP → paused,
+ * and the one-shot exits (13 Run over, 21 crickets sheet).
+ */
+@Composable
+fun PlayRoute(
+    @StringRes modeName: Int,
+    onRunOver: () -> Unit,
+    onOpenCrickets: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: PlayViewModel = hiltViewModel(),
+    drawOverBoard: (DrawScope.(tile: (Int) -> Rect) -> Unit)? = null,
+    overlay: @Composable (PlayUiState) -> Unit = {},
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val remaining = viewModel.remainingMs.collectAsStateWithLifecycle()
+    val runOver by rememberUpdatedState(onRunOver)
+    val openCrickets by rememberUpdatedState(onOpenCrickets)
+
+    // Back on a board is never "leave the screen": it pauses (L8); ignored while dealing or revealing.
+    BackHandler { viewModel.onBack() }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onStop() }
+
+    // The level timer runs on frame time (monotonic), only while playing; a new board, a pause or
+    // a stop restarts the loop, so the first frame after it only sets the baseline.
+    val playing = state.play.phase == Phase.PLAYING
+    LaunchedEffect(playing, state.play.boardKey) {
+        if (!playing) return@LaunchedEffect
+        var last = NO_FRAME
+        while (true) {
+            withFrameNanos { now ->
+                if (last != NO_FRAME) viewModel.onFrame(now - last)
+                last = now
+            }
+        }
+    }
+
+    LaunchedEffect(viewModel) {
+        viewModel.events.collect { event ->
+            when (event) {
+                PlayEvent.RUN_OVER -> runOver()
+                PlayEvent.OPEN_CRICKETS -> openCrickets()
+            }
+        }
+    }
+
+    val actions = remember(viewModel) {
+        PlayActions(
+            onClose = viewModel::onBack,
+            onTileDown = viewModel::onTileDown,
+            onDealt = viewModel::onDealt,
+            onSquint = viewModel::onSquint,
+            onKeep = viewModel::onKeep,
+            onLeave = viewModel::onLeave,
+        )
+    }
+    PlayScreen(state, modeName, { remaining.value }, actions, modifier, drawOverBoard)
+    overlay(state)
+}
+
+private const val NO_FRAME = -1L
