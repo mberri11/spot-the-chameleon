@@ -48,12 +48,11 @@ fun ChameleonNavHost(
     }
 }
 
-/** Home full, play screens ducked, other screens off; null for a sheet (keeps the screen below). */
+/** Every screen plays the ambience, play screens ducked; null for a sheet (keeps the screen below). */
 fun ambienceFor(destination: NavDestination): AmbienceLevel? = when {
     destination.navigatorName == DIALOG_NAVIGATOR -> null
-    destination.hasRoute<Route.Home>() -> AmbienceLevel.FULL
     destination.hasRoute<Route.Play>() || destination.hasRoute<Route.HidePlay>() -> AmbienceLevel.DUCKED
-    else -> AmbienceLevel.OFF
+    else -> AmbienceLevel.FULL
 }
 
 private const val DIALOG_NAVIGATOR = "dialog"

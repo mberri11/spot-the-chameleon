@@ -182,7 +182,7 @@ class BackTableTest {
     }
 
     @Test
-    fun ambienceFullOnHomeDuckedOnBoardsOffElsewhereSheetsKeepTheirScreen() {
+    fun ambienceFullEverywhereDuckedOnBoardsSheetsKeepTheirScreen() {
         host()
         assertEquals(AmbienceLevel.FULL, ambience.last())
         open(Route.Play(PlayMode.HUNT))
@@ -192,10 +192,18 @@ class BackTableTest {
         open(Route.HidePlay)
         assertEquals(AmbienceLevel.DUCKED, ambience.last())
         go { navigateToTab(Route.FieldGuide) }
-        assertEquals(AmbienceLevel.OFF, ambience.last())
+        assertEquals(AmbienceLevel.FULL, ambience.last())
         go { navigateToTab(Route.Home) }
         assertEquals(AmbienceLevel.FULL, ambience.last())
         open(Route.HideResult)
-        assertEquals(AmbienceLevel.OFF, ambience.last())
+        assertEquals(AmbienceLevel.FULL, ambience.last())
+    }
+
+    @Test
+    fun onboardingPlaysTheAmbienceToo() {
+        host(Route.Onboarding)
+        assertEquals(AmbienceLevel.FULL, ambience.last())
+        open(Route.AdsExplainer)
+        assertEquals(AmbienceLevel.FULL, ambience.last())
     }
 }
