@@ -12,13 +12,15 @@ import com.simobr.spotthechameleon.core.data.di.ApplicationScope
 import com.simobr.spotthechameleon.core.data.settings.SettingsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.lang.ref.WeakReference
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** The three haptics of the design (LOGIC / captions). */
-enum class Haptic { TICK, DOUBLE_TICK, HEAVY }
+/** The single-effect haptics of the design (LOGIC / captions); 13's long buzz is the platform long press. */
+enum class Haptic { TICK, DOUBLE_TICK, HEAVY, LONG_BUZZ }
 
 /**
  * The one haptics service: predefined effects only, gated by the Haptics setting.
@@ -58,14 +60,33 @@ class Haptics @Inject constructor(
 
     fun heavy() = perform(Haptic.HEAVY)
 
+    /** 13 entry: "long soft buzz". No predefined effect is long; the platform long-press one is the closest. */
+    fun longBuzz() = perform(Haptic.LONG_BUZZ)
+
+    /** 14 (and 18, 22): success = tick · tick · heavy (LOGIC haptics), [SUCCESS_STEP_MS] apart. */
+    fun success() {
+        if (!enabled) return
+        scope.launch(Dispatchers.Main) {
+            perform(Haptic.TICK)
+            delay(SUCCESS_STEP_MS)
+            perform(Haptic.TICK)
+            delay(SUCCESS_STEP_MS)
+            perform(Haptic.HEAVY)
+        }
+    }
+
     fun perform(haptic: Haptic) {
         if (!enabled) return
+        if (haptic == Haptic.LONG_BUZZ) {
+            view?.get()?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            return
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val effect = VibrationEffect.createPredefined(
                 when (haptic) {
                     Haptic.TICK -> VibrationEffect.EFFECT_TICK
                     Haptic.DOUBLE_TICK -> VibrationEffect.EFFECT_DOUBLE_CLICK
-                    Haptic.HEAVY -> VibrationEffect.EFFECT_HEAVY_CLICK
+                    Haptic.HEAVY, Haptic.LONG_BUZZ -> VibrationEffect.EFFECT_HEAVY_CLICK
                 },
             )
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -78,9 +99,14 @@ class Haptics @Inject constructor(
                 when (haptic) {
                     Haptic.TICK -> HapticFeedbackConstants.CLOCK_TICK
                     Haptic.DOUBLE_TICK -> HapticFeedbackConstants.VIRTUAL_KEY
-                    Haptic.HEAVY -> HapticFeedbackConstants.LONG_PRESS
+                    Haptic.HEAVY, Haptic.LONG_BUZZ -> HapticFeedbackConstants.LONG_PRESS
                 },
             )
         }
+    }
+
+    private companion object {
+        /** The gap between the three success steps: not in the design (flagged in the P07 report). */
+        const val SUCCESS_STEP_MS = 100L
     }
 }
