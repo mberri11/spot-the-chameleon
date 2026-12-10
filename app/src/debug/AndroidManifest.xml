@@ -20,5 +20,11 @@
             android:name=".debug.RouteListActivity"
             android:exported="true"
             android:theme="@style/Theme.Chameleon" />
+        <!-- Debug only: play any level with a fixed seed (int extra "level", long extra "seed");
+             outline + ΔE overlay for tuning. The adb command is in PlayLabActivity's KDoc. -->
+        <activity
+            android:name=".debug.PlayLabActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Chameleon" />
     </application>
 </manifest>
