@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -16,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -40,9 +43,15 @@ enum class ButtonStyle {
 
     /** Leaf tint fill, ink text ("Equipped"). */
     Tonal,
+
+    /** Card fill, 1 dp Outline border, ink text ("Squint · 3", specs 06–11). */
+    Neutral,
+
+    /** Leaf fill, ink text, no border ("Squint on · half hidden", spec 12). */
+    Active,
 }
 
-private class ButtonColors(val fill: Color, val pressedFill: Color, val content: Color, val border: Color?)
+private class ButtonColors(val fill: Color, val pressedFill: Color, val content: Color, val border: Color?, val thinBorder: Boolean = false)
 
 private fun colorsFor(style: ButtonStyle, enabled: Boolean): ButtonColors = with(ChameleonColors) {
     when {
@@ -52,6 +61,8 @@ private fun colorsFor(style: ButtonStyle, enabled: Boolean): ButtonColors = with
         // The board shows "+ darker fill" on pressed only for primary; the others keep their fill and scale.
         style == ButtonStyle.Reward -> ButtonColors(Sun, Sun, Ink, null)
         style == ButtonStyle.Outline -> ButtonColors(Color.Transparent, Color.Transparent, Jungle, Jungle)
+        style == ButtonStyle.Neutral -> ButtonColors(Card, Card, Ink, Outline, thinBorder = true)
+        style == ButtonStyle.Active -> ButtonColors(Leaf, Leaf, Ink, null)
         else -> ButtonColors(LeafTint, LeafTint, Ink, null)
     }
 }
@@ -71,6 +82,7 @@ fun ChameleonButton(
     enabled: Boolean = true,
     forcePressed: Boolean = false,
     forceFocused: Boolean = false,
+    iconSize: Dp = ChameleonTheme.sizes.buttonIcon,
 ) {
     val colors = colorsFor(style, enabled)
     PillButton(
@@ -81,7 +93,7 @@ fun ChameleonButton(
         colors = colors,
         minHeight = ChameleonTheme.sizes.buttonMinHeight,
         icon = icon,
-        iconSize = ChameleonTheme.sizes.buttonIcon,
+        iconSize = iconSize,
         iconFilled = false,
         shadowY = ChameleonTheme.elevation.flat,
         enabled = enabled,
@@ -148,7 +160,13 @@ private fun PillButton(
             .pressScale(pressed)
             .focusRing(focused, shape)
             .solidFill(shape, if (pressed) colors.pressedFill else colors.fill, shadowY, ChameleonColors.JungleDark)
-            .then(if (border != null) Modifier.border(ChameleonTheme.borders.outlineButton, border, shape) else Modifier)
+            .then(
+                if (border != null) {
+                    Modifier.border(if (colors.thinBorder) ChameleonTheme.borders.chip else ChameleonTheme.borders.outlineButton, border, shape)
+                } else {
+                    Modifier
+                },
+            )
             .clickable(
                 interactionSource = interaction,
                 indication = null,
@@ -192,5 +210,30 @@ fun ChameleonTextButton(
             .defaultMinSize(minWidth = ChameleonTheme.spacing.touchMin, minHeight = ChameleonTheme.sizes.textButtonMinHeight),
     ) {
         Text(text, style = ChameleonTheme.type.textButton, color = ChameleonColors.Jungle)
+    }
+}
+
+/** Icon-only button (✕ on 06–12): 24 dp icon in a 48 dp touch target. Press: scale only. */
+@Composable
+fun ChameleonIconButton(
+    @DrawableRes icon: Int,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = ChameleonColors.Ink,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed = interaction.pressedState(false)
+    val focused = interaction.focusedState(false)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .pressScale(pressed)
+            .focusRing(focused, ChameleonTheme.shapes.full)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+            .size(ChameleonTheme.spacing.touchMin)
+            .semantics { this.contentDescription = contentDescription },
+    ) {
+        ChameleonIcon(icon, contentDescription = null, tint = tint)
     }
 }

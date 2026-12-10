@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,7 +24,6 @@ import androidx.compose.ui.text.style.TextAlign
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.component.ButtonStyle
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonButton
-import com.simobr.spotthechameleon.core.designsystem.component.ChameleonTextButton
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 
@@ -88,15 +86,3 @@ private fun PlaceholderBody(title: String, links: List<Link>, modifier: Modifier
     }
 }
 
-/** 06 / 17 Back / ✕: the timer is paused while this shows (L8 Paused). */
-@Composable
-fun LeaveDialog(title: String, body: String, onKeep: () -> Unit, onLeave: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onKeep,
-        containerColor = ChameleonColors.Card,
-        title = { Text(title, style = ChameleonTheme.type.title, color = ChameleonColors.Ink) },
-        text = { Text(body, style = ChameleonTheme.type.body, color = ChameleonColors.Ink2) },
-        confirmButton = { ChameleonTextButton(stringResource(R.string.leave_keep), onKeep) },
-        dismissButton = { ChameleonTextButton(stringResource(R.string.leave_leave), onLeave) },
-    )
-}

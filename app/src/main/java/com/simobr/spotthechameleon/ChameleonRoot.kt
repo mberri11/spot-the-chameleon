@@ -9,7 +9,10 @@ import com.simobr.spotthechameleon.core.audio.AmbienceLevel
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.navigation.ChameleonNavHost
+import com.simobr.spotthechameleon.navigation.PlayScreenSlot
 import com.simobr.spotthechameleon.navigation.Route
+import com.simobr.spotthechameleon.navigation.nameRes
+import com.simobr.spotthechameleon.feature.play.ui.PlayRoute
 
 /** App root: the theme, the app background edge to edge, the NavHost. */
 @Composable
@@ -25,7 +28,13 @@ fun ChameleonRoot(
             startDestination = startRoute,
             onOnboardingDone = onOnboardingDone,
             onAmbience = onAmbience,
+            playScreen = AppPlayScreen,
             modifier = modifier.fillMaxSize().background(ChameleonColors.Surface),
         )
     }
+}
+
+/** The real 06–12. */
+val AppPlayScreen = PlayScreenSlot { mode, onRunOver, onOpenCrickets ->
+    PlayRoute(modeName = mode.nameRes(), onRunOver = onRunOver, onOpenCrickets = onOpenCrickets)
 }

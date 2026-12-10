@@ -2,10 +2,10 @@ package com.simobr.spotthechameleon.core.audio
 
 /** How loud the jungle ambience should be on the current screen (docs/SOUND.md). */
 enum class AmbienceLevel {
-    /** Not on this screen. */
+    /** Silent (no screen asks for it; the debug Sound lab's Stop). */
     OFF,
 
-    /** Home: music volume. */
+    /** Every screen but the play screens: music volume. */
     FULL,
 
     /** Play screens: ducked −6 dB. */

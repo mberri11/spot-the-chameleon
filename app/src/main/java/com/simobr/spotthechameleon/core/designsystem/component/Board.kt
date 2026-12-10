@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.min
+import kotlin.math.roundToInt
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonAlpha
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
@@ -102,15 +103,16 @@ object BlossomShape : Shape {
 
 /** The tile shape of a habitat: Leaf 22 % (TOKENS), Bark 20 % (Board template, spec 10), Blossom blob. */
 fun tileShape(habitat: Habitat): Shape = when (habitat) {
-    Habitat.Leaf -> RoundedCornerShape(CornerSize(Geo.radiusFraction * PERCENT))
-    Habitat.Bark -> RoundedCornerShape(CornerSize(Geo.barkRadiusFraction * PERCENT))
+    // CornerSize(Int) is a percentage of the shorter side; CornerSize(Float) would be pixels.
+    Habitat.Leaf -> RoundedCornerShape(CornerSize((Geo.radiusFraction * PERCENT).roundToInt()))
+    Habitat.Bark -> RoundedCornerShape(CornerSize((Geo.barkRadiusFraction * PERCENT).roundToInt()))
     Habitat.Blossom -> BlossomShape
 }
 
 private const val PERCENT = 100f
 
 /** Textures, verbatim from the Board template (design source): SVG tiles repeated over each tile. */
-private object Texture {
+internal object Texture {
     /** Bark: 20 × 12 cell, three half-circle scales, black stroke 1.1. */
     const val BARK_W = 20f
     const val BARK_H = 12f
@@ -138,10 +140,10 @@ private object Texture {
     val shake = listOf(floatArrayOf(5f, 26f, -1f, 50f, 5f, 74f), floatArrayOf(95f, 26f, 101f, 50f, 95f, 74f))
 }
 
-private fun DrawScope.drawBark() {
-    val cellW = size.width / Geo.barkRepeatsX
-    val cellH = size.height / Geo.barkRepeatsY
-    val color = Color.Black.copy(alpha = ChameleonAlpha.barkStroke)
+internal fun DrawScope.drawBark(fade: Float = 1f, area: Size = size) {
+    val cellW = area.width / Geo.barkRepeatsX
+    val cellH = area.height / Geo.barkRepeatsY
+    val color = Color.Black.copy(alpha = ChameleonAlpha.barkStroke * fade)
     for (i in 0 until Geo.barkRepeatsX) {
         for (j in 0 until Geo.barkRepeatsY) {
             translate(i * cellW, j * cellH) {
@@ -155,11 +157,11 @@ private fun DrawScope.drawBark() {
     }
 }
 
-private fun DrawScope.drawSpeckle() {
-    val cell = size.width / Geo.speckleRepeats
+internal fun DrawScope.drawSpeckle(fade: Float = 1f, area: Size = size) {
+    val cell = area.width / Geo.speckleRepeats
     val k = cell / Texture.SPECK
-    val white = Color.White.copy(alpha = ChameleonAlpha.speckleWhite)
-    val black = Color.Black.copy(alpha = ChameleonAlpha.speckleBlack)
+    val white = Color.White.copy(alpha = ChameleonAlpha.speckleWhite * fade)
+    val black = Color.Black.copy(alpha = ChameleonAlpha.speckleBlack * fade)
     for (i in 0 until Geo.speckleRepeats) {
         for (j in 0 until Geo.speckleRepeats) {
             translate(i * cell, j * cell) {
@@ -243,7 +245,7 @@ fun TileBoard(
                     .then(
                         if (onTileClick != null) {
                             Modifier
-                                .clickable(role = Role.Button) { onTileClick(i) }
+                                .clickable(interactionSource = null, indication = null, role = Role.Button) { onTileClick(i) }
                                 .semantics { contentDescription = label }
                         } else {
                             Modifier
@@ -326,6 +328,6 @@ private fun RevealedChameleon(palette: ChameleonPalette, pattern: ChameleonPatte
 }
 
 /** art_mascot_tongue viewport (226 × 90). */
-private const val TONGUE_ART_W = 226f
-private const val TONGUE_ART_H = 90f
+internal const val TONGUE_ART_W = 226f
+internal const val TONGUE_ART_H = 90f
 

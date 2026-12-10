@@ -21,12 +21,14 @@ import androidx.navigation.toRoute
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.audio.AmbienceLevel
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonNavigationBar
+import com.simobr.spotthechameleon.core.designsystem.component.LeaveDialog
 import com.simobr.spotthechameleon.core.designsystem.component.NavItem
 
 /**
- * The app's one NavHost. Every design route is a placeholder for now (P05 shell). Back follows
- * the "Back:" line under each artboard and L8 (back on a board pauses: Leave dialog).
+ * The app's one NavHost. Screens not built yet are placeholders (P05 shell). Back follows the
+ * "Back:" line under each artboard and L8 (back on a board pauses: Leave dialog).
  * [onAmbience] gets the ambience level of every new screen (sheets keep the one below them).
+ * [playScreen] draws 06–12 (the app passes the real one; tests pass a stand-in).
  */
 @Composable
 fun ChameleonNavHost(
@@ -34,6 +36,7 @@ fun ChameleonNavHost(
     startDestination: Any,
     onOnboardingDone: () -> Unit,
     onAmbience: (AmbienceLevel) -> Unit,
+    playScreen: PlayScreenSlot,
     modifier: Modifier = Modifier,
     extraDestinations: NavGraphBuilder.() -> Unit = {},
 ) {
@@ -44,16 +47,15 @@ fun ChameleonNavHost(
     }
     NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
         extraDestinations()
-        shellGraph(navController, onOnboardingDone)
+        shellGraph(navController, onOnboardingDone, playScreen)
     }
 }
 
-/** Home full, play screens ducked, other screens off; null for a sheet (keeps the screen below). */
+/** Every screen plays the ambience, play screens ducked; null for a sheet (keeps the screen below). */
 fun ambienceFor(destination: NavDestination): AmbienceLevel? = when {
     destination.navigatorName == DIALOG_NAVIGATOR -> null
-    destination.hasRoute<Route.Home>() -> AmbienceLevel.FULL
     destination.hasRoute<Route.Play>() || destination.hasRoute<Route.HidePlay>() -> AmbienceLevel.DUCKED
-    else -> AmbienceLevel.OFF
+    else -> AmbienceLevel.FULL
 }
 
 private const val DIALOG_NAVIGATOR = "dialog"
@@ -98,7 +100,7 @@ private fun Route.title(): String = stringResource(label())
 @Composable
 private fun link(route: Route, onClick: () -> Unit): Link = Link(route.title(), onClick)
 
-private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone: () -> Unit) {
+private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone: () -> Unit, playScreen: PlayScreenSlot) {
     // 01 · Back: system default (leaves app).
     composable<Route.Onboarding> {
         PlaceholderScreen(
@@ -145,33 +147,15 @@ private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone:
             bottomBar = { TabBar(nav, Route.Home) },
         )
     }
-    // 06–12 · Back / ✕: L8 Playing → Paused: Leave run? (Keep → Playing, Leave → 13).
+    // 06–12 · Back / ✕: L8 Playing → Paused: Leave run? (Keep → Playing, Leave → 13). The screen owns Back.
     composable<Route.Play> { entry ->
         val play = entry.toRoute<Route.Play>()
-        var paused by rememberSaveable { mutableStateOf(false) }
-        val toRunOver = { newBest: Boolean ->
-            nav.navigate(Route.RunOver(newBest)) { popUpTo<Route.Play> { inclusive = true } }
-        }
-        BackHandler(enabled = !paused) { paused = true }
-        PlaceholderScreen(
-            play.title(),
-            listOf(
-                link(Route.RunOver(newBest = false)) { toRunOver(false) },
-                link(Route.RunOver(newBest = true)) { toRunOver(true) },
-                link(Route.Crickets(noVideo = false)) { nav.navigate(Route.Crickets(noVideo = false)) },
-            ),
+        playScreen.Content(
+            mode = play.mode,
+            // 13 stats, new best and the crickets payout arrive in P07.
+            onRunOver = { nav.navigate(Route.RunOver(newBest = false)) { popUpTo<Route.Play> { inclusive = true } } },
+            onOpenCrickets = { nav.navigate(Route.Crickets(noVideo = false)) },
         )
-        if (paused) {
-            LeaveDialog(
-                title = stringResource(R.string.leave_run_title),
-                body = stringResource(R.string.leave_run_body),
-                onKeep = { paused = false },
-                onLeave = {
-                    paused = false
-                    toRunOver(false)
-                },
-            )
-        }
     }
     // 13 / 14 · Back: → 05 Home (the interstitial rule arrives in P12).
     composable<Route.RunOver> { entry ->
@@ -218,6 +202,8 @@ private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone:
             LeaveDialog(
                 title = stringResource(R.string.leave_hide_title),
                 body = stringResource(R.string.leave_hide_body),
+                keep = stringResource(R.string.leave_keep),
+                leave = stringResource(R.string.leave_leave),
                 onKeep = { paused = false },
                 onLeave = {
                     paused = false
@@ -284,4 +270,10 @@ private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone:
     composable<Route.Settings> {
         PlaceholderScreen(Route.Settings.title(), emptyList(), bottomBar = { TabBar(nav, Route.Settings) })
     }
+}
+
+/** Draws 06–12 for a [PlayMode]; Over → [onRunOver], too few crickets for Squint → [onOpenCrickets]. */
+fun interface PlayScreenSlot {
+    @Composable
+    fun Content(mode: PlayMode, onRunOver: () -> Unit, onOpenCrickets: () -> Unit)
 }

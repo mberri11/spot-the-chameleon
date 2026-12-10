@@ -9,4 +9,9 @@
         <item quantity="one">%1$d cricket</item>
         <item quantity="other">%1$d crickets</item>
     </plurals>
+    <!-- 10 wrong tap toast: "Not that one. 2 lives left." -->
+    <plurals name="play_wrong">
+        <item quantity="one">Not that one. %1$d life left.</item>
+        <item quantity="other">Not that one. %1$d lives left.</item>
+    </plurals>
 </resources>

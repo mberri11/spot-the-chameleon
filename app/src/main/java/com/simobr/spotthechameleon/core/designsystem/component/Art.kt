@@ -2,7 +2,10 @@ package com.simobr.spotthechameleon.core.designsystem.component
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -12,16 +15,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.VectorGroup
 import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonSizes
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTemplateColors
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTileGeometry
 
 /**
  * Rebuilds a vector with the same paths: every solid colour goes through [color], and with
@@ -115,10 +123,8 @@ enum class ChameleonPattern { Bands, Spots, Speckle, None }
 
 private class Template(@DrawableRes val id: Int, val colors: ChameleonPalette)
 
-private fun template(pattern: ChameleonPattern, tongue: Boolean): Template = with(ChameleonTemplateColors) {
+private fun template(pattern: ChameleonPattern): Template = with(ChameleonTemplateColors) {
     when {
-        // The only tongue drawing in the kit is the banded mascot (see P02 report).
-        tongue -> Template(R.drawable.art_mascot_tongue, ChameleonPalette(TongueBody, TongueAccent, TongueBelly))
         pattern == ChameleonPattern.Bands -> Template(R.drawable.art_pattern_bands, ChameleonPalette(BandsBody, BandsAccent, BandsBelly))
         pattern == ChameleonPattern.Spots -> Template(R.drawable.art_pattern_spots, ChameleonPalette(SpotsBody, SpotsAccent, SpotsBelly))
         pattern == ChameleonPattern.Speckle -> Template(R.drawable.art_pattern_speckle, ChameleonPalette(SpeckleBody, SpeckleAccent, SpeckleBelly))
@@ -126,16 +132,20 @@ private fun template(pattern: ChameleonPattern, tongue: Boolean): Template = wit
     }
 }
 
-/** The drawable ChameleonArt draws for a pattern (for the resolution test). */
+/** The drawable ChameleonArt draws for a pattern (for the resolution test). The tongue is [R.drawable.art_tongue] behind it. */
 @DrawableRes
-fun chameleonTemplateDrawable(pattern: ChameleonPattern, tongue: Boolean = false, silhouette: Boolean = false): Int =
-    if (silhouette) R.drawable.art_pattern_silhouette else template(pattern, tongue).id
+fun chameleonTemplateDrawable(pattern: ChameleonPattern, silhouette: Boolean = false): Int =
+    if (silhouette) R.drawable.art_pattern_silhouette else template(pattern).id
 
 /**
  * Chameleon · drawing template (Components board): one vector per pattern with tint slots body,
  * accent, belly. The template drawable is drawn in one species' colours (generated
  * [ChameleonTemplateColors]); those colours are swapped for [palette]. [silhouette] draws the
  * not-found-yet silhouette. Width comes from [modifier]; height follows the drawing.
+ *
+ * [tongue] (kit decision): art_tongue (226 × 90) is drawn BEHIND the species drawable; both are 90
+ * units tall, the species takes 182 / 226 of the width, left-aligned. [tongueOut] (read in the
+ * draw phase) stretches the tongue from its root, 0 = in, 1 = out (09 flick).
  */
 @Composable
 fun ChameleonArt(
@@ -145,14 +155,42 @@ fun ChameleonArt(
     modifier: Modifier = Modifier,
     tongue: Boolean = false,
     silhouette: Boolean = false,
+    tongueOut: () -> Float = { 1f },
 ) {
-    val id = chameleonTemplateDrawable(pattern, tongue, silhouette)
+    if (tongue) {
+        val tongueArt = ImageVector.vectorResource(R.drawable.art_tongue)
+        Box(
+            modifier
+                .aspectRatio(tongueArt.viewportWidth / tongueArt.viewportHeight)
+                .semantics { if (contentDescription != null) this.contentDescription = contentDescription },
+        ) {
+            Image(
+                imageVector = tongueArt,
+                contentDescription = null,
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        scaleX = tongueOut()
+                        transformOrigin = TransformOrigin(ChameleonTileGeometry.tongueRootFraction, TransformOrigin.Center.pivotFractionY)
+                    },
+            )
+            ChameleonArt(
+                palette = palette,
+                pattern = pattern,
+                contentDescription = null,
+                modifier = Modifier.fillMaxWidth(ChameleonTileGeometry.tongueSpeciesWidthFraction),
+            )
+        }
+        return
+    }
+    val id = chameleonTemplateDrawable(pattern, silhouette)
     val source = ImageVector.vectorResource(id)
-    val drawn = remember(source, palette, silhouette, pattern, tongue) {
+    val drawn = remember(source, palette, silhouette, pattern) {
         if (silhouette) {
             source
         } else {
-            val from = template(pattern, tongue).colors
+            val from = template(pattern).colors
             source.rebuilt { c ->
                 when (c) {
                     from.body -> palette.body

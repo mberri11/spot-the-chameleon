@@ -120,6 +120,25 @@ data class ChameleonMotion(val reduced: Boolean = false) {
     /** 00 splash exit: icon scale 1 → 1.12 + fade, 250 ms, emphasized accelerate (the next screen fades in [medium]). */
     val splashIconExit: Int get() = d(250)
 
+    // Play (captions 01, 06, 09–12)
+    /** 01/06: tiles pop in row by row, scale 0.8 → 1, 250 ms each, 40 ms stagger, emphasized decelerate. */
+    val tilePopIn: Int get() = d(250)
+    val tilePopStagger: Int get() = d(40)
+    /** 09: the 500 ms sequence: shards 0–200 ms, chameleon pop 250 ms from 100 ms, tongue 150 ms from 350 ms. */
+    val revealShards: Int get() = d(200)
+    val revealPopDelay: Int get() = d(100)
+    val revealPop: Int get() = d(250)
+    val revealTongueDelay: Int get() = d(350)
+    val revealTongue: Int get() = d(150)
+    /** 10: shake ±5 dp, 3 cycles, 300 ms; heart wobble 250 ms; eye peek 400 ms. */
+    val wrongShake: Int get() = d(300)
+    val lifeLost: Int get() = d(250)
+    val eyePeek: Int get() = d(400)
+    /** 12: chosen tiles fade to grey in random order over 300 ms. */
+    val squintFade: Int get() = d(300)
+    /** 11: bar pulses opacity 1 → .6, 500 ms, each second (reduced motion: colour change only). */
+    val timerPulse: Int get() = d(500)
+
     private fun d(ms: Int) = if (reduced) 0 else ms
 
     companion object {
@@ -144,6 +163,20 @@ data class ChameleonMotion(val reduced: Boolean = false) {
 
         /** 00 splash exit: icon grows to 1.12 while it fades. */
         const val splashIconExitScale = 1.12f
+
+        /** 01/06: tile pop-in starts at 0.8. */
+        const val tilePopFrom = 0.8f
+        /** 09: chameleon pops 0.4 → 1.08 → 1. */
+        const val revealPopFrom = 0.4f
+        const val revealPopPeak = 1.08f
+        /** Choreography (not on the board): the pop reaches 1.08 60 % of the way through its 250 ms. */
+        const val revealPopPeakAt = 0.6f
+        /** 10: 3 shake cycles; heart wobble scale 1.2, −8°. */
+        const val wrongShakeCycles = 3
+        const val lifeLostScale = 1.2f
+        const val lifeLostRotation = -8f
+        /** 11: bar opacity dips to .6. */
+        const val timerPulseAlpha = 0.6f
     }
 }
 
@@ -203,6 +236,39 @@ object ChameleonSizes {
     /** Revealed chameleon width: 2.3 × tile, clamped to 110…200 dp. */
     val revealArtMin: Dp = 110.dp
     val revealArtMax: Dp = 200.dp
+    /** 09: shards fly out 12 dp. */
+    val shardFlight: Dp = 12.dp
+
+    // Play screens (specs 06–12, 360 × 800 dp frames)
+    /** LOGIC L3: board = min(width, height available) − 32 dp: a 16 dp panel inset on each side. */
+    val boardInset: Dp = 16.dp
+    /** LOGIC L3: touch target = tile + 3 dp each side (half the gap). */
+    val tileTouchOutset: Dp = 3.dp
+    /** Top bar [0,32 360x56]: 8 dp side padding, ✕ 48 dp, title, lives box. */
+    val playTopBarHeight: Dp = 56.dp
+    val playTopBarStart: Dp = 8.dp
+    /** Lives box [248,48 104x24]: hearts end 8 dp inside it, 16 dp from the screen edge. */
+    val playLivesBox: Dp = 104.dp
+    /** Timer row [0,88 360x44]: 20 dp icon at x 20, bar from x 52 to 280, number box 48 dp ending 20 dp from the edge. */
+    val playTimerRowHeight: Dp = 44.dp
+    val playTimerRowPadding: Dp = 20.dp
+    val timerIcon: Dp = 20.dp
+    val playTimerGap: Dp = 12.dp
+    val playTimerLabelWidth: Dp = 48.dp
+    /** Hint / toast row [0,492 360x64]: content 16 dp from its top. */
+    val playHintHeight: Dp = 64.dp
+    val playHintTop: Dp = 16.dp
+    /** Bottom row [0,720 360x56]: Squint button, 12 dp, crickets chip 40 dp tall. */
+    val playBottomRowHeight: Dp = 56.dp
+    val playBottomGap: Dp = 12.dp
+    val playCricketsChipHeight: Dp = 40.dp
+    /** Play toast padding (specs 09, 10: 129 × 40 around 97 × 18 text with line 20): 16 / 10. */
+    val playToastPaddingH: Dp = 16.dp
+    val playToastPaddingV: Dp = 10.dp
+    /** Pause cover icon: no frame draws the cover; 48 dp chosen in the P06 review (not from the design). */
+    val pauseCoverIcon: Dp = 48.dp
+    /** Squint button icon (specs 06, 12: 24 dp). */
+    val squintIcon: Dp = 24.dp
 }
 
 /**
@@ -241,4 +307,8 @@ object ChameleonTileGeometry {
     const val revealLeftFraction = 0.42f
     const val revealTopTileFraction = 0.6f
     const val revealTopArtFraction = 0.92f
+    /** art_tongue: the tongue starts at x 170 of 226 (path "M184 73", group translateX −14); it flicks from there. */
+    const val tongueRootFraction = 170f / 226f
+    /** Kit decision: the species drawable takes 182 / 226 of the tongue art's width, left-aligned. */
+    const val tongueSpeciesWidthFraction = 182f / 226f
 }

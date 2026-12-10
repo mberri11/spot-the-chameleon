@@ -11,7 +11,7 @@ class AudioMixTest {
     private val home = MusicInputs(soundOn = true, foreground = true, fullScreenAdShowing = false, level = AmbienceLevel.FULL, focus = FocusState.GAINED)
 
     @Test
-    fun homeAmbienceAt035() {
+    fun everyScreenButPlayAt035() {
         assertEquals(MusicTarget(wantsFocus = true, playing = true, volume = 0.35f), AudioMix.music(home))
     }
 
@@ -21,7 +21,7 @@ class AudioMixTest {
     }
 
     @Test
-    fun offScreensPlayNothingAndReleaseFocus() {
+    fun offLevelPlaysNothingAndReleasesFocus() {
         val t = AudioMix.music(home.copy(level = AmbienceLevel.OFF))
         assertFalse(t.playing)
         assertFalse(t.wantsFocus)
@@ -41,6 +41,7 @@ class AudioMixTest {
     @Test
     fun pausesWhileAFullScreenAdShows() {
         assertFalse(AudioMix.music(home.copy(fullScreenAdShowing = true)).playing)
+        assertFalse(AudioMix.music(home.copy(level = AmbienceLevel.DUCKED, fullScreenAdShowing = true)).playing)
         assertTrue(AudioMix.music(home.copy(fullScreenAdShowing = false)).playing)
     }
 

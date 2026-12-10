@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonPattern
 import com.simobr.spotthechameleon.core.designsystem.component.chameleonTemplateDrawable
 import org.junit.Assert.assertEquals
@@ -28,7 +29,7 @@ class DrawableResolutionTest {
     @Test
     fun everyChameleonTemplateResolves() {
         val ids = ChameleonPattern.entries.map { chameleonTemplateDrawable(it) } +
-            chameleonTemplateDrawable(ChameleonPattern.Bands, tongue = true) +
+            R.drawable.art_tongue +
             chameleonTemplateDrawable(ChameleonPattern.Bands, silhouette = true)
         assertEquals("6 distinct template drawables", 6, ids.toSet().size)
         ids.forEach { id ->

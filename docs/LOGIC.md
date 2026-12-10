@@ -20,6 +20,9 @@
 - Colour maths uses StrictMath, so a board is the same colour on every phone.
 - Later phases: Today's Hide flow P08, Squint once per board P06, crickets payout around a second chance P07.
 
+## Open
+- Speed and Wallpaper Hunt have no rules on the LOGIC board (only the 22 sheet copy for Speed). Until then both play exactly as Hunt. Their rules come from the studio chat before P09.
+
 ## The LOGIC board, verbatim from the design
 ```
 LOGIC
