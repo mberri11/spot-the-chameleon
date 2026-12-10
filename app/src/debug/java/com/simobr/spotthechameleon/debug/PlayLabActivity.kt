@@ -66,7 +66,8 @@ class PlayLabActivity : ComponentActivity() {
                     PlayRoute(
                         modeName = R.string.mode_hunt,
                         onRunOver = { recreate() },
-                        onOpenCrickets = {},
+                        // No sheet 21 in the lab: resume at once (the board stays covered otherwise).
+                        onOpenCrickets = vm::onResume,
                         viewModel = vm,
                         drawOverBoard = if (outline) {
                             { tile ->

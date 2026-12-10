@@ -21,7 +21,7 @@ import com.simobr.spotthechameleon.feature.play.state.PlayUiState
 import com.simobr.spotthechameleon.feature.play.state.PlayViewModel
 
 /**
- * 06–12 wired to [PlayViewModel]: the frame-time timer, Back / ✕ → pause (L8), ON_STOP → paused,
+ * 06–12 wired to [PlayViewModel]: the frame-time timer, Back / ✕ → pause (L8), ON_PAUSE → paused,
  * and the one-shot exits (13 Run over, 21 crickets sheet).
  */
 @Composable
@@ -41,7 +41,10 @@ fun PlayRoute(
 
     // Back on a board is never "leave the screen": it pauses (L8); ignored while dealing or revealing.
     BackHandler { viewModel.onBack() }
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onStop() }
+    // L8 / caption 06: ON_PAUSE → Paused. This screen's lifecycle also pauses under sheet 21;
+    // ON_RESUME then resumes a sheet pause (the other pauses wait for "Keep hunting").
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { viewModel.onPause() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onResume() }
 
     // The level timer runs on frame time (monotonic), only while playing; a new board, a pause or
     // a stop restarts the loop, so the first frame after it only sets the baseline.

@@ -29,6 +29,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.min
 import com.simobr.spotthechameleon.R
@@ -43,6 +44,7 @@ import com.simobr.spotthechameleon.core.designsystem.component.CricketsChip
 import com.simobr.spotthechameleon.core.designsystem.component.Habitat
 import com.simobr.spotthechameleon.core.designsystem.component.LeaveDialog
 import com.simobr.spotthechameleon.core.designsystem.component.LivesRow
+import com.simobr.spotthechameleon.core.designsystem.component.PauseCover
 import com.simobr.spotthechameleon.core.designsystem.component.PlayBoard
 import com.simobr.spotthechameleon.core.designsystem.component.PlayBoardState
 import com.simobr.spotthechameleon.core.designsystem.component.RevealKind
@@ -58,6 +60,7 @@ import com.simobr.spotthechameleon.core.domain.run.Countdown
 import com.simobr.spotthechameleon.core.domain.run.RunReducer
 import com.simobr.spotthechameleon.core.domain.run.RunTiming
 import com.simobr.spotthechameleon.feature.play.state.Equipped
+import com.simobr.spotthechameleon.feature.play.state.PauseReason
 import com.simobr.spotthechameleon.feature.play.state.Phase
 import com.simobr.spotthechameleon.feature.play.state.PlayMessage
 import com.simobr.spotthechameleon.feature.play.state.PlayState
@@ -101,6 +104,7 @@ fun PlayScreen(
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             // LOGIC L3: board = min(width, height available) − 32 dp, always square.
             val board = min(maxWidth, maxHeight - sizes.playHintHeight) - sizes.boardInset * 2
+            val covered = play.phase == Phase.PAUSED
             Column(Modifier.fillMaxSize()) {
                 Box(
                     contentAlignment = Alignment.Center,
@@ -117,15 +121,20 @@ fun PlayScreen(
                         onDealt = actions.onDealt,
                         enabled = play.phase == Phase.PLAYING,
                         drawOver = drawOverBoard,
-                        modifier = Modifier.size(board + sizes.tileTouchOutset * 2),
+                        modifier = Modifier
+                            .size(board + sizes.tileTouchOutset * 2)
+                            // Covered: the tiles leave the accessibility tree too.
+                            .then(if (covered) Modifier.clearAndSetSemantics { } else Modifier),
                     )
+                    if (covered) PauseCover(stringResource(R.string.play_paused), Modifier.matchParentSize())
                 }
                 MessageRow(play.message)
             }
         }
         BottomRow(state, actions.onSquint)
     }
-    if (play.phase == Phase.PAUSED) {
+    // Sheet 21 pauses without the dialog: closing the sheet resumes.
+    if (play.phase == Phase.PAUSED && play.pause != PauseReason.SHEET) {
         LeaveDialog(
             title = stringResource(R.string.leave_run_title),
             body = stringResource(R.string.leave_run_body),

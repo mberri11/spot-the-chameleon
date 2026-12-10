@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -385,3 +387,21 @@ private fun DrawScope.drawShards(odd: Color, tile: Offset, t: Float, p: Float) {
 }
 
 private const val NONE = -1
+
+/**
+ * The pause cover: while a board is paused (Leave dialog, app paused, sheet 21) the board is
+ * hidden under an opaque panel with the pause icon, so a pause cannot be used to look longer.
+ * No frame draws it; it uses the play panel colour and the kit's ic_pause.
+ */
+@Composable
+fun PauseCover(contentDescription: String, modifier: Modifier = Modifier) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .background(ChameleonColors.PlayPanel)
+            .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false).consume() } }
+            .semantics { this.contentDescription = contentDescription },
+    ) {
+        ChameleonIcon(R.drawable.ic_pause, contentDescription = null, tint = ChameleonColors.Ink2, size = ChameleonSizes.pauseCoverIcon)
+    }
+}

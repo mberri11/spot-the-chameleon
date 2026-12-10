@@ -9,6 +9,7 @@ import com.simobr.spotthechameleon.core.domain.crickets.SpendDecision
 import com.simobr.spotthechameleon.core.domain.rng.SplitMix64
 import com.simobr.spotthechameleon.core.domain.run.RunReducer
 import com.simobr.spotthechameleon.core.domain.run.Squint
+import com.simobr.spotthechameleon.feature.play.state.PauseReason
 import com.simobr.spotthechameleon.feature.play.state.Phase
 import com.simobr.spotthechameleon.feature.play.state.PlayEvent
 import com.simobr.spotthechameleon.feature.play.state.PlayFeedback
@@ -158,7 +159,10 @@ class PlaySessionTest {
         assertEquals(13_000L, s.remainingMs.value)
         s.onBack() // back with the dialog open = Keep hunting
         assertEquals(Phase.PLAYING, s.state.value.phase)
-        s.onStop()
+        s.onPause() // L8: ON_PAUSE → Paused, the Leave dialog waits
+        assertEquals(Phase.PAUSED, s.state.value.phase)
+        assertEquals(PauseReason.APP, s.state.value.pause)
+        s.onResume() // coming back does not resume by itself
         assertEquals(Phase.PAUSED, s.state.value.phase)
         s.events.test {
             s.onLeave()
@@ -189,15 +193,31 @@ class PlaySessionTest {
     }
 
     @Test
-    fun squintWithTooFewCricketsOpensTheCricketsSheet() = runTest {
+    fun squintWithTooFewCricketsPausesCoversThenOpensTheSheetClosingItResumes() = runTest {
         balance = 2
-        val s = session(level = 13)
+        val s = session(level = 13) // 12 s
         s.onDealt()
+        s.ms(1_000)
         s.events.test {
             s.onSquint()
             runCurrent()
             assertEquals(PlayEvent.OPEN_CRICKETS, awaitItem())
         }
+        // Sheet up: paused (the board is covered), no Leave dialog, the timer does not move.
+        assertEquals(Phase.PAUSED, s.state.value.phase)
+        assertEquals(PauseReason.SHEET, s.state.value.pause)
+        s.onPause() // the sheet's window pauses the screen: no change
+        assertEquals(PauseReason.SHEET, s.state.value.pause)
+        s.ms(5_000)
+        assertEquals(11_000L, s.remainingMs.value)
+        s.onTileDown(s.state.value.board.oddIndex) // covered: no tap lands
+        assertEquals(Phase.PAUSED, s.state.value.phase)
+        // Sheet closed: the screen resumes → uncovered and playing, the timer runs on.
+        s.onResume()
+        assertEquals(Phase.PLAYING, s.state.value.phase)
+        assertEquals(null, s.state.value.pause)
+        s.ms(500)
+        assertEquals(10_500L, s.remainingMs.value)
         assertFalse(s.state.value.squintUsed)
         assertTrue(s.state.value.squinted.isEmpty())
     }

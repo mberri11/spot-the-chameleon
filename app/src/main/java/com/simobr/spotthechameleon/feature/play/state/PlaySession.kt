@@ -42,6 +42,21 @@ sealed interface PlayMessage {
 /** A wrong tap on [index]; [serial] counts wrong taps so each one replays the shake. */
 data class WrongTapAt(val index: Int, val serial: Int)
 
+/**
+ * Why a board is paused. The board is covered in every pause (it cannot be used to look longer);
+ * the Leave dialog shows for [LEAVE] and [APP], not for [SHEET].
+ */
+enum class PauseReason {
+    /** Back / ✕ (L8): the Leave dialog. */
+    LEAVE,
+
+    /** Lifecycle ON_PAUSE (L8, caption 06): the Leave dialog waits on return. */
+    APP,
+
+    /** Sheet 21 opened from Squint: closing the sheet resumes. */
+    SHEET,
+}
+
 /** Sound + haptic pairs, each played from one event (docs/SOUND.md). */
 enum class PlayFeedback { DEAL, FOUND, WRONG, TICK, TICK_HIGH, SQUINT }
 
@@ -62,6 +77,8 @@ data class PlayState(
     val squinted: List<Int> = emptyList(),
     val message: PlayMessage = PlayMessage.Hint,
     val wrong: WrongTapAt? = null,
+    /** Set while [phase] is [Phase.PAUSED]. */
+    val pause: PauseReason? = null,
 )
 
 /**
@@ -164,15 +181,23 @@ class PlaySession(
     /** Back or ✕: L8 Playing → Paused (the Leave dialog). Back with the dialog open = Keep. */
     fun onBack() {
         when (run) {
-            is RunState.Playing -> apply(reducer.reduce(run, RunEvent.Back))
-            is RunState.Paused -> onKeep()
+            is RunState.Playing -> pause(RunEvent.Back, PauseReason.LEAVE)
+            is RunState.Paused -> if (_state.value.pause != PauseReason.SHEET) onKeep()
             else -> Unit // ignored while dealing, during a reveal (09) and once over
         }
     }
 
-    /** Lifecycle ON_STOP: Playing → Paused, timer frozen; the Leave dialog waits on return. */
-    fun onStop() {
-        if (run is RunState.Playing) apply(reducer.reduce(run, RunEvent.OnPause))
+    /**
+     * Lifecycle ON_PAUSE (L8, caption 06): Playing → Paused, timer frozen; the Leave dialog waits
+     * on return. Already paused (e.g. for sheet 21, whose window also pauses the screen): no change.
+     */
+    fun onPause() {
+        if (run is RunState.Playing) pause(RunEvent.OnPause, PauseReason.APP)
+    }
+
+    /** Lifecycle ON_RESUME: sheet 21 has closed → uncover and resume. Other pauses wait for Keep. */
+    fun onResume() {
+        if (run is RunState.Paused && _state.value.pause == PauseReason.SHEET) onKeep()
     }
 
     fun onKeep() {
@@ -207,7 +232,12 @@ class PlaySession(
                 }
                 else -> {
                     squintBoard = NO_BOARD
-                    _events.send(PlayEvent.OPEN_CRICKETS)
+                    // Sheet 21 over a running board: pause and cover it first, so the sheet
+                    // cannot be used to look longer. Board already over: no sheet.
+                    if (run is RunState.Playing && _state.value.boardKey == key) {
+                        pause(RunEvent.OnPause, PauseReason.SHEET)
+                        _events.send(PlayEvent.OPEN_CRICKETS)
+                    }
                 }
             }
         }
@@ -238,9 +268,14 @@ class PlaySession(
         return generator.makeBoard(boardRng, level)
     }
 
-    private fun apply(next: RunState) {
+    private fun pause(event: RunEvent, reason: PauseReason) {
+        apply(reducer.reduce(run, event), reason)
+    }
+
+    private fun apply(next: RunState, reason: PauseReason? = null) {
         run = next
-        _state.update { it.copy(level = next.level, lives = next.lives, phase = phaseOf(next)) }
+        val paused = next is RunState.Paused
+        _state.update { it.copy(level = next.level, lives = next.lives, phase = phaseOf(next), pause = if (paused) reason else null) }
         if (next is RunState.Paused) _remaining.value = next.remainingMs
     }
 

@@ -93,7 +93,9 @@ class PlayViewModel @Inject constructor(
 
     fun onBack() = session.onBack()
 
-    fun onStop() = session.onStop()
+    fun onPause() = session.onPause()
+
+    fun onResume() = session.onResume()
 
     fun onKeep() = session.onKeep()
 

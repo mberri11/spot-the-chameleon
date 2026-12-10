@@ -265,6 +265,8 @@ object ChameleonSizes {
     /** Play toast padding (specs 09, 10: 129 × 40 around 97 × 18 text with line 20): 16 / 10. */
     val playToastPaddingH: Dp = 16.dp
     val playToastPaddingV: Dp = 10.dp
+    /** Pause cover icon: no frame draws the cover; 48 dp chosen in the P06 review (not from the design). */
+    val pauseCoverIcon: Dp = 48.dp
     /** Squint button icon (specs 06, 12: 24 dp). */
     val squintIcon: Dp = 24.dp
 }

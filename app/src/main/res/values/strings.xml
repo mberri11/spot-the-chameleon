@@ -22,6 +22,8 @@
     <string name="play_squint">Squint · %1$d</string>
     <string name="play_squint_on">Squint on · half hidden</string>
     <string name="play_close">Leave this run</string>
+    <!-- Pause cover over the board (no frame; accessibility only) -->
+    <string name="play_paused">Board hidden while paused</string>
 
     <!-- 06 Back / ✕: Leave run? dialog (caption 06) -->
     <string name="leave_run_title">Leave this run?</string>
