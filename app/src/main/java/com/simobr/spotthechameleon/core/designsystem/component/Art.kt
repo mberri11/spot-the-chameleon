@@ -4,6 +4,10 @@ import com.simobr.spotthechameleon.core.designsystem.theme.hexColor
 import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
 import com.simobr.spotthechameleon.core.domain.content.SpeciesPattern
 import androidx.annotation.DrawableRes
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -159,12 +163,14 @@ fun ChameleonArt(
     tongue: Boolean = false,
     silhouette: Boolean = false,
     tongueOut: () -> Float = { 1f },
+    branch: Boolean = false,
 ) {
     if (tongue) {
         val tongueArt = ImageVector.vectorResource(R.drawable.art_tongue)
         Box(
             modifier
                 .aspectRatio(tongueArt.viewportWidth / tongueArt.viewportHeight)
+                .then(if (branch) Modifier.branchBehind(ChameleonTileGeometry.tongueSpeciesWidthFraction) else Modifier)
                 .semantics { if (contentDescription != null) this.contentDescription = contentDescription },
         ) {
             Image(
@@ -208,8 +214,26 @@ fun ChameleonArt(
         imageVector = drawn,
         contentDescription = contentDescription,
         contentScale = ContentScale.Fit,
-        modifier = modifier.aspectRatio(drawn.viewportWidth / drawn.viewportHeight),
+        modifier = modifier
+            .aspectRatio(drawn.viewportWidth / drawn.viewportHeight)
+            .then(if (branch) Modifier.branchBehind() else Modifier),
     )
+}
+
+/**
+ * Draws art_branch behind a species drawn at this node's top-left, [speciesWidthFraction] of its
+ * width (1 = the species alone; with the tongue overlay the species is 182/226). The branch may
+ * reach outside the node (26 u left, past the right edge, 2 u below); it is not clipped.
+ */
+@Composable
+fun Modifier.branchBehind(speciesWidthFraction: Float = 1f): Modifier {
+    val painter = rememberVectorPainter(ImageVector.vectorResource(R.drawable.art_branch))
+    return drawBehind {
+        val u = size.width * speciesWidthFraction / ChameleonTileGeometry.branchSpeciesUnits
+        translate(left = -ChameleonTileGeometry.branchLeft * u) {
+            with(painter) { draw(Size(ChameleonTileGeometry.branchWidth * u, ChameleonTileGeometry.branchHeight * u)) }
+        }
+    }
 }
 
 /** A drawn species' colours (content/species.json) as a palette. */

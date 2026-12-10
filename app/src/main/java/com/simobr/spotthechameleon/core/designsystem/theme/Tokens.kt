@@ -400,6 +400,15 @@ object ChameleonTileGeometry {
     /** Kit decision: the species drawable takes 182 / 226 of the tongue art's width, left-aligned. */
     const val tongueSpeciesWidthFraction = 182f / 226f
 
+    /**
+     * Branch (kit decision, P07 review): art_branch (264 × 92 u) behind the species, left = species
+     * left − 26 u, top = species top, where u = species width / 182.
+     */
+    const val branchSpeciesUnits = 182f
+    const val branchLeft = 26f
+    const val branchWidth = 264f
+    const val branchHeight = 92f
+
     /** 15: the art box is the viewBox −4 26 250 96 (branch art, not in the kit); the species (182 × 90) sits at x 14. */
     const val sheetArtAspect = 250f / 96f
     const val sheetSpeciesX = 18f / 250f

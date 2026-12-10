@@ -87,8 +87,8 @@ fun speciesTint(id: String): Color = when (id) {
 
 /**
  * 15 body (below the handle): the tinted art panel, overline, name, latin, the unlock line, then
- * Later (outline) and Equip (primary). [drop] 0..1 (draw phase) lowers the chameleon onto its spot.
- * The branch of the design is not in the kit's drawables, so the chameleon stands alone.
+ * Later (outline) and Equip (primary). [drop] 0..1 (draw phase) lowers the chameleon onto the
+ * branch, which does not move.
  */
 @Composable
 fun NewSpeciesSheetBody(
@@ -125,11 +125,9 @@ fun NewSpeciesSheetBody(
         ) {
             Box(Modifier.width(sizes.sheetArtWidth).aspectRatio(ChameleonTileGeometry.sheetArtAspect)) {
                 val dropBy = sizes.runOverSlide
-                ChameleonArt(
-                    palette = art.palette(),
-                    pattern = art.chameleonPattern(),
-                    contentDescription = null,
-                    modifier = Modifier
+                // The branch stays put; only the chameleon drops onto it (250 ms overshoot).
+                Box(
+                    Modifier
                         .layout { measurable, constraints ->
                             val w = (constraints.maxWidth * ChameleonTileGeometry.sheetSpeciesWidth).roundToInt()
                             val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w, minHeight = 0))
@@ -137,8 +135,17 @@ fun NewSpeciesSheetBody(
                                 placeable.place((constraints.maxWidth * ChameleonTileGeometry.sheetSpeciesX).roundToInt(), 0)
                             }
                         }
-                        .graphicsLayer { translationY = -dropBy.toPx() * (1f - drop()) },
-                )
+                        .branchBehind(),
+                ) {
+                    ChameleonArt(
+                        palette = art.palette(),
+                        pattern = art.chameleonPattern(),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .graphicsLayer { translationY = -dropBy.toPx() * (1f - drop()) },
+                    )
+                }
             }
         }
         Column(
