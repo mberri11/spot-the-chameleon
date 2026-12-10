@@ -117,13 +117,20 @@ data class ChameleonMotion(val reduced: Boolean = false) {
      */
     val spinnerTurn: Int get() = d(900)
 
+    /** 00 splash exit: icon scale 1 → 1.12 + fade, 250 ms, emphasized accelerate (the next screen fades in [medium]). */
+    val splashIconExit: Int get() = d(250)
+
     private fun d(ms: Int) = if (reduced) 0 else ms
 
     companion object {
+        /** Bézier control points (x1, y1, x2, y2), shared by Compose easings and platform interpolators. */
+        val emphasizedDecelerateCurve: FloatArray get() = floatArrayOf(0.05f, 0.7f, 0.1f, 1f)
+        val emphasizedAccelerateCurve: FloatArray get() = floatArrayOf(0.3f, 0f, 0.8f, 0.15f)
+
         /** emphasized decel 0.05,0.7,0.1,1. */
-        val emphasizedDecelerate: Easing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+        val emphasizedDecelerate: Easing = emphasizedDecelerateCurve.let { CubicBezierEasing(it[0], it[1], it[2], it[3]) }
         /** emphasized accel 0.3,0,0.8,0.15. */
-        val emphasizedAccelerate: Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+        val emphasizedAccelerate: Easing = emphasizedAccelerateCurve.let { CubicBezierEasing(it[0], it[1], it[2], it[3]) }
         /** standard 0.2,0,0,1. */
         val standard: Easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
         /** overshoot 0.34,1.56,0.64,1. */
@@ -134,6 +141,9 @@ data class ChameleonMotion(val reduced: Boolean = false) {
 
         /** Pressed button scale. */
         const val pressedScale = 0.97f
+
+        /** 00 splash exit: icon grows to 1.12 while it fades. */
+        const val splashIconExitScale = 1.12f
     }
 }
 
@@ -177,6 +187,10 @@ object ChameleonSizes {
     val chipPaddingStart: Dp = 8.dp
     val chipPaddingEnd: Dp = 12.dp
     val chipGap: Dp = 6.dp
+
+    // Navigation bar (05 spec): item icon 24, label 12/16; 26: "Field Guide" → "Guide" at font ≥ 1.3× and width < 360 dp.
+    val navShortLabelBelowWidth: Dp = 360.dp
+    const val NAV_SHORT_LABEL_FONT_SCALE = 1.3f
 
     // Board (LOGIC L3: 6 dp gap)
     val boardGap: Dp = 6.dp
