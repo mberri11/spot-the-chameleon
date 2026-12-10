@@ -19,6 +19,10 @@
 - Today's Hide uses the local date (the screen 16 caption "UTC date" is wrong).
 - Colour maths uses StrictMath, so a board is the same colour on every phone.
 - Later phases: Today's Hide flow P08, Squint once per board P06, crickets payout around a second chance P07.
+- Best level (P07, Simo): bestLevel = the highest level reached ("Your best: level 19"). 14 shows when the run reached a higher level than bestLevel and cleared at least one level, or its eye is below bestEye (any eye beats none). The 14 caption's "levels cleared > stored best" read literally would miss a run that reaches exactly one level past the best.
+- Run end (P07): at every Over, every drawn species whose L9 condition is met (best or this run's level; dailyTotal for hides) and not yet found is added to foundSpecies (a set, so never twice; TODO_* slots never), queued for 15 lowest unlock first. Best level, best eye and the hunt_levels row are written once per run, when it is final: at once if Second chance is not offered, else when 13/14 is left without it; a Second chance taken writes nothing and the next Over decides.
+- 13/14 sit over the board they ended (Second chance returns to it); 15 is a sheet hosted by the screen under it (13/14, later 18), not a route.
+- Species art panel tints (15, 19, 20) are in the source (SP.*.tint), not in content/species.json; they live in tools/tokens/component_colors.json until the studio chat adds a tint field to content.
 
 ## Open
 - Speed and Wallpaper Hunt have no rules on the LOGIC board (only the 22 sheet copy for Speed). Until then both play exactly as Hunt. Their rules come from the studio chat before P09.
