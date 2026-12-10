@@ -82,6 +82,7 @@ class RunOverViewModel @Inject constructor(
     private val sheet = MutableStateFlow<NewSpeciesUi?>(null)
     private var entered = false
     private var introDone = false
+    private var cricketsPlayed = false
 
     private val _exits = Channel<RunOverExit>(Channel.BUFFERED)
     val exits: Flow<RunOverExit> = _exits.receiveAsFlow()
@@ -108,6 +109,13 @@ class RunOverViewModel @Inject constructor(
     fun onIntroDone() {
         introDone = true
         showNext()
+    }
+
+    /** The crickets stat finished counting: the crickets sound, once. */
+    fun onCricketsCounted() {
+        if (outcome == null || outcome.crickets <= 0 || cricketsPlayed) return
+        cricketsPlayed = true
+        RunOverFeedback.crickets(audio, haptics)
     }
 
     /** Later, back, scrim or drag down: the species stays found. */
@@ -178,6 +186,12 @@ object RunOverFeedback {
             audio.play(Sfx.STING_DOWN)
             haptics.longBuzz()
         }
+    }
+
+    /** 13/14 crickets stat counted up: sfx_cricket + double tick (docs/SOUND.md: crickets received). */
+    fun crickets(audio: AudioController, haptics: Haptics) {
+        audio.play(Sfx.CRICKET)
+        haptics.doubleTick()
     }
 
     /** 15: bright chime + double tick. */

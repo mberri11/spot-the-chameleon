@@ -26,14 +26,15 @@ import com.simobr.spotthechameleon.feature.runover.state.RunOverFeedback
 import com.simobr.spotthechameleon.feature.runover.state.RunOverUiState
 import com.simobr.spotthechameleon.feature.runover.ui.RunOverActions
 import com.simobr.spotthechameleon.feature.runover.ui.RunOverScreen
-import com.simobr.spotthechameleon.feature.runover.ui.shareEye
+import com.simobr.spotthechameleon.feature.runover.ui.EyeSharer
+import com.simobr.spotthechameleon.feature.runover.ui.ShareRequest
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 /**
  * Debug only: 13 / 14 / 15 with the frames' fixed values (equipped panther; 15 = Parson's). The real
  * screen, motion, sounds and haptics; nothing is written (no bests, crickets, species or equip).
- * Hunt again / Home / Second chance replay the entry. Share opens the real Sharesheet.
+ * Hunt again / Home / Second chance replay the entry. Share renders the card and opens the Sharesheet.
  *   13:      adb shell am start -n com.simobr.spotthechameleon/.debug.RunOverLabActivity
  *   14:      adb shell am start -n com.simobr.spotthechameleon/.debug.RunOverLabActivity --ez best true
  *   13 + 15: adb shell am start -n com.simobr.spotthechameleon/.debug.RunOverLabActivity --ez species true
@@ -68,6 +69,7 @@ class RunOverLabActivity : ComponentActivity() {
             ChameleonTheme {
                 var run by remember { mutableIntStateOf(0) }
                 var sheet by remember { mutableStateOf<NewSpeciesUi?>(null) }
+                var share by remember { mutableStateOf<ShareRequest?>(null) }
                 LaunchedEffect(run) { RunOverFeedback.entered(state.newBest, audio, haptics) }
                 val replay = {
                     sheet = null
@@ -76,7 +78,7 @@ class RunOverLabActivity : ComponentActivity() {
                 val close = { sheet = null }
                 val actions = RunOverActions(
                     onSecondChance = replay,
-                    onShare = { shareEye(this, requireNotNull(state.eye)) },
+                    onShare = { share = ShareRequest(state.equipped, requireNotNull(state.eye), state.levelReached) },
                     onHuntAgain = replay,
                     onHome = replay,
                     onIntroDone = {
@@ -85,10 +87,12 @@ class RunOverLabActivity : ComponentActivity() {
                             RunOverFeedback.sheet(audio, haptics)
                         }
                     },
+                    onCricketsCounted = { RunOverFeedback.crickets(audio, haptics) },
                     onSheetLater = close,
                     onSheetEquip = close,
                 )
                 key(run) { RunOverScreen(state.copy(sheet = sheet), actions) }
+                EyeSharer(share) { share = null }
             }
         }
     }

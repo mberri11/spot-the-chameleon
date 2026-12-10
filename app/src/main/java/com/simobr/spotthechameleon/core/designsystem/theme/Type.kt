@@ -138,6 +138,12 @@ data class ChameleonTypography(
     val sheetTitle: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 26f, FontWeight.SemiBold, 32f),
     /** Latin name: italic 400 15px/20px, Ink 2. */
     val latin: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Normal, 20f).copy(fontStyle = FontStyle.Italic),
+
+    // ---- Share card (Store screenshots / 19 counter) ----
+    /** Store screenshot headline: DynaPuff 600 30px/36px. */
+    val poster: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 30f, FontWeight.SemiBold, 36f),
+    /** Big counter (19 "17 / 20"): DynaPuff 600 64px/70px. */
+    val posterNumber: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 64f, FontWeight.SemiBold, 70f),
 ) {
     /** Every style by name, for the line-height and font-resolution tests. */
     fun all(): Map<String, TextStyle> = linkedMapOf(
@@ -147,5 +153,6 @@ data class ChameleonTypography(
         "cricketsCount" to cricketsCount,
         "timer" to timer, "hint" to hint, "playToast" to playToast,
         "lead" to lead, "note" to note, "badge" to badge, "overline" to overline, "sheetTitle" to sheetTitle, "latin" to latin,
+        "poster" to poster, "posterNumber" to posterNumber,
     )
 }

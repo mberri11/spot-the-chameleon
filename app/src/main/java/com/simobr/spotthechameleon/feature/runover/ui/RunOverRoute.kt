@@ -1,17 +1,15 @@
 package com.simobr.spotthechameleon.feature.runover.ui
 
-import android.content.Context
-import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.feature.runover.state.RunOverExit
 import com.simobr.spotthechameleon.feature.runover.state.RunOverViewModel
 
@@ -38,26 +36,21 @@ fun RunOverRoute(
         viewModel.exits.collect { if (it == RunOverExit.SECOND_CHANCE) secondChance() }
     }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val actions = remember(viewModel, context) {
+    var share by remember { mutableStateOf<ShareRequest?>(null) }
+    val actions = remember(viewModel) {
         RunOverActions(
             onSecondChance = viewModel::onSecondChance,
-            onShare = { viewModel.uiState.value?.eye?.let { shareEye(context, it) } },
+            onShare = {
+                viewModel.uiState.value?.let { s -> s.eye?.let { share = ShareRequest(s.equipped, it, s.levelReached) } }
+            },
             onHuntAgain = { onHuntAgain() },
             onHome = { home() },
             onIntroDone = viewModel::onIntroDone,
+            onCricketsCounted = viewModel::onCricketsCounted,
             onSheetLater = viewModel::onSheetLater,
             onSheetEquip = viewModel::onSheetEquip,
         )
     }
     state?.let { RunOverScreen(it, actions, modifier) }
+    EyeSharer(share) { share = null }
 }
-
-/** "Share my eye": text only through the Sharesheet (the design source has no share card). */
-fun shareEye(context: Context, eye: Float) {
-    context.startActivity(Intent.createChooser(shareEyeIntent(context, eye), null))
-}
-
-fun shareEyeIntent(context: Context, eye: Float): Intent = Intent(Intent.ACTION_SEND)
-    .setType("text/plain")
-    .putExtra(Intent.EXTRA_TEXT, context.getString(R.string.run_over_share_text, eye))

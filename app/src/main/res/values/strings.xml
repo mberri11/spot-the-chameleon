@@ -75,8 +75,12 @@
     <string name="run_over_hunt_again">Hunt again</string>
     <string name="run_over_home">Home</string>
     <string name="run_over_share">Share my eye</string>
-    <!-- Share text (no share card in the design source): extra 4 of the P07 prompt -->
+    <!-- Share text, sent with the card image -->
     <string name="run_over_share_text">My eye: %1$.1f in Spot the Chameleon\nhttps://play.google.com/store/apps/details?id=com.simobr.spotthechameleon</string>
+    <!-- Share card (no design frame; kit parts, Store 1 layout) -->
+    <string name="share_card_title">My eye</string>
+    <string name="share_card_reached">Reached level %1$d</string>
+    <string name="share_card_store">on Google Play</string>
     <!-- 15 New species found – sheet (spec 15) -->
     <string name="species_new_overline">NEW IN YOUR FIELD GUIDE</string>
     <string name="species_found_level">Found for reaching level %1$d. Equip it and it pops out of every tile you find.</string>

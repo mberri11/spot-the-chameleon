@@ -23,6 +23,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -35,16 +36,26 @@ import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTileGeometry
 import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
  * The kit's M3 modal bottom sheet: white, top radius 28, a 32 × 4 handle 12 dp from the top, scrim
  * Ink at 55 %. Back, scrim tap and drag down call [onDismiss]. The rise is M3's own motion.
+ * [content] gets `hide(then)`: a button slides the sheet down, then `then` runs (removes it).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ChameleonSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun ChameleonSheet(
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.(hide: (then: () -> Unit) -> Unit) -> Unit,
+) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
+    val hide: (() -> Unit) -> Unit = { then ->
+        scope.launch { state.hide() }.invokeOnCompletion { if (!state.isVisible) then() }
+    }
     val xl = ChameleonTheme.radii.xl
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -57,7 +68,7 @@ fun ChameleonSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier, content
         scrimColor = ChameleonColors.Ink.copy(alpha = ChameleonAlpha.scrim),
         dragHandle = { SheetHandle() },
         contentWindowInsets = { WindowInsets(0) },
-        content = content,
+        content = { content(hide) },
     )
 }
 

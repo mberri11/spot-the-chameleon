@@ -38,7 +38,7 @@ class RunOverFramesTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val noop = RunOverActions({}, {}, {}, {}, {}, {}, {})
+    private val noop = RunOverActions({}, {}, {}, {}, {}, {}, {}, {})
 
     private fun frame(name: String, state: RunOverUiState) {
         compose.mainClock.autoAdvance = false
@@ -61,7 +61,7 @@ class RunOverFramesTest {
         compose.setContent {
             ChameleonTheme(reduceMotion = false) {
                 Box(Modifier.fillMaxSize().background(ChameleonColors.Surface))
-                ChameleonSheet(onDismiss = {}) {
+                ChameleonSheet(onDismiss = {}) { _ ->
                     NewSpeciesSheetBody(
                         art = sp.art,
                         tint = speciesTint(sp.id),

@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -73,6 +74,8 @@ class RunOverActions(
     val onHome: () -> Unit,
     /** The entry motion has finished: sheet 15 may show now. */
     val onIntroDone: () -> Unit,
+    /** The crickets stat has finished counting up (called only when crickets > 0). */
+    val onCricketsCounted: () -> Unit,
     val onSheetLater: () -> Unit,
     val onSheetEquip: () -> Unit,
 )
@@ -95,6 +98,7 @@ fun RunOverScreen(state: RunOverUiState, actions: RunOverActions, modifier: Modi
     val counts = remember { List(STATS) { Animatable(0f) } }
     var origin by remember { mutableStateOf(Offset.Zero) }
     val introDone by rememberUpdatedState(actions.onIntroDone)
+    val cricketsCounted by rememberUpdatedState(actions.onCricketsCounted)
 
     LaunchedEffect(Unit) {
         val jobs = buildList {
@@ -103,6 +107,7 @@ fun RunOverScreen(state: RunOverUiState, actions: RunOverActions, modifier: Modi
                 add(async {
                     delay((motion.statStagger * i).toLong())
                     a.animateTo(1f, tween(motion.statCount, easing = ChameleonMotion.standard))
+                    if (i == CRICKETS_STAT && state.crickets > 0) cricketsCounted()
                 })
             }
             if (state.newBest) {
@@ -145,7 +150,8 @@ fun RunOverScreen(state: RunOverUiState, actions: RunOverActions, modifier: Modi
             Buttons(state, actions)
         }
     }
-    state.sheet?.let { SpeciesSheet(it, actions) }
+    // A fresh sheet (and sheet state) per species, so a queued one rises after the last slid away.
+    state.sheet?.let { key(it.id) { SpeciesSheet(it, actions) } }
 }
 
 @Composable
@@ -270,7 +276,7 @@ private fun SpeciesSheet(species: NewSpeciesUi, actions: RunOverActions) {
     val motion = ChameleonTheme.motion
     val drop = remember(species.id) { Animatable(0f) }
     LaunchedEffect(species.id) { drop.animateTo(1f, tween(motion.speciesDrop, easing = ChameleonMotion.overshoot)) }
-    ChameleonSheet(onDismiss = actions.onSheetLater) {
+    ChameleonSheet(onDismiss = actions.onSheetLater) { hide ->
         NewSpeciesSheetBody(
             art = species.art,
             tint = speciesTint(species.id),
@@ -284,11 +290,13 @@ private fun SpeciesSheet(species: NewSpeciesUi, actions: RunOverActions) {
             },
             later = stringResource(R.string.species_later),
             equip = stringResource(R.string.species_equip),
-            onLater = actions.onSheetLater,
-            onEquip = actions.onSheetEquip,
+            // Slide down first, then leave (not a cut).
+            onLater = { hide(actions.onSheetLater) },
+            onEquip = { hide(actions.onSheetEquip) },
             drop = { drop.value },
         )
     }
 }
 
 private const val STATS = 3
+private const val CRICKETS_STAT = 2

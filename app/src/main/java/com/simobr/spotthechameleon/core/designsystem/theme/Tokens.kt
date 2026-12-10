@@ -336,6 +336,17 @@ object ChameleonSizes {
     val sheetButtonsTop: Dp = 24.dp
     val sheetBottom: Dp = 24.dp
 
+    // Share card (no design frame; built from the Store 1 screenshot layout, 1080 × 1920 shown 360 × 640)
+    val shareCardWidth: Dp = 360.dp
+    val shareCardHeight: Dp = 640.dp
+    /** Store 1: padding 40 16 0, gap 28. */
+    val shareCardTop: Dp = 40.dp
+    val shareCardGap: Dp = 28.dp
+    /** 05 Home draws the equipped chameleon on its branch at w 270. */
+    val shareCardArt: Dp = 270.dp
+    /** App icon on the card: the launcher layers (108) shown through their 72 dp safe zone. */
+    val shareCardIcon: Dp = 48.dp
+
     /** Squint button icon (specs 06, 12: 24 dp). */
     val squintIcon: Dp = 24.dp
 }
