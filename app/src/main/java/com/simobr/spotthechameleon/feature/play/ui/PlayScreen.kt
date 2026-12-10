@@ -37,8 +37,6 @@ import com.simobr.spotthechameleon.core.designsystem.component.ButtonStyle
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonButton
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonIcon
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonIconButton
-import com.simobr.spotthechameleon.core.designsystem.component.ChameleonPalette
-import com.simobr.spotthechameleon.core.designsystem.component.ChameleonPattern
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonToast
 import com.simobr.spotthechameleon.core.designsystem.component.CricketsChip
 import com.simobr.spotthechameleon.core.designsystem.component.Habitat
@@ -55,11 +53,11 @@ import com.simobr.spotthechameleon.core.designsystem.component.WrongTap
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.designsystem.theme.hexColor
-import com.simobr.spotthechameleon.core.domain.content.SpeciesPattern
 import com.simobr.spotthechameleon.core.domain.run.Countdown
 import com.simobr.spotthechameleon.core.domain.run.RunReducer
 import com.simobr.spotthechameleon.core.domain.run.RunTiming
-import com.simobr.spotthechameleon.feature.play.state.Equipped
+import com.simobr.spotthechameleon.core.designsystem.component.chameleonPattern
+import com.simobr.spotthechameleon.core.designsystem.component.palette
 import com.simobr.spotthechameleon.feature.play.state.PauseReason
 import com.simobr.spotthechameleon.feature.play.state.Phase
 import com.simobr.spotthechameleon.feature.play.state.PlayMessage
@@ -115,8 +113,8 @@ fun PlayScreen(
                 ) {
                     PlayBoard(
                         state = play.toBoardState(),
-                        equipped = state.equipped.toPalette(),
-                        equippedPattern = state.equipped.pattern.toArt(),
+                        equipped = state.equipped.palette(),
+                        equippedPattern = state.equipped.chameleonPattern(),
                         onTileDown = actions.onTileDown,
                         onDealt = actions.onDealt,
                         enabled = play.phase == Phase.PLAYING,
@@ -294,13 +292,5 @@ private fun PlayState.toBoardState() = PlayBoardState(
     wrong = wrong?.let { WrongTap(it.index, it.serial) },
 )
 
-private fun Equipped.toPalette() = ChameleonPalette(hexColor(body), hexColor(accent), hexColor(belly))
-
-private fun SpeciesPattern.toArt(): ChameleonPattern = when (this) {
-    SpeciesPattern.BANDS -> ChameleonPattern.Bands
-    SpeciesPattern.SPOTS -> ChameleonPattern.Spots
-    SpeciesPattern.SPECKLE -> ChameleonPattern.Speckle
-    SpeciesPattern.NONE -> ChameleonPattern.None
-}
 
 private const val TENTHS_PER_S = 10f

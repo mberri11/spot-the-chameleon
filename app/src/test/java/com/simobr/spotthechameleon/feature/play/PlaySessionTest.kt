@@ -226,4 +226,69 @@ class PlaySessionTest {
         const val NANOS = 1_000_000L
         const val SQUINT = 3
     }
+
+    @Test
+    fun yourEyeIsTheSmallestBlendFoundNotATimedOutBoard() = runTest {
+        val s = session(level = 1)
+        val found = mutableListOf<Double>()
+        repeat(3) {
+            s.onDealt()
+            found += s.state.value.board.deltaE100
+            s.onTileDown(s.state.value.board.oddIndex)
+            advanceTimeBy(1_101)
+        }
+        // Level 4: time out (no find), then lose the other lives.
+        s.onDealt()
+        val timedOut = s.state.value.board.deltaE100
+        s.ms(s.remainingMs.value)
+        advanceTimeBy(401)
+        s.onDealt()
+        s.onTileDown(s.wrongTile())
+        s.onTileDown(s.wrongTile())
+        assertEquals(Phase.OVER, s.state.value.phase)
+        val result = requireNotNull(s.result())
+        assertEquals(4, result.levelReached)
+        assertEquals(3, result.levelsCleared)
+        assertEquals(found.min(), requireNotNull(result.eye100), 0.0)
+        assertTrue("the timed-out board is the hardest, so it would win if it counted", timedOut < found.min())
+    }
+
+    @Test
+    fun noBoardFoundMeansNoEye() = runTest {
+        val s = session(level = 1)
+        s.onDealt()
+        repeat(3) { s.onTileDown(s.wrongTile()) }
+        assertEquals(null, requireNotNull(s.result()).eye100)
+        assertEquals(0, s.result()!!.levelsCleared)
+    }
+
+    @Test
+    fun secondChanceDealsTheSameLevelWithOneLifeAndAFullTimerOncePerRun() = runTest {
+        val s = session(level = 7)
+        s.onDealt()
+        repeat(3) { s.onTileDown(s.wrongTile()) }
+        assertFalse(s.result()!!.over.secondChanceUsed)
+        val key = s.state.value.boardKey
+        s.onSecondChance()
+        assertEquals(Phase.DEALING, s.state.value.phase)
+        assertEquals(7, s.state.value.level)
+        assertEquals(1, s.state.value.lives)
+        assertEquals(key + 1, s.state.value.boardKey) // a new board
+        assertEquals(s.state.value.boardTimeMs, s.remainingMs.value) // full timer
+        s.onDealt()
+        s.onTileDown(s.wrongTile())
+        assertEquals(Phase.OVER, s.state.value.phase)
+        assertTrue(s.result()!!.over.secondChanceUsed)
+        s.onSecondChance() // once per run
+        assertEquals(Phase.OVER, s.state.value.phase)
+    }
+
+    @Test
+    fun secondChanceIsIgnoredWhileTheRunIsNotOver() = runTest {
+        val s = session(level = 3)
+        s.onDealt()
+        s.onSecondChance()
+        assertEquals(Phase.PLAYING, s.state.value.phase)
+        assertEquals(null, s.result())
+    }
 }

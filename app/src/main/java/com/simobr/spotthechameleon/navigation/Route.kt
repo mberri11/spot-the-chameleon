@@ -30,11 +30,11 @@ sealed interface Route {
     /** 06–12: one play screen; reveal, wrong tap, low timer and Squint are its states. */
     @Serializable data class Play(val mode: PlayMode) : Route
 
-    /** 13, or 14 when [newBest]. 13b (interstitial) is the SDK's, not a route. */
+    /**
+     * 13, or 14 when [newBest], over the board it ended (Play stays below it for Second chance).
+     * 15 is a sheet hosted by 13/14 (and 18), not a route. 13b (interstitial) is the SDK's.
+     */
     @Serializable data class RunOver(val newBest: Boolean) : Route
-
-    /** 15: sheet over 13/14 or 18. */
-    @Serializable data object NewSpecies : Route
 
     @Serializable data object HideIntro : Route
 
@@ -59,7 +59,7 @@ sealed interface Route {
         val all: List<Route> = listOf(
             Onboarding, Tutorial, AdsExplainer, Home,
             Play(PlayMode.HUNT), Play(PlayMode.SPEED), Play(PlayMode.WALLPAPER),
-            RunOver(newBest = false), RunOver(newBest = true), NewSpecies,
+            RunOver(newBest = false), RunOver(newBest = true),
             HideIntro, HidePlay, HideResult, FieldGuide, SpeciesDetail(SAMPLE_SPECIES),
             Crickets(noVideo = false), LockedMode(PlayMode.SPEED), LockedMode(PlayMode.WALLPAPER), Settings,
             Crickets(noVideo = true),
@@ -83,7 +83,6 @@ fun Route.label(): Int = when (this) {
         PlayMode.WALLPAPER -> R.string.shell_06_wallpaper
     }
     is Route.RunOver -> if (newBest) R.string.shell_14 else R.string.shell_13
-    Route.NewSpecies -> R.string.shell_15
     Route.HideIntro -> R.string.shell_16
     Route.HidePlay -> R.string.shell_17
     Route.HideResult -> R.string.shell_18

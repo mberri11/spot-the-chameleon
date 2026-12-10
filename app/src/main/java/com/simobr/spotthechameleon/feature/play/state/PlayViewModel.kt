@@ -8,32 +8,45 @@ import com.simobr.spotthechameleon.core.audio.Sfx
 import com.simobr.spotthechameleon.core.data.content.ContentRepository
 import com.simobr.spotthechameleon.core.data.crickets.CricketsRepository
 import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
+import com.simobr.spotthechameleon.core.data.progress.Progress
+import com.simobr.spotthechameleon.core.data.run.RunEnd
 import com.simobr.spotthechameleon.core.data.run.RunSeeds
 import com.simobr.spotthechameleon.core.domain.board.BoardGenerator
-import com.simobr.spotthechameleon.core.domain.content.SpeciesPattern
+import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
+import com.simobr.spotthechameleon.core.domain.content.artOf
 import com.simobr.spotthechameleon.core.domain.crickets.Purchase
 import com.simobr.spotthechameleon.core.domain.level.LevelTable
 import com.simobr.spotthechameleon.core.domain.run.RunReducer
 import com.simobr.spotthechameleon.core.haptics.Haptics
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-/** The equipped chameleon (L10 "equipped", content/species.json colours and pattern). */
-data class Equipped(val body: String, val accent: String, val belly: String, val pattern: SpeciesPattern)
 
 data class PlayUiState(
     val play: PlayState,
     val crickets: Int,
     val squintCost: Int,
-    val equipped: Equipped,
+    /** The equipped chameleon (L10 "equipped"). */
+    val equipped: SpeciesArt,
 )
+
+/** Where the play screen goes next. */
+sealed interface PlayExit {
+    /** 13, or 14 when [newBest]; the run end is already in [RunEnd]. */
+    data class RunOver(val newBest: Boolean) : PlayExit
+
+    /** Squint with too few crickets: sheet 21 (the board is paused and covered). */
+    data object Crickets : PlayExit
+}
 
 /**
  * 06–12. One Hunt run ([PlaySession]) wired to the crickets ledger, the equipped species, sound
@@ -52,6 +65,7 @@ class PlayViewModel @Inject constructor(
     content: ContentRepository,
     private val audio: AudioController,
     private val haptics: Haptics,
+    private val runEnd: RunEnd,
 ) : ViewModel() {
 
     private val session = PlaySession(
@@ -65,16 +79,12 @@ class PlayViewModel @Inject constructor(
         feedback = ::feedback,
     )
 
-    private val species = content.species.species.filter { it.colors != null }
+    private val species = content.species
 
-    private val equipped: Flow<Equipped> = progress.progress
+    private val equipped: Flow<SpeciesArt> = progress.progress
         .map { it.equipped }
         .distinctUntilChanged()
-        .map { id ->
-            val entry = species.firstOrNull { it.id == id } ?: species.first()
-            val c = requireNotNull(entry.colors)
-            Equipped(c.body, c.accent, c.belly, SpeciesPattern.fromKey(entry.pattern) ?: SpeciesPattern.NONE)
-        }
+        .map(species::artOf)
 
     val uiState: StateFlow<PlayUiState> = combine(session.state, crickets.balance, equipped) { play, balance, art ->
         PlayUiState(play, balance, Purchase.SQUINT.cost, art)
@@ -83,7 +93,27 @@ class PlayViewModel @Inject constructor(
     /** Time left in ms, every frame while playing: read it in the draw phase. */
     val remainingMs: StateFlow<Long> = session.remainingMs
 
-    val events: Flow<PlayEvent> = session.events
+    /** False in the debug play lab: its runs (any level, fixed seed) never reach Progress or the ledger. */
+    private val record = savedState.get<Boolean>(ARG_RECORD) ?: true
+
+    private val _exits = Channel<PlayExit>(Channel.BUFFERED)
+    val exits: Flow<PlayExit> = _exits.receiveAsFlow()
+
+    init {
+        viewModelScope.launch {
+            session.events.collect { event ->
+                when (event) {
+                    // The run end (species, Second chance, the record) before 13/14 shows.
+                    PlayEvent.RUN_OVER -> session.result()?.let { result ->
+                        _exits.send(PlayExit.RunOver(record && runEnd.over(result).improved.any))
+                    }
+                    PlayEvent.OPEN_CRICKETS -> _exits.send(PlayExit.Crickets)
+                }
+            }
+        }
+        // Second chance paid out on 13/14 (this board is under it): same level, 1 life.
+        viewModelScope.launch { runEnd.secondChance.collect { session.onSecondChance() } }
+    }
 
     fun onDealt() = session.onDealt()
 
@@ -103,16 +133,12 @@ class PlayViewModel @Inject constructor(
 
     fun onSquint() = session.onSquint()
 
-    private fun initial(): PlayUiState {
-        val first = species.first()
-        val c = requireNotNull(first.colors)
-        return PlayUiState(
-            session.state.value,
-            crickets = 0,
-            squintCost = Purchase.SQUINT.cost,
-            equipped = Equipped(c.body, c.accent, c.belly, SpeciesPattern.fromKey(first.pattern) ?: SpeciesPattern.NONE),
-        )
-    }
+    private fun initial(): PlayUiState = PlayUiState(
+        session.state.value,
+        crickets = 0,
+        squintCost = Purchase.SQUINT.cost,
+        equipped = species.artOf(Progress.DEFAULT_EQUIPPED),
+    )
 
     /** docs/SOUND.md + captions: the sound and the haptic of one event, from this one place. */
     private fun feedback(event: PlayFeedback) {
@@ -144,5 +170,6 @@ class PlayViewModel @Inject constructor(
     companion object {
         const val ARG_LEVEL = "level"
         const val ARG_SEED = "seed"
+        const val ARG_RECORD = "record"
     }
 }

@@ -15,7 +15,7 @@ import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.domain.board.Board
 import com.simobr.spotthechameleon.core.domain.content.SpeciesPattern
 import com.simobr.spotthechameleon.core.domain.level.Channel
-import com.simobr.spotthechameleon.feature.play.state.Equipped
+import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
 import com.simobr.spotthechameleon.feature.play.state.PauseReason
 import com.simobr.spotthechameleon.feature.play.state.Phase
 import com.simobr.spotthechameleon.feature.play.state.PlayState
@@ -37,7 +37,7 @@ class PlayScreenTest {
 
     private val app = ApplicationProvider.getApplicationContext<Application>()
     private val board = Board(4, 3, 15.0, Channel.L, 1, "#759322", "#A2C358", 15.13, 2, 15, 1)
-    private val equipped = Equipped("#47B04B", "#F2C53D", "#BFE58A", SpeciesPattern.BANDS)
+    private val equipped = SpeciesArt("#47B04B", "#F2C53D", "#BFE58A", SpeciesPattern.BANDS)
 
     private fun show(phase: Phase, pause: PauseReason? = null) {
         val play = PlayState(4, 3, phase, board, "Leaf", 0, 15_000, pause = pause)

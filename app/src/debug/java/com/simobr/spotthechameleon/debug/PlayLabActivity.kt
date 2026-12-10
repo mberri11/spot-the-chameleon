@@ -56,6 +56,8 @@ class PlayLabActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val clear = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = clear, navigationBarStyle = clear)
+        // Lab runs start anywhere with a fixed seed: never write bests, crickets or species.
+        intent.putExtra(PlayViewModel.ARG_RECORD, false)
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window.setNavigationBarContrastEnforced(false)
         setContent {
@@ -65,7 +67,7 @@ class PlayLabActivity : ComponentActivity() {
                 Box(Modifier.fillMaxSize()) {
                     PlayRoute(
                         modeName = R.string.mode_hunt,
-                        onRunOver = { recreate() },
+                        onRunOver = { recreate() }, // the lab's runs are not recorded (ARG_RECORD)
                         // No sheet 21 in the lab: resume at once (the board stays covered otherwise).
                         onOpenCrickets = vm::onResume,
                         viewModel = vm,
