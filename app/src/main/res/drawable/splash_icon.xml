@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 00 splash icon: the adaptive icon foreground (no background). Android draws a background-less
+     splash icon in a 288 dp box; frame 00 draws the 108-unit foreground at 240 dp, so it is inset
+     24 dp a side (24 / 288 = 8.333 %). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_launcher_foreground"
+    android:inset="8.333%" />

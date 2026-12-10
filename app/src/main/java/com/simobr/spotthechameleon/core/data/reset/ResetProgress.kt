@@ -10,9 +10,12 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
- * 23 Settings · Reset progress: wipes the ledger (clearAllTables) and Progress, then re-inserts
- * the install +6. Keeps onboarded = true, Settings, and UMP consent (stored by the UMP SDK, not
- * by us). Afterwards the app is a fresh install that skips onboarding.
+ * 23 Settings · Reset progress: wipes the ledger (clearAllTables) and the game progress in
+ * Progress, then re-inserts the install +6. Keeps onboarded = true, Settings, UMP consent (stored
+ * by the UMP SDK, not by us) and the ad pacing fields (sessions, runsSinceInterstitial,
+ * rewardedToday, rewardedDate, lastFullScreenAdAt): reset is about game progress, not ad pacing,
+ * so it never unlocks more rewarded videos the same day. Afterwards the app is a fresh install
+ * that skips onboarding.
  */
 class ResetProgress @Inject constructor(
     private val db: ChameleonDatabase,
@@ -22,7 +25,16 @@ class ResetProgress @Inject constructor(
 ) {
     suspend operator fun invoke() {
         withContext(io) { db.clearAllTables() }
-        progress.update { Progress(onboarded = true) }
+        progress.update { kept ->
+            Progress(
+                onboarded = true,
+                sessions = kept.sessions,
+                runsSinceInterstitial = kept.runsSinceInterstitial,
+                rewardedToday = kept.rewardedToday,
+                rewardedDate = kept.rewardedDate,
+                lastFullScreenAdAt = kept.lastFullScreenAdAt,
+            )
+        }
         ledger.ensureInstallGrant()
     }
 }

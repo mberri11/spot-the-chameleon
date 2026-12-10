@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Debug-only Sound lab and route list (P05). -->
+    <string name="lab_title">Sound lab</string>
+    <string name="lab_ringer">Ringer: %1$s · ambience: %2$s</string>
+    <string name="lab_sound">Sound</string>
+    <string name="lab_haptics">Haptics</string>
+    <string name="lab_sfx">Sound effects</string>
+    <string name="lab_countdown">Timer: 3 · 2 · 1 (tick, tick, high tick)</string>
+    <string name="lab_ambience">Jungle ambience</string>
+    <string name="lab_ambience_play">Play (0.35)</string>
+    <string name="lab_ambience_duck">Duck (× 0.5, play screen)</string>
+    <string name="lab_ambience_stop">Stop</string>
+    <string name="routes_title">Every route</string>
+</resources>

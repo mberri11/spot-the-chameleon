@@ -8,5 +8,17 @@
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.Chameleon" />
+        <!-- Debug only: every sound, ambience, haptics, ringer mode.
+             adb shell am start -n com.simobr.spotthechameleon/.debug.SoundLabActivity -->
+        <activity
+            android:name=".debug.SoundLabActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Chameleon" />
+        <!-- Debug only: every route over the real NavHost, to walk each one and press Back.
+             adb shell am start -n com.simobr.spotthechameleon/.debug.RouteListActivity -->
+        <activity
+            android:name=".debug.RouteListActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Chameleon" />
     </application>
 </manifest>

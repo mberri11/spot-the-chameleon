@@ -7,7 +7,7 @@ Do:
 2. Ledger: insert-only; balance = SUM(amount). Spending = one transaction that checks balance ≥ cost, writes the entry and the unlock. Never negative.
 3. Repositories exposing Flows; local dates from an injected Clock + ZoneId.
 4. Session counter: cold start or foreground after ≥ 30 min in background (ProcessLifecycleOwner).
-5. Reset progress (Settings) wipes Room + DataStore except consent and sound settings.
+5. Reset progress (Settings) wipes Room + the game progress in DataStore; keeps onboarded = true, consent, Settings and ad pacing (sessions, runsSinceInterstitial, rewardedToday, rewardedDate, lastFullScreenAdAt).
 
 Tests: in-memory Room + temp DataStore: ledger sums, cannot overspend, session counting, reset.
 Verify: ./gradlew :app:testDebugUnitTest :app:lintDebug ; echo EXIT=$?   (paste test count)

@@ -4,4 +4,42 @@
 
     <!-- core/designsystem: accessibility text owned by components (no visible copy on the board) -->
     <string name="ds_tile">Tile %1$d of %2$d</string>
+    <!-- Navigation bar (05 spec; 26: "Guide" at font 1.3× under 360 dp) -->
+    <string name="nav_hunt">Hunt</string>
+    <string name="nav_field_guide">Field Guide</string>
+    <string name="nav_field_guide_short">Guide</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- 06 Back / ✕: Leave run? dialog (caption 06) -->
+    <string name="leave_run_title">Leave this run?</string>
+    <string name="leave_run_body">Your progress on this run is lost.</string>
+    <string name="leave_keep">Keep hunting</string>
+    <string name="leave_leave">Leave</string>
+    <!-- 17 Back / ✕ (caption 17) -->
+    <string name="leave_hide_title">Leave Today’s Hide?</string>
+    <string name="leave_hide_body">You can’t replay it today.</string>
+
+    <!-- App shell (P05): placeholder screens until each screen is built. Labels = design/screens-index.json. -->
+    <string name="shell_go">→ %1$s</string>
+    <string name="shell_01">01 Onboarding – find it</string>
+    <string name="shell_02">02 Tutorial – reveal, it gets harder</string>
+    <string name="shell_03">03 Ads explainer – before consent</string>
+    <string name="shell_05">05 Home</string>
+    <string name="shell_06">06–12 Play (Hunt)</string>
+    <string name="shell_06_speed">06–12 Play (Speed)</string>
+    <string name="shell_06_wallpaper">06–12 Play (Wallpaper Hunt)</string>
+    <string name="shell_13">13 Run over</string>
+    <string name="shell_14">14 Run over – new best</string>
+    <string name="shell_15">15 New species found – sheet</string>
+    <string name="shell_16">16 Today’s Hide – intro</string>
+    <string name="shell_17">17 Today’s Hide – board</string>
+    <string name="shell_18">18 Today’s Hide – result</string>
+    <string name="shell_19">19 Field Guide – collection</string>
+    <string name="shell_20">20 Species detail</string>
+    <string name="shell_21">21 Crickets – sheet</string>
+    <string name="shell_22_speed">22 Locked mode – sheet (Speed)</string>
+    <string name="shell_22_wallpaper">22 Locked mode – sheet (Wallpaper Hunt)</string>
+    <string name="shell_23">23 Settings</string>
+    <string name="shell_25">25 Edge – no video available</string>
+    <string name="shell_second_chance">13 Second chance → 06</string>
 </resources>
