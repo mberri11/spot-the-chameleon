@@ -1,6 +1,14 @@
 package com.simobr.spotthechameleon.navigation
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -22,7 +30,10 @@ import com.simobr.spotthechameleon.core.audio.AmbienceLevel
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonNavigationBar
 import com.simobr.spotthechameleon.core.designsystem.component.LeaveDialog
 import com.simobr.spotthechameleon.core.designsystem.component.NavItem
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonMotion
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
+import com.simobr.spotthechameleon.core.designsystem.theme.LocalSharedTransitionScope
+import com.simobr.spotthechameleon.core.designsystem.theme.ProvideNavAnimatedScope
 import com.simobr.spotthechameleon.core.designsystem.theme.SharedAxisZ
 
 /**
@@ -52,9 +63,15 @@ fun ChameleonNavHost(
         }
     }
     val axis = SharedAxisZ(ChameleonTheme.motion)
-    NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
-        extraDestinations()
-        shellGraph(navController, axis, onOnboardingDone, playScreen, runOverScreen, hideScreens, guideScreens, sheets)
+    val motion = ChameleonTheme.motion
+    // 19 → 20 container transform (caption 20) needs one SharedTransitionLayout around the NavHost.
+    SharedTransitionLayout(modifier) {
+        CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+            NavHost(navController = navController, startDestination = startDestination, modifier = Modifier.fillMaxSize()) {
+                extraDestinations()
+                shellGraph(navController, axis, motion, onOnboardingDone, playScreen, runOverScreen, hideScreens, guideScreens, sheets)
+            }
+        }
     }
 }
 
@@ -110,6 +127,7 @@ private fun link(route: Route, onClick: () -> Unit): Link = Link(route.title(), 
 private fun NavGraphBuilder.shellGraph(
     nav: NavHostController,
     axis: SharedAxisZ,
+    motion: ChameleonMotion,
     onOnboardingDone: () -> Unit,
     playScreen: PlayScreenSlot,
     runOverScreen: RunOverScreenSlot,
@@ -211,15 +229,26 @@ private fun NavGraphBuilder.shellGraph(
         hideScreens.Result(onHome = { nav.backToHome() })
     }
     // 19 · tab. Back: → 05 Hunt tab (Home is under every tab: navigateToTab). A found cell → 20.
-    composable<Route.FieldGuide> {
-        guideScreens.Guide(
-            onOpen = { id -> nav.navigate(Route.SpeciesDetail(id)) },
-            bottomBar = { TabBar(nav, Route.FieldGuide) },
-        )
+    // 19 ↔ 20: container transform from the cell (caption 20); the rest of 19 fades with it.
+    composable<Route.FieldGuide>(
+        exitTransition = { if (targetState.destination.hasRoute<Route.SpeciesDetail>()) containerFadeOut(motion) else null },
+        popEnterTransition = { if (initialState.destination.hasRoute<Route.SpeciesDetail>()) containerFadeIn(motion) else null },
+    ) {
+        ProvideNavAnimatedScope(this) {
+            guideScreens.Guide(
+                onOpen = { id -> nav.navigate(Route.SpeciesDetail(id)) },
+                bottomBar = { TabBar(nav, Route.FieldGuide) },
+            )
+        }
     }
-    // 20 · Back / ←: → 19.
-    composable<Route.SpeciesDetail> {
-        guideScreens.Detail(onBack = { nav.popBackStack<Route.SpeciesDetail>(inclusive = true) })
+    // 20 · Back / ←: → 19. Predictive back seeks the container transform: the page shrinks toward its cell.
+    composable<Route.SpeciesDetail>(
+        enterTransition = { if (initialState.destination.hasRoute<Route.FieldGuide>()) containerFadeIn(motion) else null },
+        popExitTransition = { if (targetState.destination.hasRoute<Route.FieldGuide>()) containerFadeOut(motion) else null },
+    ) {
+        ProvideNavAnimatedScope(this) {
+            guideScreens.Detail(onBack = { nav.popBackStack<Route.SpeciesDetail>(inclusive = true) })
+        }
     }
     // 21 / 25 · sheet. Back / scrim / drag: dismiss. The sheet is the kit's own window above this
     // dialog destination, which stays undimmed (one scrim).
@@ -241,6 +270,13 @@ private fun NavGraphBuilder.shellGraph(
         PlaceholderScreen(Route.Settings.title(), emptyList(), bottomBar = { TabBar(nav, Route.Settings) })
     }
 }
+
+/** The screen around a container transform fades over the same 350 ms; reduced motion: instant. */
+private fun containerFadeIn(motion: ChameleonMotion): EnterTransition =
+    if (motion.reduced) EnterTransition.None else fadeIn(tween(motion.containerTransform, easing = ChameleonMotion.emphasizedDecelerate))
+
+private fun containerFadeOut(motion: ChameleonMotion): ExitTransition =
+    if (motion.reduced) ExitTransition.None else fadeOut(tween(motion.containerTransform, easing = ChameleonMotion.emphasizedDecelerate))
 
 /** Draws 06–12 for a [PlayMode]; Over → [onRunOver] (14 when newBest), too few crickets for Squint → [onOpenCrickets]. */
 fun interface PlayScreenSlot {

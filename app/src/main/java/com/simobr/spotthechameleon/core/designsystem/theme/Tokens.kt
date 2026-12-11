@@ -177,6 +177,12 @@ data class ChameleonMotion(val reduced: Boolean = false) {
     /** 18: squares fill left to right, 30 ms stagger; each fill takes [short]. */
     val resultSquareStagger: Int get() = d(30)
 
+    // Field Guide (captions 19, 20)
+    /** 19: tab switch fade-through 200 ms. */
+    val fadeThrough: Int get() = d(200)
+    /** 20: container transform from the grid cell, 350 ms emphasized. */
+    val containerTransform: Int get() = d(350)
+
     private fun d(ms: Int) = if (reduced) 0 else ms
 
     companion object {
@@ -210,6 +216,12 @@ data class ChameleonMotion(val reduced: Boolean = false) {
         const val sharedAxisSmall = 0.8f
         const val sharedAxisLarge = 1.1f
         const val sharedAxisFadeSplit = 0.35f
+
+        /**
+         * Material fade-through (caption 19): the old content fades out over the first 35 % of the
+         * duration ([sharedAxisFadeSplit]); the new one fades in and grows 0.92 → 1 over the rest.
+         */
+        const val fadeThroughFrom = 0.92f
 
         /** 01/06: tile pop-in starts at 0.8. */
         const val tilePopFrom = 0.8f
@@ -273,7 +285,14 @@ object ChameleonSizes {
     val chipPaddingEnd: Dp = 12.dp
     val chipGap: Dp = 6.dp
 
-    // Navigation bar (05 spec): item icon 24, label 12/16; 26: "Field Guide" → "Guide" at font ≥ 1.3× and width < 360 dp.
+    // Navigation bar (specs 05 / 19 / 23): 88 dp as drawn, the system navigation inset added below it.
+    // Each item: a 64 × 32 pill (radius 16) 12 dp from the top, 24 dp icon, 12/16 label 4 dp under the pill.
+    // 26: "Field Guide" → "Guide" at font ≥ 1.3× and width < 360 dp.
+    val navBarHeight: Dp = 88.dp
+    val navItemTop: Dp = 12.dp
+    val navPillWidth: Dp = 64.dp
+    val navPillHeight: Dp = 32.dp
+    val navLabelTop: Dp = 4.dp
     val navShortLabelBelowWidth: Dp = 360.dp
     const val NAV_SHORT_LABEL_FONT_SCALE = 1.3f
 

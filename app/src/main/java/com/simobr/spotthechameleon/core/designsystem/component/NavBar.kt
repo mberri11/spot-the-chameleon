@@ -1,18 +1,36 @@
 package com.simobr.spotthechameleon.core.designsystem.component
 
 import androidx.annotation.DrawableRes
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonMotion
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonSizes
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 
@@ -20,9 +38,11 @@ import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 data class NavItem(@param:DrawableRes val icon: Int, val label: String, val shortLabel: String = label)
 
 /**
- * 05 / 19 / 23 navigation bar: M3 NavigationBar on the Nav colour, Leaf pill on the selected item,
- * Ink icon + 700 label when selected, Ink 2 + 500 otherwise. The container draws behind the system
- * navigation bar (3-button or gesture) and pads its items above it.
+ * 05 / 19 / 23 navigation bar, 88 dp as drawn (specs: [0,712 360×88]) on the Nav colour; the
+ * system navigation inset (3-button or gesture) is added below it, on the same colour. Each item
+ * is a third of the width and the full 88 dp tall (one touch target): a 64 × 32 pill 12 dp from
+ * the top (Leaf when selected), the 24 dp icon in it, the 12/16 label 4 dp under it (Ink + 700
+ * when selected, Ink 2 + 500 otherwise). Shared by every tab screen.
  */
 @Composable
 fun ChameleonNavigationBar(
@@ -34,26 +54,56 @@ fun ChameleonNavigationBar(
     val density = LocalDensity.current
     val widthDp = with(density) { LocalWindowInfo.current.containerSize.width.toDp() }
     val short = density.fontScale >= ChameleonSizes.NAV_SHORT_LABEL_FONT_SCALE && widthDp < ChameleonSizes.navShortLabelBelowWidth
-    val caption = ChameleonTheme.type.caption
-    NavigationBar(modifier = modifier, containerColor = ChameleonColors.Nav, tonalElevation = ChameleonTheme.elevation.flat) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(ChameleonColors.Nav)
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .height(ChameleonTheme.sizes.navBarHeight)
+            .selectableGroup(),
+    ) {
         items.forEachIndexed { index, item ->
-            val selected = index == selectedIndex
-            val label = if (short) item.shortLabel else item.label
-            NavigationBarItem(
-                selected = selected,
+            NavBarItem(
+                item = item,
+                label = if (short) item.shortLabel else item.label,
+                selected = index == selectedIndex,
                 onClick = { onSelect(index) },
-                icon = { Icon(painterResource(item.icon), contentDescription = null, modifier = Modifier) },
-                label = {
-                    Text(label, style = if (selected) caption.copy(fontWeight = FontWeight.Bold) else caption, maxLines = 1)
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = ChameleonColors.Ink,
-                    selectedTextColor = ChameleonColors.Ink,
-                    indicatorColor = ChameleonColors.Leaf,
-                    unselectedIconColor = ChameleonColors.Ink2,
-                    unselectedTextColor = ChameleonColors.Ink2,
-                ),
+                modifier = Modifier.weight(1f),
             )
         }
+    }
+}
+
+@Composable
+private fun NavBarItem(item: NavItem, label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val sizes = ChameleonTheme.sizes
+    val pill by animateColorAsState(
+        if (selected) ChameleonColors.Leaf else Color.Transparent,
+        tween(ChameleonTheme.motion.short, easing = ChameleonMotion.standard),
+        label = "nav pill",
+    )
+    val content = if (selected) ChameleonColors.Ink else ChameleonColors.Ink2
+    val caption = ChameleonTheme.type.caption
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .fillMaxHeight()
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .padding(top = sizes.navItemTop),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(sizes.navPillWidth, sizes.navPillHeight).clip(ChameleonTheme.shapes.mdLarge).background(pill),
+        ) {
+            ChameleonIcon(item.icon, contentDescription = null, tint = content)
+        }
+        Text(
+            label,
+            style = if (selected) caption.copy(fontWeight = FontWeight.Bold) else caption,
+            color = content,
+            maxLines = 1,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = sizes.navLabelTop),
+        )
     }
 }
