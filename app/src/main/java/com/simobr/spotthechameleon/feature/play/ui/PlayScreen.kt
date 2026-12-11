@@ -74,8 +74,14 @@ class PlayActions(
     val onLeave: () -> Unit,
 )
 
+/** The words that differ between a Hunt board (06–12) and a Today's Hide board (17). */
+enum class PlayCopy(@param:StringRes val close: Int, @param:StringRes val leaveTitle: Int, @param:StringRes val leaveBody: Int) {
+    HUNT(R.string.play_close, R.string.leave_run_title, R.string.leave_run_body),
+    HIDE(R.string.hide_close, R.string.leave_hide_title, R.string.leave_hide_body),
+}
+
 /**
- * 06–12 Play, stateless. [remainingMs] is the running timer: the bar reads it in the draw phase,
+ * 06–12 Play (and 17, Today's Hide: [PlayState.progress] in place of the lives), stateless. [remainingMs] is the running timer: the bar reads it in the draw phase,
  * the number recomposes only when the tenth changes.
  */
 @Composable
@@ -86,6 +92,7 @@ fun PlayScreen(
     actions: PlayActions,
     modifier: Modifier = Modifier,
     drawOverBoard: (DrawScope.(tile: (Int) -> Rect) -> Unit)? = null,
+    copy: PlayCopy = PlayCopy.HUNT,
 ) {
     val play = state.play
     val sizes = ChameleonTheme.sizes
@@ -97,7 +104,7 @@ fun PlayScreen(
             .background(ChameleonColors.Surface)
             .windowInsetsPadding(safe),
     ) {
-        TopBar(play.level, modeName, play.board.grid, play.lives, actions.onClose)
+        TopBar(play, modeName, copy, actions.onClose)
         TimerRow(remainingMs, play.boardTimeMs)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             // LOGIC L3: board = min(width, height available) − 32 dp, always square.
@@ -134,8 +141,8 @@ fun PlayScreen(
     // Sheet 21 pauses without the dialog: closing the sheet resumes.
     if (play.phase == Phase.PAUSED && play.pause != PauseReason.SHEET) {
         LeaveDialog(
-            title = stringResource(R.string.leave_run_title),
-            body = stringResource(R.string.leave_run_body),
+            title = stringResource(copy.leaveTitle),
+            body = stringResource(copy.leaveBody),
             keep = stringResource(R.string.leave_keep),
             leave = stringResource(R.string.leave_leave),
             onKeep = actions.onKeep,
@@ -145,9 +152,11 @@ fun PlayScreen(
 }
 
 @Composable
-private fun TopBar(level: Int, @StringRes modeName: Int, grid: Int, lives: Int, onClose: () -> Unit) {
+private fun TopBar(play: PlayState, @StringRes modeName: Int, copy: PlayCopy, onClose: () -> Unit) {
     val sizes = ChameleonTheme.sizes
+    val grid = play.board.grid
     // Spec: ✕ 48 dp at x 8 · title centred in x 56–248 · lives box 104 dp (hearts end 8 dp inside it).
+    // 17: "14 / 20" box 108 dp, the text ends 11 dp inside it.
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -157,23 +166,36 @@ private fun TopBar(level: Int, @StringRes modeName: Int, grid: Int, lives: Int, 
     ) {
         ChameleonIconButton(
             R.drawable.ic_close,
-            contentDescription = stringResource(R.string.play_close),
+            contentDescription = stringResource(copy.close),
             onClick = onClose,
         )
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(R.string.play_level, level), style = ChameleonTheme.type.title, color = ChameleonColors.Ink)
+            Text(stringResource(R.string.play_level, play.level), style = ChameleonTheme.type.title, color = ChameleonColors.Ink)
             Text(
                 stringResource(R.string.play_subtitle, stringResource(modeName), grid, grid),
                 style = ChameleonTheme.type.caption,
                 color = ChameleonColors.Ink2,
             )
         }
-        Box(Modifier.width(sizes.playLivesBox), contentAlignment = Alignment.CenterEnd) {
-            LivesRow(
-                lives = lives,
-                max = RunReducer.START_LIVES,
-                modifier = Modifier.padding(end = sizes.playTopBarStart),
-            )
+        val progress = play.progress
+        if (progress != null) {
+            Box(Modifier.width(sizes.playProgressBox), contentAlignment = Alignment.CenterEnd) {
+                Text(
+                    stringResource(R.string.hide_board_count, progress.board, progress.of),
+                    style = ChameleonTheme.type.boardCount,
+                    color = ChameleonColors.Ink,
+                    maxLines = 1,
+                    modifier = Modifier.padding(end = sizes.playProgressEnd),
+                )
+            }
+        } else {
+            Box(Modifier.width(sizes.playLivesBox), contentAlignment = Alignment.CenterEnd) {
+                LivesRow(
+                    lives = play.lives,
+                    max = RunReducer.START_LIVES,
+                    modifier = Modifier.padding(end = sizes.playTopBarStart),
+                )
+            }
         }
     }
 }
@@ -245,6 +267,11 @@ private fun MessageRow(message: PlayMessage) {
             is PlayMessage.Wrong -> ChameleonToast(
                 pluralStringResource(R.plurals.play_wrong, message.livesLeft, message.livesLeft),
                 ToastTone.Error,
+                size = ToastSize.Play,
+            )
+            is PlayMessage.FoundSoFar -> ChameleonToast(
+                pluralStringResource(R.plurals.hide_found_so_far, message.found, message.found),
+                ToastTone.Success,
                 size = ToastSize.Play,
             )
         }

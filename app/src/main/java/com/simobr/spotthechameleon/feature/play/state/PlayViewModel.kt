@@ -140,8 +140,18 @@ class PlayViewModel @Inject constructor(
         equipped = species.artOf(Progress.DEFAULT_EQUIPPED),
     )
 
-    /** docs/SOUND.md + captions: the sound and the haptic of one event, from this one place. */
-    private fun feedback(event: PlayFeedback) {
+    private fun feedback(event: PlayFeedback) = PlayFeedbackPlayer.play(event, audio, haptics)
+
+    companion object {
+        const val ARG_LEVEL = "level"
+        const val ARG_SEED = "seed"
+        const val ARG_RECORD = "record"
+    }
+}
+
+/** docs/SOUND.md + captions 06–12 (and 17, "as 06–10"): the sound and the haptic of one event, from this one place. */
+object PlayFeedbackPlayer {
+    fun play(event: PlayFeedback, audio: AudioController, haptics: Haptics) {
         when (event) {
             PlayFeedback.DEAL -> audio.play(Sfx.WHOOSH)
             PlayFeedback.FOUND -> {
@@ -165,11 +175,5 @@ class PlayViewModel @Inject constructor(
                 haptics.tick()
             }
         }
-    }
-
-    companion object {
-        const val ARG_LEVEL = "level"
-        const val ARG_SEED = "seed"
-        const val ARG_RECORD = "record"
     }
 }
