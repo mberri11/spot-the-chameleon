@@ -1,7 +1,7 @@
 # Spot the Chameleon — LOGIC (source of truth)
 
 ## Kit decisions (made while building this kit — they override the board where they touch it)
-- Storage (overrides L5 "stored as Int in DataStore" and the crickets / unlockedModes fields of L10): Room holds only the crickets ledger (amount, reason, timeMs). Earns and spends are ledger rows (earn: install +6, hunt_levels, hide, rewarded; spend: squint, unlock_speed, unlock_wallpaper), so a purchase is one atomic insert. Balance = SUM(amount), never below 0. Unlocked modes = HUNT + every unlock_* reason in the ledger. DataStore keeps L10 Progress without crickets and unlockedModes, plus Settings.
+- Storage (overrides L5 "stored as Int in DataStore" and the crickets / unlockedModes fields of L10): Room holds only the crickets ledger (amount, reason, timeMs). Earns and spends are ledger rows (earn: install +6, hunt_levels, hide, rewarded, speed (L11); spend: squint, unlock_speed, unlock_wallpaper), so a purchase is one atomic insert. Balance = SUM(amount), never below 0. Unlocked modes = HUNT + every unlock_* reason in the ledger. DataStore keeps L10 Progress without crickets and unlockedModes, plus Settings.
 - RNG: the board says SplittableRandom; the kit pins SplitMix64 (tools/ref/rng.py) because platform RNGs are not pinned across Android versions. Today's Hide seed = fnv1a64("hide-" + yyyymmdd).
 - Level 12 (Chroma, 5.5) is still easy to see on the canvas. The curve is data: content/levels.json has channelScale (L/C/H). Tune on a real phone in the studio chat, regenerate golden, paste. Never tune inside Kotlin.
 - Field Guide needs 17 more species (content/species.json has TODO slots). Each fact must be checked against the IUCN Red List — that is studio-chat work, not Claude Code.
@@ -33,7 +33,7 @@
 - 18 "Next hide in": minutes to the next local midnight, rounded up; "Today's Hide is ready" when 18 shows an earlier date's hide. The fanfare + success haptic play only on the open that finished the hide.
 
 ## Open
-- Speed and Wallpaper Hunt have no rules on the LOGIC board (only the 22 sheet copy for Speed). Until then both play exactly as Hunt. Their rules come from the studio chat before P09.
+- Wallpaper Hunt is cut from v1 (Simo, P09): there is no design for choosing a colour family or saving a wallpaper. Home shows the Hunt and Speed chips only; the unlock_wallpaper ledger reason stays unused; sheet 22 only ever shows Speed. Speed's rules are L11 below.
 
 ## The LOGIC board, verbatim from the design
 ```
@@ -555,4 +555,22 @@ data class Progress(
 )
 data class Settings(sound, haptics, cvdFriendly,
   brightnessBoost: Boolean)
+```
+
+## L11 · SPEED (Simo, P09 — not on the design board)
+```
+unlock    = 40 crickets (L5), sheet 22
+clock     = 60 s total, one clock for the whole run
+board k   = Hunt level k (k = 1, 2, 3 …)
+lives     = none
+find      → the next board is dealt at once
+wrong tap → −2 s (the clock never goes below 0)
+Squint    = not available
+second chance = none
+score     = boards found
+speedBest in Progress (best score)
+crickets  = floor(found ÷ 2), ledger reason "speed"
+ads       = the normal run-end interstitial rules (L6)
+species   = unlock only from Hunt and Today’s Hide, never from Speed
+run over  = 13 / 14 with Speed copy: "Found N in 60 s", best = speedBest
 ```
