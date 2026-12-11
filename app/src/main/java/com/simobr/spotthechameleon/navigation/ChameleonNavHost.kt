@@ -19,6 +19,8 @@ import com.simobr.spotthechameleon.core.audio.AmbienceLevel
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonNavigationBar
 import com.simobr.spotthechameleon.core.designsystem.component.LeaveDialog
 import com.simobr.spotthechameleon.core.designsystem.component.NavItem
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
+import com.simobr.spotthechameleon.core.designsystem.theme.SharedAxisZ
 
 /**
  * The app's one NavHost. Screens not built yet are placeholders (P05 shell). Back follows the
@@ -44,9 +46,10 @@ fun ChameleonNavHost(
             ambienceFor(entry.destination)?.let(onAmbience)
         }
     }
+    val axis = SharedAxisZ(ChameleonTheme.motion)
     NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
         extraDestinations()
-        shellGraph(navController, onOnboardingDone, playScreen, runOverScreen, hideScreens)
+        shellGraph(navController, axis, onOnboardingDone, playScreen, runOverScreen, hideScreens)
     }
 }
 
@@ -101,6 +104,7 @@ private fun link(route: Route, onClick: () -> Unit): Link = Link(route.title(), 
 
 private fun NavGraphBuilder.shellGraph(
     nav: NavHostController,
+    axis: SharedAxisZ,
     onOnboardingDone: () -> Unit,
     playScreen: PlayScreenSlot,
     runOverScreen: RunOverScreenSlot,
@@ -137,8 +141,11 @@ private fun NavGraphBuilder.shellGraph(
             ),
         )
     }
-    // 05 · start destination. Back: system default (leaves app).
-    composable<Route.Home> {
+    // 05 · start destination. Back: system default (leaves app). 05 ↔ 16: shared-axis Z (16 caption).
+    composable<Route.Home>(
+        exitTransition = { if (targetState.destination.hasRoute<Route.HideIntro>()) axis.exit(forward = true) else null },
+        popEnterTransition = { if (initialState.destination.hasRoute<Route.HideIntro>()) axis.enter(forward = false) else null },
+    ) {
         PlaceholderScreen(
             Route.Home.title(),
             listOf(
@@ -173,7 +180,10 @@ private fun NavGraphBuilder.shellGraph(
         )
     }
     // 16 · Back: → 05. Start → 17 in place of 16. Played today (or a hide still open) → 18 in place of 16.
-    composable<Route.HideIntro> {
+    composable<Route.HideIntro>(
+        enterTransition = { if (initialState.destination.hasRoute<Route.Home>()) axis.enter(forward = true) else null },
+        popExitTransition = { if (targetState.destination.hasRoute<Route.Home>()) axis.exit(forward = false) else null },
+    ) {
         BackHandler { nav.backToHome() }
         hideScreens.Intro(
             onBack = { nav.backToHome() },

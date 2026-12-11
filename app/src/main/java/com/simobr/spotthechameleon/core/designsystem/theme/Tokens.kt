@@ -165,7 +165,9 @@ data class ChameleonMotion(val reduced: Boolean = false) {
     /** 15: chameleon drops onto the branch, 250 ms overshoot. */
     val speciesDrop: Int get() = d(250)
 
-    // Today's Hide (caption 18)
+    // Today's Hide (captions 16, 18)
+    /** 16: "shared-axis Z from the Home card, 300 ms". */
+    val sharedAxisZ: Int get() = d(300)
     /** 18: squares fill left to right, 30 ms stagger; each fill takes [short]. */
     val resultSquareStagger: Int get() = d(30)
 
@@ -193,6 +195,15 @@ data class ChameleonMotion(val reduced: Boolean = false) {
 
         /** 00 splash exit: icon grows to 1.12 while it fades. */
         const val splashIconExitScale = 1.12f
+
+        /**
+         * Material shared axis Z (caption 16): forward, the new screen grows 0.8 → 1 while the old
+         * one grows 1 → 1.1; back reverses it. The old screen fades out over the first 35 % of the
+         * duration, the new one fades in over the rest.
+         */
+        const val sharedAxisSmall = 0.8f
+        const val sharedAxisLarge = 1.1f
+        const val sharedAxisFadeSplit = 0.35f
 
         /** 01/06: tile pop-in starts at 0.8. */
         const val tilePopFrom = 0.8f
