@@ -3,8 +3,11 @@ package com.simobr.spotthechameleon.navigation
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -26,8 +29,8 @@ import com.simobr.spotthechameleon.core.designsystem.theme.SharedAxisZ
  * The app's one NavHost. Screens not built yet are placeholders (P05 shell). Back follows the
  * "Back:" line under each artboard and L8 (back on a board pauses: Leave dialog).
  * [onAmbience] gets the ambience level of every new screen (sheets keep the one below them).
- * [playScreen] draws 06–12, [runOverScreen] 13/14 and [hideScreens] 16–18 (the app passes the real
- * ones; tests pass stand-ins).
+ * [playScreen] draws 06–12, [runOverScreen] 13/14, [hideScreens] 16–18, [guideScreens] 19/20 and
+ * [sheets] 21/22/25 (the app passes the real ones; tests pass stand-ins).
  */
 @Composable
 fun ChameleonNavHost(
@@ -38,6 +41,8 @@ fun ChameleonNavHost(
     playScreen: PlayScreenSlot,
     runOverScreen: RunOverScreenSlot,
     hideScreens: HideScreensSlot,
+    guideScreens: GuideScreensSlot,
+    sheets: SheetsSlot,
     modifier: Modifier = Modifier,
     extraDestinations: NavGraphBuilder.() -> Unit = {},
 ) {
@@ -49,7 +54,7 @@ fun ChameleonNavHost(
     val axis = SharedAxisZ(ChameleonTheme.motion)
     NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
         extraDestinations()
-        shellGraph(navController, axis, onOnboardingDone, playScreen, runOverScreen, hideScreens)
+        shellGraph(navController, axis, onOnboardingDone, playScreen, runOverScreen, hideScreens, guideScreens, sheets)
     }
 }
 
@@ -109,6 +114,8 @@ private fun NavGraphBuilder.shellGraph(
     playScreen: PlayScreenSlot,
     runOverScreen: RunOverScreenSlot,
     hideScreens: HideScreensSlot,
+    guideScreens: GuideScreensSlot,
+    sheets: SheetsSlot,
 ) {
     // 01 · Back: system default (leaves app).
     composable<Route.Onboarding> {
@@ -203,47 +210,30 @@ private fun NavGraphBuilder.shellGraph(
         BackHandler { nav.backToHome() }
         hideScreens.Result(onHome = { nav.backToHome() })
     }
-    // 19 · tab. Back: → 05 Hunt tab (Home is under every tab: navigateToTab).
+    // 19 · tab. Back: → 05 Hunt tab (Home is under every tab: navigateToTab). A found cell → 20.
     composable<Route.FieldGuide> {
-        PlaceholderScreen(
-            Route.FieldGuide.title(),
-            listOf(
-                link(Route.SpeciesDetail(Route.SAMPLE_SPECIES)) { nav.navigate(Route.SpeciesDetail(Route.SAMPLE_SPECIES)) },
-            ),
+        guideScreens.Guide(
+            onOpen = { id -> nav.navigate(Route.SpeciesDetail(id)) },
             bottomBar = { TabBar(nav, Route.FieldGuide) },
         )
     }
-    // 20 · Back: → 19.
-    composable<Route.SpeciesDetail> { entry ->
-        PlaceholderScreen(entry.toRoute<Route.SpeciesDetail>().title(), emptyList())
+    // 20 · Back / ←: → 19.
+    composable<Route.SpeciesDetail> {
+        guideScreens.Detail(onBack = { nav.popBackStack<Route.SpeciesDetail>(inclusive = true) })
     }
-    // 21 / 25 · sheet. Back / scrim / drag: dismiss.
+    // 21 / 25 · sheet. Back / scrim / drag: dismiss. The sheet is the kit's own window above this
+    // dialog destination, which stays undimmed (one scrim).
     dialog<Route.Crickets> { entry ->
         val sheet = entry.toRoute<Route.Crickets>()
-        PlaceholderSheet(
-            sheet.title(),
-            if (sheet.noVideo) {
-                emptyList()
-            } else {
-                listOf(
-                    link(Route.Crickets(noVideo = true)) {
-                        nav.navigate(Route.Crickets(noVideo = true)) { popUpTo<Route.Crickets> { inclusive = true } }
-                    },
-                )
-            },
-        )
+        UndimmedDialog()
+        sheets.Crickets(noVideo = sheet.noVideo, onDismiss = { nav.popBackStack<Route.Crickets>(inclusive = true) })
     }
     // 22 · sheet. Back / scrim / drag: dismiss. Unlock → back to 05 with the chip selected.
-    dialog<Route.LockedMode> { entry ->
-        val sheet = entry.toRoute<Route.LockedMode>()
-        PlaceholderSheet(
-            sheet.title(),
-            listOf(
-                link(Route.Home) { nav.popBackStack() },
-                link(Route.Crickets(noVideo = true)) {
-                    nav.navigate(Route.Crickets(noVideo = true)) { popUpTo<Route.LockedMode> { inclusive = true } }
-                },
-            ),
+    dialog<Route.LockedMode> {
+        UndimmedDialog()
+        sheets.LockedMode(
+            onUnlocked = { nav.backToHome() },
+            onDismiss = { nav.popBackStack<Route.LockedMode>(inclusive = true) },
         )
     }
     // 23 · tab. Back: → 05 (Home is under every tab: navigateToTab).
@@ -274,4 +264,29 @@ interface HideScreensSlot {
 fun interface RunOverScreenSlot {
     @Composable
     fun Content(onHuntAgain: () -> Unit, onHome: () -> Unit, onSecondChance: () -> Unit)
+}
+
+/** Draws 19 and 20. Back on 19 is the NavHost's (→ 05); 20 owns its ← (Back → 19). */
+interface GuideScreensSlot {
+    @Composable
+    fun Guide(onOpen: (speciesId: String) -> Unit, bottomBar: @Composable () -> Unit)
+
+    @Composable
+    fun Detail(onBack: () -> Unit)
+}
+
+/** Draws the sheets 21 / 25 and 22 (Speed). Each owns its window: Back, scrim and drag → onDismiss. */
+interface SheetsSlot {
+    @Composable
+    fun Crickets(noVideo: Boolean, onDismiss: () -> Unit)
+
+    @Composable
+    fun LockedMode(onUnlocked: () -> Unit, onDismiss: () -> Unit)
+}
+
+/** The dialog destination's own window draws nothing and dims nothing: the sheet brings the scrim. */
+@Composable
+private fun UndimmedDialog() {
+    val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+    SideEffect { window?.setDimAmount(0f) }
 }

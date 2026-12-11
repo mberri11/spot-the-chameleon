@@ -53,17 +53,6 @@ fun PlaceholderScreen(
     }
 }
 
-/** The same body inside a 15 / 21 / 22 / 25 sheet placeholder (a dialog destination). */
-@Composable
-fun PlaceholderSheet(title: String, links: List<Link>) {
-    PlaceholderBody(
-        title,
-        links,
-        Modifier
-            .background(ChameleonColors.Card, ChameleonTheme.shapes.xl)
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
-    )
-}
 
 @Composable
 private fun PlaceholderBody(title: String, links: List<Link>, modifier: Modifier) {
