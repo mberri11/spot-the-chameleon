@@ -3,7 +3,7 @@ package com.simobr.spotthechameleon.feature.runover
 import com.simobr.spotthechameleon.core.domain.TestContent
 import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
 import com.simobr.spotthechameleon.core.domain.content.art
-import com.simobr.spotthechameleon.feature.runover.state.NewSpeciesUi
+import com.simobr.spotthechameleon.core.domain.fieldguide.NewSpecies
 import com.simobr.spotthechameleon.feature.runover.state.RunOverUiState
 
 /** The values the 13 / 14 / 15 frames show (equipped: the panther, as in the design). */
@@ -27,7 +27,7 @@ object RunOverSamples {
     )
 
     /** 15: Parson's chameleon, found for reaching level 18. */
-    val parsons: NewSpeciesUi = TestContent.species.species.first { it.id == "parsons" }.let {
-        NewSpeciesUi(it.id, it.name!!, it.latin!!, it.art()!!, byHides = false, at = it.unlock.at)
+    val parsons: NewSpecies = TestContent.species.species.first { it.id == "parsons" }.let {
+        NewSpecies(it.id, it.name!!, it.latin!!, it.art()!!, byHides = false, at = it.unlock.at)
     }
 }

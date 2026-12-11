@@ -144,6 +144,22 @@ data class ChameleonTypography(
     val poster: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 30f, FontWeight.SemiBold, 36f),
     /** Big counter (19 "17 / 20"): DynaPuff 600 64px/70px. */
     val posterNumber: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 64f, FontWeight.SemiBold, 70f),
+
+    // ---- Today's Hide (specs 16, 17, 18; Store 4) ----
+    /** 16 rule text "12 seconds each, one tap per board": 400 15px/21px. */
+    val rule: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Normal, 21f),
+    /** 16 rule badge "20": 700 15px/20px. */
+    val ruleNumber: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Bold, 20f, tabular = true),
+    /** 16 "Streak: 5 days" / Store 4 "Streak 6 days": 600 15px/20px. */
+    val streak: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.SemiBold, 20f),
+    /** 17 "14 / 20": 700 16px/20px, tabular figures (a counter). */
+    val boardCount: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 16f, FontWeight.Bold, 20f, tabular = true),
+    /** 18 "Next hide in 6 h 12 min": 500 14px/20px, Ink 2. */
+    val nextHide: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.Medium, 20f),
+    /** Store 4 score "17": DynaPuff 600 56px/60px (" / 20" at 24px). */
+    val posterScore: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 56f, FontWeight.SemiBold, 60f),
+    /** Store 4 " / 20" inside [posterScore]: 24px (only its size is used, as a span). */
+    val posterScoreOf: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 24f, FontWeight.SemiBold, 60f),
 ) {
     /** Every style by name, for the line-height and font-resolution tests. */
     fun all(): Map<String, TextStyle> = linkedMapOf(
@@ -154,5 +170,7 @@ data class ChameleonTypography(
         "timer" to timer, "hint" to hint, "playToast" to playToast,
         "lead" to lead, "note" to note, "badge" to badge, "overline" to overline, "sheetTitle" to sheetTitle, "latin" to latin,
         "poster" to poster, "posterNumber" to posterNumber,
+        "rule" to rule, "ruleNumber" to ruleNumber, "streak" to streak, "boardCount" to boardCount,
+        "nextHide" to nextHide, "posterScore" to posterScore, "posterScoreOf" to posterScoreOf,
     )
 }

@@ -73,6 +73,7 @@ object ChameleonShapes {
     val mdLarge: Shape = RoundedCornerShape(ChameleonRadii.mdLarge)
     val lg: Shape = RoundedCornerShape(ChameleonRadii.lg)
     val xl: Shape = RoundedCornerShape(ChameleonRadii.xl)
+    val hideCardPanel: Shape = RoundedCornerShape(ChameleonRadii.hideCardPanel)
     /** radius.full (buttons, crickets chip). */
     val full: Shape = CircleShape
 }

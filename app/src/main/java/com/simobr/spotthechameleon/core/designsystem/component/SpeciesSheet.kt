@@ -1,5 +1,14 @@
 package com.simobr.spotthechameleon.core.designsystem.component
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.simobr.spotthechameleon.R
+import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonMotion
+import com.simobr.spotthechameleon.core.domain.fieldguide.NewSpecies
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -175,5 +184,37 @@ fun NewSpeciesSheetBody(
             ChameleonButton(later, onLater, Modifier.weight(1f), style = ButtonStyle.Outline)
             ChameleonButton(equip, onEquip, Modifier.weight(1f), style = ButtonStyle.Primary)
         }
+    }
+}
+
+/**
+ * Sheet 15 for [species], over 13/14 or 18 (the host shows it once its own entry has finished).
+ * The chameleon drops onto the branch (250 ms overshoot); Later / Equip slide the sheet down
+ * first, then call back. Back, scrim tap and drag down = [onLater]. Chime + double tick are the
+ * host's (its ViewModel).
+ */
+@Composable
+fun FoundSpeciesSheet(species: NewSpecies, onLater: () -> Unit, onEquip: () -> Unit) {
+    val motion = ChameleonTheme.motion
+    val drop = remember(species.id) { Animatable(0f) }
+    LaunchedEffect(species.id) { drop.animateTo(1f, tween(motion.speciesDrop, easing = ChameleonMotion.overshoot)) }
+    ChameleonSheet(onDismiss = onLater) { hide ->
+        NewSpeciesSheetBody(
+            art = species.art,
+            tint = speciesTint(species.id),
+            overline = stringResource(R.string.species_new_overline),
+            name = species.name,
+            latin = species.latin,
+            body = if (species.byHides) {
+                pluralStringResource(R.plurals.species_found_hides, species.at, species.at)
+            } else {
+                stringResource(R.string.species_found_level, species.at)
+            },
+            later = stringResource(R.string.species_later),
+            equip = stringResource(R.string.species_equip),
+            onLater = { hide(onLater) },
+            onEquip = { hide(onEquip) },
+            drop = { drop.value },
+        )
     }
 }

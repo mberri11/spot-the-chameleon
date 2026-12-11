@@ -21,7 +21,7 @@ import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.domain.content.art
 import com.simobr.spotthechameleon.core.domain.content.artOf
 import com.simobr.spotthechameleon.core.haptics.Haptics
-import com.simobr.spotthechameleon.feature.runover.state.NewSpeciesUi
+import com.simobr.spotthechameleon.core.domain.fieldguide.NewSpecies
 import com.simobr.spotthechameleon.feature.runover.state.RunOverFeedback
 import com.simobr.spotthechameleon.feature.runover.state.RunOverUiState
 import com.simobr.spotthechameleon.feature.runover.ui.RunOverActions
@@ -58,7 +58,7 @@ class RunOverLabActivity : ComponentActivity() {
         val species = content.species
         val panther = species.artOf(PANTHER)
         val parsons = species.species.first { it.id == PARSONS }.let {
-            NewSpeciesUi(it.id, it.name.orEmpty(), it.latin.orEmpty(), requireNotNull(it.art()), byHides = false, at = it.unlock.at)
+            NewSpecies(it.id, it.name.orEmpty(), it.latin.orEmpty(), requireNotNull(it.art()), byHides = false, at = it.unlock.at)
         }
         val state = if (best) {
             RunOverUiState(true, 21, 20, 2.6f, 10, 19, 2.8f, levelImproved = true, eyeImproved = true, secondChance = false, equipped = panther)
@@ -68,7 +68,7 @@ class RunOverLabActivity : ComponentActivity() {
         setContent {
             ChameleonTheme {
                 var run by remember { mutableIntStateOf(0) }
-                var sheet by remember { mutableStateOf<NewSpeciesUi?>(null) }
+                var sheet by remember { mutableStateOf<NewSpecies?>(null) }
                 var share by remember { mutableStateOf<ShareRequest?>(null) }
                 LaunchedEffect(run) { RunOverFeedback.entered(state.newBest, audio, haptics) }
                 val replay = {
