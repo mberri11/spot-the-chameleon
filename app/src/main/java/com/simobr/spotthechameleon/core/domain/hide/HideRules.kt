@@ -58,6 +58,12 @@ object HideRules {
         else -> HideGate.Intro
     }
 
+    /**
+     * 05 card "done": a hide was started on [today] (finished, or left / killed part-way: either way
+     * it is never played again today). Not done: no hide today yet, even with an older one still open.
+     */
+    fun playedOn(record: HideRecord?, today: LocalDate): Boolean = record?.date == today
+
     /** A hide for [date] may start only if none was started for it and none is still open. */
     fun canStart(record: HideRecord?, date: LocalDate): Boolean = record == null || (record.finished && record.date != date)
 

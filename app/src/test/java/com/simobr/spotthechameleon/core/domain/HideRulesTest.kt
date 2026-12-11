@@ -112,4 +112,13 @@ class HideRulesTest {
         assertEquals(1L, HideRules.minutesToNextHide(nov29.atTime(LocalTime.of(23, 59, 59))))
         assertEquals(24 * 60L, HideRules.minutesToNextHide(nov29.atStartOfDay()))
     }
+
+    @Test
+    fun playedOnIsAnyHideStartedToday() {
+        val today = java.time.LocalDate.of(2026, 12, 11)
+        assertEquals(false, HideRules.playedOn(null, today))
+        assertEquals(true, HideRules.playedOn(HideRecord(today, emptyList(), 1), today))
+        assertEquals(true, HideRules.playedOn(HideRecord(today, listOf(true), 1, finished = true), today))
+        assertEquals(false, HideRules.playedOn(HideRecord(today.minusDays(1), listOf(true), 1), today))
+    }
 }

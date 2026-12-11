@@ -67,4 +67,14 @@ class FieldGuideTest {
         val none = FieldGuide.cells(entries, setOf("veiled"), "veiled", hides = 0, GuideTab.HIDE)
         assertEquals(GuideCondition.MoreHides(3), none[0].condition)
     }
+
+    @Test
+    fun homeCounterAndRecentNewestFirst() {
+        val order = linkedSetOf("veiled", "panther", "jacksons", "carpet", "brookesia_micra", "flap_necked", "parsons")
+        assertEquals(7, FieldGuide.foundTotal(entries, order))
+        assertEquals(listOf("parsons", "flap_necked", "brookesia_micra", "carpet"), FieldGuide.recent(entries, order).map { it.id })
+        // TODO slots and unknown ids never show; fewer than four found gives fewer.
+        assertEquals(listOf("veiled"), FieldGuide.recent(entries, linkedSetOf("veiled", "TODO_hunt_21", "nope")).map { it.id })
+        assertEquals(1, FieldGuide.foundTotal(entries, linkedSetOf("veiled", "TODO_hunt_21")))
+    }
 }
