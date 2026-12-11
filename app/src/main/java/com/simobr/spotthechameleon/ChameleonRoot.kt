@@ -10,11 +10,13 @@ import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.navigation.ChameleonNavHost
 import com.simobr.spotthechameleon.navigation.HideScreensSlot
+import com.simobr.spotthechameleon.navigation.PlayMode
 import com.simobr.spotthechameleon.navigation.PlayScreenSlot
 import com.simobr.spotthechameleon.navigation.RunOverScreenSlot
 import com.simobr.spotthechameleon.navigation.Route
 import com.simobr.spotthechameleon.navigation.nameRes
 import com.simobr.spotthechameleon.feature.play.ui.PlayRoute
+import com.simobr.spotthechameleon.feature.play.ui.SpeedPlayRoute
 import com.simobr.spotthechameleon.feature.runover.ui.RunOverRoute
 import com.simobr.spotthechameleon.feature.hide.ui.HideIntroRoute
 import com.simobr.spotthechameleon.feature.hide.ui.HideResultRoute
@@ -44,7 +46,10 @@ fun ChameleonRoot(
 
 /** The real 06–12. */
 val AppPlayScreen = PlayScreenSlot { mode, onRunOver, onOpenCrickets ->
-    PlayRoute(modeName = mode.nameRes(), onRunOver = onRunOver, onOpenCrickets = onOpenCrickets)
+    when (mode) {
+        PlayMode.HUNT -> PlayRoute(modeName = mode.nameRes(), onRunOver = onRunOver, onOpenCrickets = onOpenCrickets)
+        PlayMode.SPEED -> SpeedPlayRoute(onRunOver = onRunOver)
+    }
 }
 
 /** The real 13/14 (sheet 15 inside). */

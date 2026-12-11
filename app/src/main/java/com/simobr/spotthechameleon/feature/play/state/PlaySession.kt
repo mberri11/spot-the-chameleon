@@ -39,8 +39,11 @@ sealed interface PlayMessage {
     /** 10: "Not that one. 2 lives left." */
     data class Wrong(val livesLeft: Int) : PlayMessage
 
-    /** 17: "12 found so far" (Today's Hide, from its second board). */
+    /** 17: "12 found so far" (Today's Hide from its second board; Speed after each find). */
     data class FoundSoFar(val found: Int) : PlayMessage
+
+    /** Speed (L11): a wrong tap took [seconds] off the clock. */
+    data class Penalty(val seconds: Int) : PlayMessage
 }
 
 /** 17: "14 / 20" in place of the lives (Today's Hide has none). */
@@ -88,6 +91,8 @@ data class PlayState(
     val pause: PauseReason? = null,
     /** Today's Hide: the board count shown instead of [lives]. */
     val progress: BoardCount? = null,
+    /** Speed (L11): the run clock is shown instead of [lives], and there is no Squint. */
+    val clock: Boolean = false,
 )
 
 /**

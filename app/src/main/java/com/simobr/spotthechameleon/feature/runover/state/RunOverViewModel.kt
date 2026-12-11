@@ -1,5 +1,6 @@
 package com.simobr.spotthechameleon.feature.runover.state
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.simobr.spotthechameleon.core.ads.RewardedAds
@@ -9,6 +10,9 @@ import com.simobr.spotthechameleon.core.data.content.ContentRepository
 import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
 import com.simobr.spotthechameleon.core.data.run.RunEnd
 import com.simobr.spotthechameleon.core.data.run.RunOutcome
+import com.simobr.spotthechameleon.core.data.run.SpeedEnd
+import com.simobr.spotthechameleon.core.data.run.SpeedOutcome
+import com.simobr.spotthechameleon.core.domain.speed.SpeedReducer
 import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
 import com.simobr.spotthechameleon.core.domain.content.artOf
 import com.simobr.spotthechameleon.core.domain.fieldguide.NewSpecies
@@ -47,7 +51,12 @@ data class RunOverUiState(
     val equipped: SpeciesArt,
     /** Sheet 15, once 13/14 has animated in; the next found species waits until this one closes. */
     val sheet: NewSpecies? = null,
+    /** A Speed run (L11): Speed copy, its own best; no eye, no second chance, no species. */
+    val speed: SpeedStats? = null,
 )
+
+/** 13 / 14 after Speed: "Found N in 60 s"; [best] = speedBest before this run (0 = none yet). */
+data class SpeedStats(val found: Int, val seconds: Int, val best: Int)
 
 /** A second chance paid out: back to the board. */
 enum class RunOverExit { SECOND_CHANCE }
@@ -58,7 +67,9 @@ enum class RunOverExit { SECOND_CHANCE }
  */
 @HiltViewModel
 class RunOverViewModel @Inject constructor(
+    savedState: SavedStateHandle,
     private val runEnd: RunEnd,
+    speedEnd: SpeedEnd,
     private val progress: ProgressRepository,
     content: ContentRepository,
     private val ads: RewardedAds,
@@ -66,7 +77,10 @@ class RunOverViewModel @Inject constructor(
     private val haptics: Haptics,
 ) : ViewModel() {
 
-    private val outcome: RunOutcome? = runEnd.outcome.value
+    /** Route.RunOver.speed (a typed route stores its fields by name). */
+    private val isSpeed: Boolean = savedState.get<Boolean>(ARG_SPEED) ?: false
+    private val speedOutcome: SpeedOutcome? = if (isSpeed) speedEnd.outcome.value else null
+    private val outcome: RunOutcome? = if (isSpeed) null else runEnd.outcome.value
     private val species = content.species
     private val queue = ArrayDeque(outcome?.newSpecies.orEmpty())
     private val sheet = MutableStateFlow<NewSpecies?>(null)
@@ -78,21 +92,24 @@ class RunOverViewModel @Inject constructor(
     val exits: Flow<RunOverExit> = _exits.receiveAsFlow()
 
     /** False when there is no run to show (e.g. the process was recreated on 13): go Home. */
-    val hasRun: Boolean = outcome != null
+    val hasRun: Boolean = outcome != null || speedOutcome != null
 
     /** Null until Progress (the equipped species) has loaded. */
     val uiState: StateFlow<RunOverUiState?> = combine(
         progress.progress.map { it.equipped }.distinctUntilChanged(),
         sheet,
-    ) { equipped, open -> outcome?.let { toUi(it, species.artOf(equipped), open) } }
+    ) { equipped, open ->
+        val art = species.artOf(equipped)
+        outcome?.let { toUi(it, art, open) } ?: speedOutcome?.let { toUi(it, art) }
+    }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** 13: long soft buzz + descending sting; 14: success pattern + rising fanfare. Once. */
     fun onEntered() {
-        val o = outcome ?: return
+        val newBest = outcome?.improved?.any ?: speedOutcome?.newBest ?: return
         if (entered) return
         entered = true
-        RunOverFeedback.entered(o.improved.any, audio, haptics)
+        RunOverFeedback.entered(newBest, audio, haptics)
     }
 
     /** 13/14 has animated in: sheet 15 may show (never mid-board, never before this). */
@@ -103,7 +120,8 @@ class RunOverViewModel @Inject constructor(
 
     /** The crickets stat finished counting: the crickets sound, once. */
     fun onCricketsCounted() {
-        if (outcome == null || outcome.crickets <= 0 || cricketsPlayed) return
+        val crickets = outcome?.crickets ?: speedOutcome?.crickets ?: 0
+        if (crickets <= 0 || cricketsPlayed) return
         cricketsPlayed = true
         RunOverFeedback.crickets(audio, haptics)
     }
@@ -130,7 +148,7 @@ class RunOverViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        runEnd.decline()
+        if (outcome != null) runEnd.decline()
     }
 
     private fun closeSheet() {
@@ -160,6 +178,26 @@ class RunOverViewModel @Inject constructor(
         equipped = equipped,
         sheet = open,
     )
+
+    private fun toUi(o: SpeedOutcome, equipped: SpeciesArt) = RunOverUiState(
+        newBest = o.newBest,
+        levelReached = o.found + 1,
+        levelsCleared = o.found,
+        eye = null,
+        crickets = o.crickets,
+        bestLevel = 0,
+        bestEye = null,
+        levelImproved = o.newBest,
+        eyeImproved = false,
+        secondChance = false,
+        equipped = equipped,
+        speed = SpeedStats(o.found, SpeedReducer.TOTAL_SECONDS, o.before),
+    )
+
+    companion object {
+        /** The field name of Route.RunOver.speed: its saved-state key. */
+        const val ARG_SPEED = "speed"
+    }
 }
 
 /** docs/SOUND.md + captions 13 / 14 / 15: each sound and its haptic from one place. */

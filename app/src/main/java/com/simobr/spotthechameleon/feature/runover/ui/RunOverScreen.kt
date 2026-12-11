@@ -184,8 +184,13 @@ private fun Header(state: RunOverUiState, enter: () -> Float, slidePx: Float, ba
             .padding(top = sizes.runOverTitleTop, start = textMargin, end = textMargin)
             .semantics { heading() },
     )
+    val speed = state.speed
     Text(
-        text = stringResource(if (state.newBest) R.string.run_over_reached else R.string.run_over_got_away, state.levelReached),
+        text = if (speed != null) {
+            stringResource(R.string.run_over_speed_found, speed.found, speed.seconds)
+        } else {
+            stringResource(if (state.newBest) R.string.run_over_reached else R.string.run_over_got_away, state.levelReached)
+        },
         style = ChameleonTheme.type.lead,
         color = ChameleonColors.Ink2,
         textAlign = TextAlign.Center,
@@ -204,17 +209,21 @@ private fun Stats(state: RunOverUiState, counts: List<Animatable<Float, *>>) {
         val cleared = (state.levelsCleared * counts[0].value).toInt()
         StatCard(
             value = stringResource(R.string.run_over_count, cleared),
-            label = stringResource(R.string.run_over_cleared),
+            // Speed: boards found (the score), not levels cleared.
+            label = stringResource(if (state.speed != null) R.string.run_over_speed_label else R.string.run_over_cleared),
             ring = state.newBest && state.levelImproved,
             modifier = Modifier.weight(1f),
         )
-        val eye = state.eye
-        StatCard(
-            value = if (eye == null) stringResource(R.string.run_over_no_eye) else stringResource(R.string.run_over_eye_value, eye * counts[1].value),
-            label = stringResource(R.string.run_over_eye),
-            ring = state.newBest && state.eyeImproved,
-            modifier = Modifier.weight(1f),
-        )
+        // Speed has no "your eye" (L7, L11: only Hunt measures it).
+        if (state.speed == null) {
+            val eye = state.eye
+            StatCard(
+                value = if (eye == null) stringResource(R.string.run_over_no_eye) else stringResource(R.string.run_over_eye_value, eye * counts[1].value),
+                label = stringResource(R.string.run_over_eye),
+                ring = state.newBest && state.eyeImproved,
+                modifier = Modifier.weight(1f),
+            )
+        }
         StatCard(
             value = stringResource(R.string.run_over_crickets_value, (state.crickets * counts[2].value).toInt()),
             label = stringResource(R.string.run_over_crickets),
@@ -227,10 +236,21 @@ private fun Stats(state: RunOverUiState, counts: List<Animatable<Float, *>>) {
 /** "Your best" (13) / "Previous best" (14): the stored bests before this run; hidden before the first. */
 @Composable
 private fun BestLine(state: RunOverUiState) {
+    val speed = state.speed
+    if (speed != null) {
+        // L11: best = speedBest; hidden before the first Speed run.
+        if (speed.best > 0) BestText(stringResource(if (state.newBest) R.string.run_over_speed_previous_best else R.string.run_over_speed_best, speed.best))
+        return
+    }
     val eye = state.bestEye ?: return
     if (state.bestLevel == 0) return
+    BestText(stringResource(if (state.newBest) R.string.run_over_previous_best else R.string.run_over_your_best, state.bestLevel, eye))
+}
+
+@Composable
+private fun BestText(text: String) {
     Text(
-        text = stringResource(if (state.newBest) R.string.run_over_previous_best else R.string.run_over_your_best, state.bestLevel, eye),
+        text = text,
         style = ChameleonTheme.type.note,
         color = ChameleonColors.Ink2,
         textAlign = TextAlign.Center,
@@ -252,14 +272,15 @@ private fun Buttons(state: RunOverUiState, actions: RunOverActions) {
         if (state.secondChance) {
             ChameleonButton(stringResource(R.string.run_over_second_chance), actions.onSecondChance, wide, ButtonStyle.Reward, R.drawable.ic_video)
         }
-        if (state.newBest) {
+        // "Share my eye" needs an eye: never after Speed.
+        if (state.newBest && state.eye != null) {
             ChameleonButton(stringResource(R.string.run_over_share), actions.onShare, wide, ButtonStyle.Primary, R.drawable.ic_share)
         }
         ChameleonButton(
             stringResource(R.string.run_over_hunt_again),
             actions.onHuntAgain,
             wide,
-            if (state.newBest) ButtonStyle.Outline else ButtonStyle.Primary,
+            if (state.newBest && state.eye != null) ButtonStyle.Outline else ButtonStyle.Primary,
             R.drawable.ic_replay,
         )
         ChameleonTextButton(stringResource(R.string.run_over_home), actions.onHome, wide)

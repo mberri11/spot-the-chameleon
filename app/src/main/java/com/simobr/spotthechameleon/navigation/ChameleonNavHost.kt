@@ -152,7 +152,6 @@ private fun NavGraphBuilder.shellGraph(
                 link(Route.Play(PlayMode.HUNT)) { nav.navigate(Route.Play(PlayMode.HUNT)) },
                 link(Route.Crickets(noVideo = false)) { nav.navigate(Route.Crickets(noVideo = false)) },
                 link(Route.LockedMode(PlayMode.SPEED)) { nav.navigate(Route.LockedMode(PlayMode.SPEED)) },
-                link(Route.LockedMode(PlayMode.WALLPAPER)) { nav.navigate(Route.LockedMode(PlayMode.WALLPAPER)) },
                 link(Route.HideIntro) { nav.navigate(Route.HideIntro) },
                 link(Route.FieldGuide) { nav.navigateToTab(Route.FieldGuide) },
             ),
@@ -165,16 +164,17 @@ private fun NavGraphBuilder.shellGraph(
         playScreen.Content(
             mode = play.mode,
             // 13/14 over the board: the board stays below for Second chance.
-            onRunOver = { newBest -> nav.navigate(Route.RunOver(newBest)) },
+            onRunOver = { newBest -> nav.navigate(Route.RunOver(newBest, speed = play.mode == PlayMode.SPEED)) },
             onOpenCrickets = { nav.navigate(Route.Crickets(noVideo = false)) },
         )
     }
-    // 13 / 14 · Back: → 05 Home (the interstitial rule arrives in P12). Hunt again: a new run in
-    // place of this one and its board. Second chance: back to the board below.
-    composable<Route.RunOver> {
+    // 13 / 14 · Back: → 05 Home (the interstitial rule arrives in P12). Hunt again: a new run of the
+    // same mode in place of this one and its board. Second chance (Hunt only): back to the board below.
+    composable<Route.RunOver> { entry ->
+        val mode = if (entry.toRoute<Route.RunOver>().speed) PlayMode.SPEED else PlayMode.HUNT
         BackHandler { nav.backToHome() }
         runOverScreen.Content(
-            onHuntAgain = { nav.navigate(Route.Play(PlayMode.HUNT)) { popUpTo<Route.Play> { inclusive = true } } },
+            onHuntAgain = { nav.navigate(Route.Play(mode)) { popUpTo<Route.Play> { inclusive = true } } },
             onHome = { nav.backToHome() },
             onSecondChance = { nav.popBackStack<Route.Play>(inclusive = false) },
         )

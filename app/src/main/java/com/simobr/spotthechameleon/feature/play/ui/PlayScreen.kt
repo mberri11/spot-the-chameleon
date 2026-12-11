@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -81,7 +82,8 @@ enum class PlayCopy(@param:StringRes val close: Int, @param:StringRes val leaveT
 }
 
 /**
- * 06–12 Play (and 17, Today's Hide: [PlayState.progress] in place of the lives), stateless. [remainingMs] is the running timer: the bar reads it in the draw phase,
+ * 06–12 Play (17, Today's Hide: [PlayState.progress] in place of the lives; Speed, L11: the run
+ * clock in place of the lives, no Squint), stateless. [remainingMs] is the running timer: the bar reads it in the draw phase,
  * the number recomposes only when the tenth changes.
  */
 @Composable
@@ -104,7 +106,7 @@ fun PlayScreen(
             .background(ChameleonColors.Surface)
             .windowInsetsPadding(safe),
     ) {
-        TopBar(play, modeName, copy, actions.onClose)
+        TopBar(play, modeName, copy, remainingMs, actions.onClose)
         TimerRow(remainingMs, play.boardTimeMs)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             // LOGIC L3: board = min(width, height available) − 32 dp, always square.
@@ -152,7 +154,7 @@ fun PlayScreen(
 }
 
 @Composable
-private fun TopBar(play: PlayState, @StringRes modeName: Int, copy: PlayCopy, onClose: () -> Unit) {
+private fun TopBar(play: PlayState, @StringRes modeName: Int, copy: PlayCopy, remainingMs: () -> Long, onClose: () -> Unit) {
     val sizes = ChameleonTheme.sizes
     val grid = play.board.grid
     // Spec: ✕ 48 dp at x 8 · title centred in x 56–248 · lives box 104 dp (hearts end 8 dp inside it).
@@ -170,15 +172,26 @@ private fun TopBar(play: PlayState, @StringRes modeName: Int, copy: PlayCopy, on
             onClick = onClose,
         )
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(R.string.play_level, play.level), style = ChameleonTheme.type.title, color = ChameleonColors.Ink)
+            // Speed: the header is the mode, the level moves to the line under it.
             Text(
-                stringResource(R.string.play_subtitle, stringResource(modeName), grid, grid),
+                if (play.clock) stringResource(modeName) else stringResource(R.string.play_level, play.level),
+                style = ChameleonTheme.type.title,
+                color = ChameleonColors.Ink,
+            )
+            Text(
+                if (play.clock) {
+                    stringResource(R.string.speed_subtitle, play.level, grid, grid)
+                } else {
+                    stringResource(R.string.play_subtitle, stringResource(modeName), grid, grid)
+                },
                 style = ChameleonTheme.type.caption,
                 color = ChameleonColors.Ink2,
             )
         }
         val progress = play.progress
-        if (progress != null) {
+        if (play.clock) {
+            RunClock(remainingMs)
+        } else if (progress != null) {
             Box(Modifier.width(sizes.playProgressBox), contentAlignment = Alignment.CenterEnd) {
                 Text(
                     stringResource(R.string.hide_board_count, progress.board, progress.of),
@@ -197,6 +210,24 @@ private fun TopBar(play: PlayState, @StringRes modeName: Int, copy: PlayCopy, on
                 )
             }
         }
+    }
+}
+
+/** Speed: the run clock in whole seconds (rounded up) where the lives are. */
+@Composable
+private fun RunClock(remainingMs: () -> Long) {
+    val sizes = ChameleonTheme.sizes
+    val remaining by rememberUpdatedState(remainingMs)
+    val seconds by remember { derivedStateOf { Countdown.wholeSeconds(remaining()) } }
+    val low by remember { derivedStateOf { Countdown.isLow(remaining()) } }
+    Box(Modifier.width(sizes.playProgressBox), contentAlignment = Alignment.CenterEnd) {
+        Text(
+            stringResource(R.string.speed_clock, seconds),
+            style = ChameleonTheme.type.boardCount,
+            color = if (low) ChameleonColors.TongueText else ChameleonColors.Ink,
+            maxLines = 1,
+            modifier = Modifier.padding(end = sizes.playProgressEnd),
+        )
     }
 }
 
@@ -274,6 +305,11 @@ private fun MessageRow(message: PlayMessage) {
                 ToastTone.Success,
                 size = ToastSize.Play,
             )
+            is PlayMessage.Penalty -> ChameleonToast(
+                stringResource(R.string.speed_wrong, message.seconds),
+                ToastTone.Error,
+                size = ToastSize.Play,
+            )
         }
     }
 }
@@ -290,14 +326,19 @@ private fun BottomRow(state: PlayUiState, onSquint: () -> Unit) {
             .height(sizes.playBottomRowHeight)
             .padding(horizontal = ChameleonTheme.spacing.screenMarginCards),
     ) {
-        ChameleonButton(
-            text = if (on) stringResource(R.string.play_squint_on) else stringResource(R.string.play_squint, state.squintCost),
-            onClick = onSquint,
-            style = if (on) ButtonStyle.Active else ButtonStyle.Neutral,
-            icon = R.drawable.ic_squint,
-            iconSize = sizes.squintIcon,
-            modifier = Modifier.weight(1f),
-        )
+        if (state.play.clock) {
+            // Speed has no Squint (L11).
+            Spacer(Modifier.weight(1f))
+        } else {
+            ChameleonButton(
+                text = if (on) stringResource(R.string.play_squint_on) else stringResource(R.string.play_squint, state.squintCost),
+                onClick = onSquint,
+                style = if (on) ButtonStyle.Active else ButtonStyle.Neutral,
+                icon = R.drawable.ic_squint,
+                iconSize = sizes.squintIcon,
+                modifier = Modifier.weight(1f),
+            )
+        }
         CricketsChip(count = state.crickets, onClick = null, height = sizes.playCricketsChipHeight)
     }
 }

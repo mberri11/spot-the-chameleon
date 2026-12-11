@@ -43,6 +43,9 @@ object Countdown {
     /** Seconds with one decimal as shown ("7.8 s"): rounded up to the tenth, so 0.0 only at the end. */
     fun tenths(remainingMs: Long): Int = ((remainingMs.coerceAtLeast(0) + TENTH_MS - 1) / TENTH_MS).toInt()
 
+    /** Whole seconds left, rounded up, so 0 only at the end (the Speed clock, L11). */
+    fun wholeSeconds(remainingMs: Long): Int = ((remainingMs.coerceAtLeast(0) + RunTiming.MS_PER_S - 1) / RunTiming.MS_PER_S).toInt()
+
     /** 09: "Found in 4.2 s": the real time taken, rounded to the nearest tenth. */
     fun takenTenths(takenMs: Long): Int = ((takenMs.coerceAtLeast(0) + TENTH_MS / 2) / TENTH_MS).toInt()
 

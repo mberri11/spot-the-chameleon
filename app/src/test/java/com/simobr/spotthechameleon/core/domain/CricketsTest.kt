@@ -56,10 +56,12 @@ class CricketsTest {
     }
 
     @Test
-    fun pricesAreSquint3Speed40Wallpaper60() {
+    fun pricesAreSquint3Speed40AndWallpaperIsCut() {
         assertEquals(3, Purchase.SQUINT.cost)
         assertEquals(40, Purchase.UNLOCK_SPEED.cost)
-        assertEquals(60, Purchase.UNLOCK_WALLPAPER.cost)
+        // Wallpaper Hunt is cut from v1 (LOGIC "Open"): nothing to buy, no mode.
+        assertEquals(listOf(Purchase.SQUINT, Purchase.UNLOCK_SPEED), Purchase.entries)
+        assertEquals(listOf(Mode.HUNT, Mode.SPEED), Mode.entries)
     }
 
     @Test
@@ -72,10 +74,6 @@ class CricketsTest {
         val ledger40 = listOf(install, e(34, LedgerReason.REWARDED))
         assertEquals(SpendDecision.TooFewCrickets, Crickets.spend(ledger39, Purchase.UNLOCK_SPEED, now))
         assertEquals(SpendDecision.Allowed(e(-40, LedgerReason.UNLOCK_SPEED)), Crickets.spend(ledger40, Purchase.UNLOCK_SPEED, now))
-        val ledger59 = listOf(install, e(53, LedgerReason.REWARDED))
-        val ledger60 = listOf(install, e(54, LedgerReason.REWARDED))
-        assertEquals(SpendDecision.TooFewCrickets, Crickets.spend(ledger59, Purchase.UNLOCK_WALLPAPER, now))
-        assertEquals(SpendDecision.Allowed(e(-60, LedgerReason.UNLOCK_WALLPAPER)), Crickets.spend(ledger60, Purchase.UNLOCK_WALLPAPER, now))
     }
 
     @Test
@@ -83,10 +81,8 @@ class CricketsTest {
         assertEquals(setOf(Mode.HUNT), Crickets.modes(emptyList()))
         assertEquals(setOf(Mode.HUNT), Crickets.modes(listOf(install, e(-3, LedgerReason.SQUINT))))
         assertEquals(setOf(Mode.HUNT, Mode.SPEED), Crickets.modes(listOf(e(-40, LedgerReason.UNLOCK_SPEED))))
-        assertEquals(
-            setOf(Mode.HUNT, Mode.SPEED, Mode.WALLPAPER),
-            Crickets.modes(listOf(e(-40, LedgerReason.UNLOCK_SPEED), e(-60, LedgerReason.UNLOCK_WALLPAPER))),
-        )
+        // An unlock_wallpaper row (never written) unlocks nothing.
+        assertEquals(setOf(Mode.HUNT), Crickets.modes(listOf(e(-60, LedgerReason.UNLOCK_WALLPAPER))))
     }
 
     @Test
@@ -102,14 +98,16 @@ class CricketsTest {
         assertEquals(7, Crickets.balanceOfSum(7))
         assertEquals(SpendDecision.TooFewCrickets, Crickets.spend(2, setOf(Mode.HUNT), Purchase.SQUINT, now))
         assertEquals(SpendDecision.Allowed(e(-3, LedgerReason.SQUINT)), Crickets.spend(3, setOf(Mode.HUNT), Purchase.SQUINT, now))
-        assertEquals(setOf(Mode.HUNT, Mode.WALLPAPER), Crickets.modesOf(setOf(LedgerReason.UNLOCK_WALLPAPER)))
+        assertEquals(setOf(Mode.HUNT, Mode.SPEED), Crickets.modesOf(setOf(LedgerReason.UNLOCK_SPEED)))
         assertNull(Crickets.installGrant(hasInstallRow = true, nowMs = now))
     }
 
     @Test
     fun reasonKeysRoundTrip() {
-        val keys = listOf("install", "hunt_levels", "hide", "rewarded", "squint", "unlock_speed", "unlock_wallpaper")
+        val keys = listOf("install", "hunt_levels", "hide", "rewarded", "speed", "squint", "unlock_speed", "unlock_wallpaper")
         assertEquals(keys, LedgerReason.entries.map { it.key })
         LedgerReason.entries.forEach { assertEquals(it, LedgerReason.fromKey(it.key)) }
+        // A key this build does not know (a debug build's test row): no reason.
+        assertNull(LedgerReason.fromKey("debug"))
     }
 }

@@ -32,7 +32,8 @@ class CricketsRepository @Inject constructor(
 
     val modes: Flow<Set<Mode>> = dao.observeReasons().map { keys -> Crickets.modesOf(reasonsOf(keys)) }
 
-    val entries: Flow<List<LedgerEntry>> = dao.observeAll().map { rows -> rows.map { it.toDomain() } }
+    /** Every row this build knows (balance is SUM over all rows, so unknown ones still count there). */
+    val entries: Flow<List<LedgerEntry>> = dao.observeAll().map { rows -> rows.mapNotNull { it.toDomain() } }
 
     /** The install +6: one transaction, inserted only if no install row exists. True if inserted. */
     suspend fun ensureInstallGrant(): Boolean = db.withTransaction {
@@ -44,6 +45,10 @@ class CricketsRepository @Inject constructor(
     /** floor(levels cleared ÷ 2) for a finished Hunt run; null when it earns nothing. */
     suspend fun earnHunt(over: RunState.Over): LedgerEntry? =
         Crickets.huntEarn(over.levelsCleared, clock.nowMs())?.also { dao.insert(it.toEntity()) }
+
+    /** L11: floor(found ÷ 2) for a finished Speed run; null when it earns nothing. */
+    suspend fun earnSpeed(found: Int): LedgerEntry? =
+        Crickets.speedEarn(found, clock.nowMs())?.also { dao.insert(it.toEntity()) }
 
     /** Today's Hide finished or left. */
     suspend fun earnHide(): LedgerEntry = Crickets.hideEarn(clock.nowMs()).also { dao.insert(it.toEntity()) }
@@ -78,5 +83,5 @@ class CricketsRepository @Inject constructor(
         decision
     }
 
-    private fun reasonsOf(keys: List<String>): Set<LedgerReason> = keys.mapTo(HashSet(), LedgerReason::fromKey)
+    private fun reasonsOf(keys: List<String>): Set<LedgerReason> = keys.mapNotNullTo(HashSet(), LedgerReason::fromKey)
 }

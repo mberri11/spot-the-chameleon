@@ -15,8 +15,11 @@
     <string name="play_subtitle">%1$s · %2$d×%3$d</string>
     <string name="mode_hunt">Hunt</string>
     <string name="mode_speed">Speed</string>
-    <string name="mode_wallpaper">Wallpaper Hunt</string>
     <string name="play_seconds">%1$.1f s</string>
+    <!-- Speed (L11, no design frame): the header line under "Speed", the run clock, a wrong tap -->
+    <string name="speed_subtitle">Level %1$d · %2$d×%3$d</string>
+    <string name="speed_clock">%1$d s</string>
+    <string name="speed_wrong">Not that one. −%1$d s</string>
     <string name="play_hint">Tap the chameleon</string>
     <string name="play_found">Found in %1$.1f s</string>
     <string name="play_squint">Squint · %1$d</string>
@@ -42,7 +45,6 @@
     <string name="shell_05">05 Home</string>
     <string name="shell_06">06–12 Play (Hunt)</string>
     <string name="shell_06_speed">06–12 Play (Speed)</string>
-    <string name="shell_06_wallpaper">06–12 Play (Wallpaper Hunt)</string>
     <string name="shell_13">13 Run over</string>
     <string name="shell_14">14 Run over – new best</string>
     <string name="shell_16">16 Today’s Hide – intro</string>
@@ -52,7 +54,6 @@
     <string name="shell_20">20 Species detail</string>
     <string name="shell_21">21 Crickets – sheet</string>
     <string name="shell_22_speed">22 Locked mode – sheet (Speed)</string>
-    <string name="shell_22_wallpaper">22 Locked mode – sheet (Wallpaper Hunt)</string>
     <string name="shell_23">23 Settings</string>
     <string name="shell_25">25 Edge – no video available</string>
     <!-- 13 Run over / 14 Run over – new best (specs 13, 14) -->
@@ -61,6 +62,11 @@
     <string name="run_over_got_away">It got away on level %1$d.</string>
     <string name="run_over_reached">You reached level %1$d.</string>
     <string name="run_over_badge">NEW BEST</string>
+    <!-- 13 / 14 after Speed (L11: "Found N in 60 s", best = speedBest; the rest has no design) -->
+    <string name="run_over_speed_found">Found %1$d in %2$d s</string>
+    <string name="run_over_speed_label">found</string>
+    <string name="run_over_speed_best">Your best: %1$d found</string>
+    <string name="run_over_speed_previous_best">Previous best: %1$d found</string>
     <string name="run_over_count">%1$d</string>
     <string name="run_over_cleared">levels cleared</string>
     <string name="run_over_eye_value">%1$.1f</string>

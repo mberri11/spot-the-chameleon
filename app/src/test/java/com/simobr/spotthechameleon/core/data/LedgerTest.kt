@@ -110,7 +110,13 @@ class LedgerTest {
         assertEquals(setOf(Mode.HUNT, Mode.SPEED), repo.modes.first())
         assertEquals(SpendDecision.AlreadyUnlocked, repo.spend(Purchase.UNLOCK_SPEED))
         assertEquals(20, balance())
-        assertEquals(SpendDecision.TooFewCrickets, repo.spend(Purchase.UNLOCK_WALLPAPER))
+    }
+
+    @Test
+    fun speedRunEarnsFloorHalfAsSpeedRows() = runBlocking {
+        assertEquals(null, repo.earnSpeed(1))
+        assertEquals(LedgerEntry(6, LedgerReason.SPEED, NOW), repo.earnSpeed(13))
+        assertEquals(6, balance())
     }
 
     private companion object {
