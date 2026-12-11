@@ -34,5 +34,12 @@ class TodaysHide(private val generator: BoardGenerator) {
         fun yyyymmdd(date: LocalDate): Int = date.year * 10_000 + date.monthValue * 100 + date.dayOfMonth
 
         fun seed(yyyymmdd: Int): Long = fnv1a64("hide-$yyyymmdd")
+
+        /**
+         * Squint on board [board] of a hide: SplitMix64(seed + board), the same shape as a Hunt
+         * board's rng (BoardSeeds). The 20 boards share one rng, so Squint cannot draw from it
+         * without changing the boards after it.
+         */
+        fun squintRng(date: LocalDate, board: Int): SplitMix64 = SplitMix64(seed(yyyymmdd(date)) + board)
     }
 }
