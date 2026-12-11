@@ -12,7 +12,6 @@ import kotlinx.serialization.Serializable
 enum class PlayMode(val mode: Mode) {
     HUNT(Mode.HUNT),
     SPEED(Mode.SPEED),
-    WALLPAPER(Mode.WALLPAPER),
 }
 
 /** Every destination of the design (type-safe Navigation Compose routes). 00 is the system splash. */
@@ -32,9 +31,10 @@ sealed interface Route {
 
     /**
      * 13, or 14 when [newBest], over the board it ended (Play stays below it for Second chance).
-     * 15 is a sheet hosted by 13/14 (and 18), not a route. 13b (interstitial) is the SDK's.
+     * [speed]: a Speed run (L11), with Speed copy. 15 is a sheet hosted by 13/14 (and 18), not a
+     * route. 13b (interstitial) is the SDK's.
      */
-    @Serializable data class RunOver(val newBest: Boolean) : Route
+    @Serializable data class RunOver(val newBest: Boolean, val speed: Boolean = false) : Route
 
     @Serializable data object HideIntro : Route
 
@@ -58,10 +58,10 @@ sealed interface Route {
         /** One instance of every route, in design order (for the debug walk-through). */
         val all: List<Route> = listOf(
             Onboarding, Tutorial, AdsExplainer, Home,
-            Play(PlayMode.HUNT), Play(PlayMode.SPEED), Play(PlayMode.WALLPAPER),
-            RunOver(newBest = false), RunOver(newBest = true),
+            Play(PlayMode.HUNT), Play(PlayMode.SPEED),
+            RunOver(newBest = false), RunOver(newBest = true), RunOver(newBest = false, speed = true),
             HideIntro, HidePlay, HideResult, FieldGuide, SpeciesDetail(SAMPLE_SPECIES),
-            Crickets(noVideo = false), LockedMode(PlayMode.SPEED), LockedMode(PlayMode.WALLPAPER), Settings,
+            Crickets(noVideo = false), LockedMode(PlayMode.SPEED), Settings,
             Crickets(noVideo = true),
         )
 
@@ -80,7 +80,6 @@ fun Route.label(): Int = when (this) {
     is Route.Play -> when (mode) {
         PlayMode.HUNT -> R.string.shell_06
         PlayMode.SPEED -> R.string.shell_06_speed
-        PlayMode.WALLPAPER -> R.string.shell_06_wallpaper
     }
     is Route.RunOver -> if (newBest) R.string.shell_14 else R.string.shell_13
     Route.HideIntro -> R.string.shell_16
@@ -89,7 +88,7 @@ fun Route.label(): Int = when (this) {
     Route.FieldGuide -> R.string.shell_19
     is Route.SpeciesDetail -> R.string.shell_20
     is Route.Crickets -> if (noVideo) R.string.shell_25 else R.string.shell_21
-    is Route.LockedMode -> if (mode == PlayMode.SPEED) R.string.shell_22_speed else R.string.shell_22_wallpaper
+    is Route.LockedMode -> R.string.shell_22_speed
     Route.Settings -> R.string.shell_23
 }
 
@@ -98,5 +97,4 @@ fun Route.label(): Int = when (this) {
 fun PlayMode.nameRes(): Int = when (this) {
     PlayMode.HUNT -> R.string.mode_hunt
     PlayMode.SPEED -> R.string.mode_speed
-    PlayMode.WALLPAPER -> R.string.mode_wallpaper
 }

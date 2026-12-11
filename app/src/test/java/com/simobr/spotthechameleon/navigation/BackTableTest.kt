@@ -1,5 +1,8 @@
 package com.simobr.spotthechameleon.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
 import android.app.Application
 import androidx.activity.compose.BackHandler
 import androidx.activity.ComponentActivity
@@ -84,11 +87,29 @@ class BackTableTest {
         override fun Result(onHome: () -> Unit) = Unit
     }
 
+    /** Stands in for 19/20 (FieldGuideTest, FieldGuideFramesTest cover them). 20's ← is the system Back here. */
+    private val guideStub = object : GuideScreensSlot {
+        @Composable
+        override fun Guide(onOpen: (speciesId: String) -> Unit, bottomBar: @Composable () -> Unit) = bottomBar()
+
+        @Composable
+        override fun Detail(onBack: () -> Unit) = Unit
+    }
+
+    /** Stands in for 21/22: something in the sheet's window; Back dismisses it as the real one does. */
+    private val sheetsStub = object : SheetsSlot {
+        @Composable
+        override fun Crickets(noVideo: Boolean, onDismiss: () -> Unit) = Box(Modifier.size(ChameleonTheme.spacing.touchMin))
+
+        @Composable
+        override fun LockedMode(onUnlocked: () -> Unit, onDismiss: () -> Unit) = Box(Modifier.size(ChameleonTheme.spacing.touchMin))
+    }
+
     private fun host(start: Route = Route.Home) {
         compose.setContent {
             ChameleonTheme {
                 nav = rememberNavController()
-                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it }, playScreen = playStub, runOverScreen = runOverStub, hideScreens = hideStub)
+                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it }, playScreen = playStub, runOverScreen = runOverStub, hideScreens = hideStub, guideScreens = guideStub, sheets = sheetsStub)
             }
         }
         compose.waitForIdle()

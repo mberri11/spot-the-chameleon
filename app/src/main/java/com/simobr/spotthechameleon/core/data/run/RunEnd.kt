@@ -6,8 +6,8 @@ import com.simobr.spotthechameleon.core.data.crickets.CricketsRepository
 import com.simobr.spotthechameleon.core.data.di.ApplicationScope
 import com.simobr.spotthechameleon.core.data.progress.Progress
 import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
+import com.simobr.spotthechameleon.core.data.progress.adState
 import com.simobr.spotthechameleon.core.domain.ads.AdPolicy
-import com.simobr.spotthechameleon.core.domain.ads.AdState
 import com.simobr.spotthechameleon.core.domain.crickets.Crickets
 import com.simobr.spotthechameleon.core.domain.fieldguide.SpeciesUnlocks
 import com.simobr.spotthechameleon.core.domain.run.Bests
@@ -120,11 +120,5 @@ class RunEnd @Inject constructor(
         }
     }
 
-    private fun adState(p: Progress) = AdState(
-        sessions = p.sessions,
-        runsSinceInterstitial = p.runsSinceInterstitial,
-        lastFullScreenAdAtMs = p.lastFullScreenAdAt,
-        rewardedToday = p.rewardedToday,
-        rewardedDate = p.rewardedDate,
-    )
+    private fun adState(p: Progress) = p.adState()
 }

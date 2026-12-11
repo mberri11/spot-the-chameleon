@@ -16,4 +16,5 @@ data class LedgerEntity(
 
 fun LedgerEntry.toEntity(): LedgerEntity = LedgerEntity(amount = amount, reason = reason.key, timeMs = timeMs)
 
-fun LedgerEntity.toDomain(): LedgerEntry = LedgerEntry(amount, LedgerReason.fromKey(reason), timeMs)
+/** Null for a row whose reason this build does not know (a debug build's test rows). */
+fun LedgerEntity.toDomain(): LedgerEntry? = LedgerReason.fromKey(reason)?.let { LedgerEntry(amount, it, timeMs) }

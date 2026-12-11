@@ -9,12 +9,20 @@ import com.simobr.spotthechameleon.core.audio.AmbienceLevel
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.navigation.ChameleonNavHost
+import com.simobr.spotthechameleon.navigation.GuideScreensSlot
 import com.simobr.spotthechameleon.navigation.HideScreensSlot
+import com.simobr.spotthechameleon.navigation.SheetsSlot
+import com.simobr.spotthechameleon.feature.crickets.ui.CricketsSheetRoute
+import com.simobr.spotthechameleon.feature.crickets.ui.LockedModeSheetRoute
+import com.simobr.spotthechameleon.feature.fieldguide.ui.FieldGuideRoute
+import com.simobr.spotthechameleon.feature.fieldguide.ui.SpeciesDetailRoute
+import com.simobr.spotthechameleon.navigation.PlayMode
 import com.simobr.spotthechameleon.navigation.PlayScreenSlot
 import com.simobr.spotthechameleon.navigation.RunOverScreenSlot
 import com.simobr.spotthechameleon.navigation.Route
 import com.simobr.spotthechameleon.navigation.nameRes
 import com.simobr.spotthechameleon.feature.play.ui.PlayRoute
+import com.simobr.spotthechameleon.feature.play.ui.SpeedPlayRoute
 import com.simobr.spotthechameleon.feature.runover.ui.RunOverRoute
 import com.simobr.spotthechameleon.feature.hide.ui.HideIntroRoute
 import com.simobr.spotthechameleon.feature.hide.ui.HideResultRoute
@@ -37,6 +45,8 @@ fun ChameleonRoot(
             playScreen = AppPlayScreen,
             runOverScreen = AppRunOverScreen,
             hideScreens = AppHideScreens,
+            guideScreens = AppGuideScreens,
+            sheets = AppSheets,
             modifier = modifier.fillMaxSize().background(ChameleonColors.Surface),
         )
     }
@@ -44,7 +54,10 @@ fun ChameleonRoot(
 
 /** The real 06–12. */
 val AppPlayScreen = PlayScreenSlot { mode, onRunOver, onOpenCrickets ->
-    PlayRoute(modeName = mode.nameRes(), onRunOver = onRunOver, onOpenCrickets = onOpenCrickets)
+    when (mode) {
+        PlayMode.HUNT -> PlayRoute(modeName = mode.nameRes(), onRunOver = onRunOver, onOpenCrickets = onOpenCrickets)
+        PlayMode.SPEED -> SpeedPlayRoute(onRunOver = onRunOver)
+    }
 }
 
 /** The real 13/14 (sheet 15 inside). */
@@ -64,4 +77,24 @@ val AppHideScreens = object : HideScreensSlot {
 
     @Composable
     override fun Result(onHome: () -> Unit) = HideResultRoute(onHome = onHome)
+}
+
+/** The real 19 and 20. */
+val AppGuideScreens = object : GuideScreensSlot {
+    @Composable
+    override fun Guide(onOpen: (speciesId: String) -> Unit, bottomBar: @Composable () -> Unit) =
+        FieldGuideRoute(onOpen = onOpen, bottomBar = bottomBar)
+
+    @Composable
+    override fun Detail(onBack: () -> Unit) = SpeciesDetailRoute(onBack = onBack)
+}
+
+/** The real 21 / 25 and 22. */
+val AppSheets = object : SheetsSlot {
+    @Composable
+    override fun Crickets(noVideo: Boolean, onDismiss: () -> Unit) = CricketsSheetRoute(noVideo = noVideo, onDismiss = onDismiss)
+
+    @Composable
+    override fun LockedMode(onUnlocked: () -> Unit, onDismiss: () -> Unit) =
+        LockedModeSheetRoute(onUnlocked = onUnlocked, onDismiss = onDismiss)
 }

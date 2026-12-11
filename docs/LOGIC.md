@@ -1,7 +1,7 @@
 # Spot the Chameleon — LOGIC (source of truth)
 
 ## Kit decisions (made while building this kit — they override the board where they touch it)
-- Storage (overrides L5 "stored as Int in DataStore" and the crickets / unlockedModes fields of L10): Room holds only the crickets ledger (amount, reason, timeMs). Earns and spends are ledger rows (earn: install +6, hunt_levels, hide, rewarded; spend: squint, unlock_speed, unlock_wallpaper), so a purchase is one atomic insert. Balance = SUM(amount), never below 0. Unlocked modes = HUNT + every unlock_* reason in the ledger. DataStore keeps L10 Progress without crickets and unlockedModes, plus Settings.
+- Storage (overrides L5 "stored as Int in DataStore" and the crickets / unlockedModes fields of L10): Room holds only the crickets ledger (amount, reason, timeMs). Earns and spends are ledger rows (earn: install +6, hunt_levels, hide, rewarded, speed (L11); spend: squint, unlock_speed, unlock_wallpaper), so a purchase is one atomic insert. Balance = SUM(amount), never below 0. Unlocked modes = HUNT + every unlock_* reason in the ledger. DataStore keeps L10 Progress without crickets and unlockedModes, plus Settings.
 - RNG: the board says SplittableRandom; the kit pins SplitMix64 (tools/ref/rng.py) because platform RNGs are not pinned across Android versions. Today's Hide seed = fnv1a64("hide-" + yyyymmdd).
 - Level 12 (Chroma, 5.5) is still easy to see on the canvas. The curve is data: content/levels.json has channelScale (L/C/H). Tune on a real phone in the studio chat, regenerate golden, paste. Never tune inside Kotlin.
 - Field Guide needs 17 more species (content/species.json has TODO slots). Each fact must be checked against the IUCN Red List — that is studio-chat work, not Claude Code.
@@ -31,9 +31,15 @@
 - Today's Hide results (P08): boards not played after Leave count as missed (18's "Missed boards" lists them; the share squares are ⬜). Board 1 shows the 06 hint "Tap the chameleon"; boards 2–20 show "N found so far" (frame 17).
 - Squint in Today's Hide (P08): allowed, same cost (caption 17). Its tile pick uses SplitMix64(fnv1a64("hide-" + yyyymmdd) + board), so it never changes the shared boards.
 - 18 "Next hide in": minutes to the next local midnight, rounded up; "Today's Hide is ready" when 18 shows an earlier date's hide. The fanfare + success haptic play only on the open that finished the hide.
+- Speed screens (P09, no frame): played on the 06 play screen with the header "Speed" and "Level k · n×n", whole seconds where the lives are and the timer bar for the run clock, no Squint button. The clock starts when the first board has dealt; later boards replace the found one at once (no deal-in). A wrong tap shows "Not that one. −2 s". Leave uses the Hunt leave dialog. 13/14 after Speed: "Found N in 60 s", stat label "found", no eye card or share, "Your best: N found" / "Previous best: N found" once speedBest > 0, Hunt again starts a new Speed run.
+- Field Guide (P09): 24 cells from content/species.json, 12 per tab (Hunt / Today's Hide), lowest unlock first. A cell is found only when its id is in foundSpecies and it is a drawn species (TODO_* never): only a found cell opens 20 and can be equipped; any other cell shows a snackbar with its condition. Hunt cells say "Level N" (found) or "Reach level N"; Today's Hide cells say "N hides", except the first not-found one before its count, which says "K more hide(s)" (source dailySlots). The counter is found / 24.
+- Species detail (P09): the facts are content's range and size as written; "Found" says "Reached level N" (Hunt) or "Finished N Today's Hide(s)" (Hide, no frame). Equip writes Progress.equipped (tick); "Equipped" is the tonal button, not tappable.
+- Crickets sheet (P09): 21 when a rewarded video can be shown (consent, loaded, under the daily cap), otherwise the 25 state: "No videos right now" + "Watch · unavailable", or at the cap "You’ve watched 5 today. More tomorrow." + "Watch · 0 of 5 left today". The 25 frame's "CAP REACHED VARIANT" card is a design note, not UI. Until P12 no ad ever loads, so the app always shows the 25 state.
+- Locked sheet 22 (P09): Speed only. Unlock goes through the P04 spend (one unlock_speed row in one transaction, refused when owned or short), then a success haptic, the sheet slides down and the app goes to 05. "Watch a video · +10" stays disabled until P12. Sheets 21/22 are dialog destinations hosting the kit's bottom sheet (one scrim).
+- Debug crickets (P09, Simo): debug builds have "+10 crickets (debug)" at the top of the route list (.debug.RouteListActivity). It inserts a ledger row with reason "debug", defined only in the debug source set: main code skips unknown reasons everywhere except the SUM, so the row adds to the balance and nothing else. Release builds contain no code that writes it.
 
 ## Open
-- Speed and Wallpaper Hunt have no rules on the LOGIC board (only the 22 sheet copy for Speed). Until then both play exactly as Hunt. Their rules come from the studio chat before P09.
+- Wallpaper Hunt is cut from v1 (Simo, P09): there is no design for choosing a colour family or saving a wallpaper. Home shows the Hunt and Speed chips only; the unlock_wallpaper ledger reason stays unused; sheet 22 only ever shows Speed. Speed's rules are L11 below.
 
 ## The LOGIC board, verbatim from the design
 ```
@@ -555,4 +561,22 @@ data class Progress(
 )
 data class Settings(sound, haptics, cvdFriendly,
   brightnessBoost: Boolean)
+```
+
+## L11 · SPEED (Simo, P09 — not on the design board)
+```
+unlock    = 40 crickets (L5), sheet 22
+clock     = 60 s total, one clock for the whole run
+board k   = Hunt level k (k = 1, 2, 3 …)
+lives     = none
+find      → the next board is dealt at once
+wrong tap → −2 s (the clock never goes below 0)
+Squint    = not available
+second chance = none
+score     = boards found
+speedBest in Progress (best score)
+crickets  = floor(found ÷ 2), ledger reason "speed"
+ads       = the normal run-end interstitial rules (L6)
+species   = unlock only from Hunt and Today’s Hide, never from Speed
+run over  = 13 / 14 with Speed copy: "Found N in 60 s", best = speedBest
 ```

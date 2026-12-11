@@ -1,5 +1,6 @@
 package com.simobr.spotthechameleon.core.data.progress
 
+import com.simobr.spotthechameleon.core.domain.ads.AdState
 import com.simobr.spotthechameleon.core.data.store.LocalDateIsoSerializer
 import kotlinx.serialization.Serializable
 import java.time.LocalDate
@@ -22,6 +23,8 @@ data class Progress(
     val bestLevel: Int = 0,
     /** Smallest blend found in Hunt. */
     val bestEye: Float? = null,
+    /** L11: the most boards found in one Speed run (0 = none yet). */
+    val speedBest: Int = 0,
     /** Veiled is the starter: found from install (and after reset), so sheet 15 never shows for it. */
     val foundSpecies: Set<String> = setOf(STARTER_SPECIES),
     val equipped: String = DEFAULT_EQUIPPED,
@@ -48,3 +51,12 @@ data class Progress(
         const val FILE = "progress.json"
     }
 }
+
+/** What the ad rules need from saved progress (L10 fields). */
+fun Progress.adState(): AdState = AdState(
+    sessions = sessions,
+    runsSinceInterstitial = runsSinceInterstitial,
+    lastFullScreenAdAtMs = lastFullScreenAdAt,
+    rewardedToday = rewardedToday,
+    rewardedDate = rewardedDate,
+)

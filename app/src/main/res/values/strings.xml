@@ -15,8 +15,11 @@
     <string name="play_subtitle">%1$s · %2$d×%3$d</string>
     <string name="mode_hunt">Hunt</string>
     <string name="mode_speed">Speed</string>
-    <string name="mode_wallpaper">Wallpaper Hunt</string>
     <string name="play_seconds">%1$.1f s</string>
+    <!-- Speed (L11, no design frame): the header line under "Speed", the run clock, a wrong tap -->
+    <string name="speed_subtitle">Level %1$d · %2$d×%3$d</string>
+    <string name="speed_clock">%1$d s</string>
+    <string name="speed_wrong">Not that one. −%1$d s</string>
     <string name="play_hint">Tap the chameleon</string>
     <string name="play_found">Found in %1$.1f s</string>
     <string name="play_squint">Squint · %1$d</string>
@@ -42,7 +45,6 @@
     <string name="shell_05">05 Home</string>
     <string name="shell_06">06–12 Play (Hunt)</string>
     <string name="shell_06_speed">06–12 Play (Speed)</string>
-    <string name="shell_06_wallpaper">06–12 Play (Wallpaper Hunt)</string>
     <string name="shell_13">13 Run over</string>
     <string name="shell_14">14 Run over – new best</string>
     <string name="shell_16">16 Today’s Hide – intro</string>
@@ -52,7 +54,6 @@
     <string name="shell_20">20 Species detail</string>
     <string name="shell_21">21 Crickets – sheet</string>
     <string name="shell_22_speed">22 Locked mode – sheet (Speed)</string>
-    <string name="shell_22_wallpaper">22 Locked mode – sheet (Wallpaper Hunt)</string>
     <string name="shell_23">23 Settings</string>
     <string name="shell_25">25 Edge – no video available</string>
     <!-- 13 Run over / 14 Run over – new best (specs 13, 14) -->
@@ -61,6 +62,9 @@
     <string name="run_over_got_away">It got away on level %1$d.</string>
     <string name="run_over_reached">You reached level %1$d.</string>
     <string name="run_over_badge">NEW BEST</string>
+    <!-- 13 / 14 after Speed (L11: "Found N in 60 s", best = speedBest; the rest has no design) -->
+    <string name="run_over_speed_found">Found %1$d in %2$d s</string>
+    <string name="run_over_speed_label">found</string>
     <string name="run_over_count">%1$d</string>
     <string name="run_over_cleared">levels cleared</string>
     <string name="run_over_eye_value">%1$.1f</string>
@@ -127,4 +131,36 @@
     <!-- Hide share card (no design frame; Store 4 layout) -->
     <string name="hide_card_share_title">A new hide every day.</string>
     <string name="hide_card_share_overline">TODAY’S HIDE · DAY %1$d</string>
+    <!-- 19 Field Guide -->
+    <string name="guide_title">Field Guide</string>
+    <string name="guide_tab_hunt">Hunt · %1$d/%2$d</string>
+    <string name="guide_tab_hide">Today’s Hide · %1$d/%2$d</string>
+    <string name="guide_not_found">Not found yet</string>
+    <string name="guide_level">Level %1$d</string>
+    <string name="guide_reach_level">Reach level %1$d</string>
+    <!-- 19 cell read as one item (TalkBack) -->
+    <string name="guide_cell">%1$s, %2$s</string>
+    <string name="guide_cell_equipped">%1$s, %2$s, equipped</string>
+    <!-- 20 Species detail -->
+    <string name="species_back">Back</string>
+    <string name="species_lives_in">Lives in</string>
+    <string name="species_size">Size</string>
+    <string name="species_found">Found</string>
+    <string name="species_reached_level">Reached level %1$d</string>
+    <string name="species_equipped">Equipped</string>
+    <!-- 21 Crickets sheet / 25 no video -->
+    <string name="crickets_sheet_body">Spend them on Squint (%1$d) and on new modes.</string>
+    <string name="crickets_watch_title">Watch a video</string>
+    <string name="crickets_watch_value">+%1$d</string>
+    <string name="crickets_no_video_title">No videos right now</string>
+    <string name="crickets_no_video_line">Check your connection and try again in a bit.</string>
+    <string name="crickets_watch_unavailable">Watch · unavailable</string>
+    <string name="crickets_also_earn">ALSO EARN</string>
+    <string name="crickets_earn_hide">Finish Today’s Hide</string>
+    <string name="crickets_earn_value">+%1$d</string>
+    <!-- 22 Locked mode sheet (Speed) -->
+    <string name="locked_speed_body">One minute on the clock. Find as many as you can. No lives.</string>
+    <string name="locked_to_go">%1$d to go</string>
+    <string name="locked_unlock">Unlock for %1$d</string>
+    <string name="locked_watch">Watch a video · +%1$d</string>
 </resources>

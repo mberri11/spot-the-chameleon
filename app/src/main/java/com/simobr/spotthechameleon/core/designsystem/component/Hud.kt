@@ -223,9 +223,15 @@ enum class ModeChipState {
 
     /** "Speed · 40": 1 dp Outline border, Ink 2, lock icon. Tap opens the locked-mode sheet (22). */
     Locked,
+
+    /** 19 filter chip not selected ("Today's Hide · 1/12"): 1 dp Outline border, Ink 2, no icon. */
+    Unselected,
 }
 
-/** HUD · mode chip: 32 dp (48 dp touch), radius sm 8, padding 8/12, 18 dp icon 6 dp before 600 14/20. */
+/**
+ * HUD · mode chip: 32 dp (48 dp touch), radius sm 8, padding 8/12, 18 dp icon 6 dp before 600 14/20.
+ * Also the 19 filter chips (Selected / Unselected, single select).
+ */
 @Composable
 fun ModeChip(text: String, state: ModeChipState, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val sizes = ChameleonTheme.sizes
@@ -247,14 +253,35 @@ fun ModeChip(text: String, state: ModeChipState, onClick: () -> Unit, modifier: 
             .clickable(role = Role.Tab, onClick = onClick)
             .semantics { this.selected = selected }
             .height(sizes.chipHeight)
-            .padding(start = sizes.chipPaddingStart, end = sizes.chipPaddingEnd),
+            .padding(start = if (state == ModeChipState.Unselected) sizes.chipPaddingEnd else sizes.chipPaddingStart, end = sizes.chipPaddingEnd),
     ) {
-        ChameleonIcon(
-            if (selected) R.drawable.ic_check else R.drawable.ic_lock,
-            contentDescription = null,
-            tint = content,
-            size = sizes.chipIcon,
-        )
+        if (state != ModeChipState.Unselected) {
+            ChameleonIcon(
+                if (selected) R.drawable.ic_check else R.drawable.ic_lock,
+                contentDescription = null,
+                tint = content,
+                size = sizes.chipIcon,
+            )
+        }
         Text(text, style = ChameleonTheme.type.chip, color = content)
+    }
+}
+
+/**
+ * Snackbar (19: "tapping a not-found cell shows a snackbar with the condition"). Not drawn on the
+ * Components board: Ink fill, white 600 14/20 text, radius 14, the toast's padding.
+ */
+@Composable
+fun ChameleonSnackbar(text: String, modifier: Modifier = Modifier) {
+    val sizes = ChameleonTheme.sizes
+    Box(
+        modifier = modifier
+            .padding(ChameleonTheme.spacing.screenMarginCards)
+            .clip(ChameleonTheme.shapes.md)
+            .background(ChameleonColors.Ink)
+            .semantics { liveRegion = LiveRegionMode.Polite }
+            .padding(horizontal = sizes.toastPaddingH, vertical = sizes.toastPaddingV),
+    ) {
+        Text(text, style = ChameleonTheme.type.toast, color = ChameleonColors.Card)
     }
 }
