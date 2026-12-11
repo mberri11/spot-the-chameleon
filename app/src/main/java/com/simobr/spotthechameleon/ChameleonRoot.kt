@@ -10,9 +10,11 @@ import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.navigation.ChameleonNavHost
 import com.simobr.spotthechameleon.navigation.PlayScreenSlot
+import com.simobr.spotthechameleon.navigation.RunOverScreenSlot
 import com.simobr.spotthechameleon.navigation.Route
 import com.simobr.spotthechameleon.navigation.nameRes
 import com.simobr.spotthechameleon.feature.play.ui.PlayRoute
+import com.simobr.spotthechameleon.feature.runover.ui.RunOverRoute
 
 /** App root: the theme, the app background edge to edge, the NavHost. */
 @Composable
@@ -29,6 +31,7 @@ fun ChameleonRoot(
             onOnboardingDone = onOnboardingDone,
             onAmbience = onAmbience,
             playScreen = AppPlayScreen,
+            runOverScreen = AppRunOverScreen,
             modifier = modifier.fillMaxSize().background(ChameleonColors.Surface),
         )
     }
@@ -37,4 +40,9 @@ fun ChameleonRoot(
 /** The real 06–12. */
 val AppPlayScreen = PlayScreenSlot { mode, onRunOver, onOpenCrickets ->
     PlayRoute(modeName = mode.nameRes(), onRunOver = onRunOver, onOpenCrickets = onOpenCrickets)
+}
+
+/** The real 13/14 (sheet 15 inside). */
+val AppRunOverScreen = RunOverScreenSlot { onHuntAgain, onHome, onSecondChance ->
+    RunOverRoute(onHuntAgain = onHuntAgain, onHome = onHome, onSecondChance = onSecondChance)
 }

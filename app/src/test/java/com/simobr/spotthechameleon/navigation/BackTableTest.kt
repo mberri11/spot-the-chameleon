@@ -34,18 +34,28 @@ class BackTableTest {
     private val ambience = mutableListOf<AmbienceLevel>()
     private var playBacks = 0
     private var endRun: () -> Unit = {}
+    private var huntAgain: () -> Unit = {}
+    private var home: () -> Unit = {}
+    private var secondChance: () -> Unit = {}
 
     /** Stands in for 06–12 (the real screen needs Hilt; PlaySessionTest covers its rules). */
     private val playStub = PlayScreenSlot { _, onRunOver, _ ->
         BackHandler { playBacks += 1 }
-        endRun = onRunOver
+        endRun = { onRunOver(false) }
+    }
+
+    /** Stands in for 13/14 (RunOverScreenTest and RunEndTest cover it). */
+    private val runOverStub = RunOverScreenSlot { onHuntAgain, onHome, onSecondChance ->
+        huntAgain = onHuntAgain
+        home = onHome
+        secondChance = onSecondChance
     }
 
     private fun host(start: Route = Route.Home) {
         compose.setContent {
             ChameleonTheme {
                 nav = rememberNavController()
-                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it }, playScreen = playStub)
+                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it }, playScreen = playStub, runOverScreen = runOverStub)
             }
         }
         compose.waitForIdle()
@@ -115,27 +125,64 @@ class BackTableTest {
         assertTrue(compose.activity.isFinishing)
     }
 
+    private fun ui(action: () -> Unit) {
+        compose.runOnUiThread(action)
+        compose.waitForIdle()
+    }
+
+    private fun stack(): List<String> =
+        nav.currentBackStack.value.mapNotNull { it.destination.route?.substringAfterLast('.')?.substringBefore('/')?.substringBefore('?') }
+
     @Test
-    fun backOnABoardStaysOnTheBoardAndRunOverReplacesIt() {
+    fun backOnABoardStaysOnTheBoardAndRunOverSitsOverIt() {
         host()
         open(Route.Play(PlayMode.HUNT))
         back()
         assertAt(Route.Play::class)
         assertEquals(1, playBacks) // the screen got it (→ pause, L8)
-        compose.runOnUiThread { endRun() }
-        compose.waitForIdle()
+        ui { endRun() }
         assertAt(Route.RunOver::class)
+        assertTrue(nav.previousBackStackEntry!!.destination.hasRoute(Route.Play::class)) // kept for Second chance
         back()
-        assertAt(Route.Home::class) // Play was popped: 13 → 05
+        assertAt(Route.Home::class) // 13 → 05, the board goes with it
+        assertEquals(listOf("Home"), stack())
     }
 
     @Test
-    fun runOverBackGoesHome() {
+    fun runOverBackAndHomeGoHome() {
         host()
         open(Route.Play(PlayMode.HUNT))
-        go { navigate(Route.RunOver(newBest = true)) { popUpTo<Route.Play> { inclusive = true } } }
+        ui { endRun() }
         back()
         assertAt(Route.Home::class)
+        open(Route.Play(PlayMode.HUNT))
+        ui { endRun() }
+        ui { home() }
+        assertAt(Route.Home::class)
+        assertEquals(listOf("Home"), stack())
+    }
+
+    @Test
+    fun secondChanceReturnsToTheSameBoard() {
+        host()
+        open(Route.Play(PlayMode.HUNT))
+        val board = nav.currentBackStackEntry!!.id
+        ui { endRun() }
+        ui { secondChance() }
+        assertAt(Route.Play::class)
+        assertEquals(board, nav.currentBackStackEntry!!.id) // the same run, not a new one
+    }
+
+    @Test
+    fun huntAgainReplacesTheRunAndItsBoard() {
+        host()
+        open(Route.Play(PlayMode.HUNT))
+        val board = nav.currentBackStackEntry!!.id
+        ui { endRun() }
+        ui { huntAgain() }
+        assertAt(Route.Play::class)
+        assertTrue(board != nav.currentBackStackEntry!!.id)
+        assertEquals(listOf("Home", "Play"), stack())
     }
 
     @Test
@@ -177,7 +224,7 @@ class BackTableTest {
     @Test
     fun sheetsDismissOnBack() {
         host()
-        for (sheet in listOf(Route.Crickets(noVideo = false), Route.Crickets(noVideo = true), Route.LockedMode(PlayMode.SPEED), Route.NewSpecies)) {
+        for (sheet in listOf(Route.Crickets(noVideo = false), Route.Crickets(noVideo = true), Route.LockedMode(PlayMode.SPEED))) {
             open(sheet)
             assertAt(sheet::class)
             // A sheet is its own window: the system back key goes to it, not to the activity.

@@ -16,7 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.simobr.spotthechameleon.feature.play.state.Phase
-import com.simobr.spotthechameleon.feature.play.state.PlayEvent
+import com.simobr.spotthechameleon.feature.play.state.PlayExit
 import com.simobr.spotthechameleon.feature.play.state.PlayUiState
 import com.simobr.spotthechameleon.feature.play.state.PlayViewModel
 
@@ -27,7 +27,7 @@ import com.simobr.spotthechameleon.feature.play.state.PlayViewModel
 @Composable
 fun PlayRoute(
     @StringRes modeName: Int,
-    onRunOver: () -> Unit,
+    onRunOver: (newBest: Boolean) -> Unit,
     onOpenCrickets: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PlayViewModel = hiltViewModel(),
@@ -61,10 +61,10 @@ fun PlayRoute(
     }
 
     LaunchedEffect(viewModel) {
-        viewModel.events.collect { event ->
-            when (event) {
-                PlayEvent.RUN_OVER -> runOver()
-                PlayEvent.OPEN_CRICKETS -> openCrickets()
+        viewModel.exits.collect { exit ->
+            when (exit) {
+                is PlayExit.RunOver -> runOver(exit.newBest)
+                PlayExit.Crickets -> openCrickets()
             }
         }
     }

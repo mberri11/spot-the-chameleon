@@ -14,4 +14,9 @@
         <item quantity="one">Not that one. %1$d life left.</item>
         <item quantity="other">Not that one. %1$d lives left.</item>
     </plurals>
+    <!-- 15 for a Today's Hide species (P08 copy is not in the design; same sentence shape as the level one) -->
+    <plurals name="species_found_hides">
+        <item quantity="one">Found for finishing %1$d Today’s Hide. Equip it and it pops out of every tile you find.</item>
+        <item quantity="other">Found for finishing %1$d Today’s Hides. Equip it and it pops out of every tile you find.</item>
+    </plurals>
 </resources>

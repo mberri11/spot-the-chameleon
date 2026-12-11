@@ -10,6 +10,7 @@ import com.simobr.spotthechameleon.core.domain.run.Countdown
 import com.simobr.spotthechameleon.core.domain.run.RevealCause
 import com.simobr.spotthechameleon.core.domain.run.RunEvent
 import com.simobr.spotthechameleon.core.domain.run.RunReducer
+import com.simobr.spotthechameleon.core.domain.run.RunResult
 import com.simobr.spotthechameleon.core.domain.run.RunState
 import com.simobr.spotthechameleon.core.domain.run.RunTiming
 import com.simobr.spotthechameleon.core.domain.run.Squint
@@ -104,6 +105,9 @@ class PlaySession(
     private var pending: Job? = null
     private var squintBoard = NO_BOARD
 
+    /** 13 "your eye": the smallest ΔE×100 found this run (the whole run, across a Second chance). */
+    private var eye100: Double? = null
+
     private val _state: MutableStateFlow<PlayState>
     val state: StateFlow<PlayState>
 
@@ -163,6 +167,7 @@ class PlaySession(
         if (index in s.squinted) return
         if (index == s.board.oddIndex) {
             val taken = s.boardTimeMs - playing.remainingMs
+            eye100 = minOf(eye100 ?: s.board.deltaE100, s.board.deltaE100)
             apply(reducer.reduce(playing, RunEvent.TapOdd))
             _state.update { it.copy(message = PlayMessage.Found(Countdown.takenTenths(taken))) }
             feedback(PlayFeedback.FOUND)
@@ -176,6 +181,17 @@ class PlaySession(
             // 10: last life → 13 after the shake.
             if (next is RunState.Over) after(RunTiming.WRONG_SHAKE_MS) { _events.send(PlayEvent.RUN_OVER) }
         }
+    }
+
+    /** The run as 13/14 needs it, once [state] is over (after [PlayEvent.RUN_OVER]); else null. */
+    fun result(): RunResult? = (run as? RunState.Over)?.let { RunResult(it, eye100) }
+
+    /** L8 Over ──second chance reward──▶ Dealing(same level, lives = 1), a new board, full timer. */
+    fun onSecondChance() {
+        val next = reducer.reduce(run, RunEvent.SecondChanceRewarded)
+        if (next !is RunState.Dealing) return // not over, or the run's one second chance is used
+        run = next
+        deal(next.level)
     }
 
     /** Back or ✕: L8 Playing → Paused (the Leave dialog). Back with the dialog open = Keep. */

@@ -5,6 +5,7 @@ import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
@@ -123,6 +124,26 @@ data class ChameleonTypography(
     val hint: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Medium, 20f),
     /** Play toasts "Found in 4.2 s" / "Not that one. 2 lives left.": 600 15px/20px (specs 09, 10). */
     val playToast: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.SemiBold, 20f),
+
+    // ---- Run over and the species sheet (specs 13, 14, 15) ----
+    /** "It got away on level 17.": 500 16px/22px, Ink 2. */
+    val lead: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 16f, FontWeight.Medium, 22f),
+    /** "Your best: level 19 · eye 2.8": 400 13px/18px, Ink 2. */
+    val note: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 13f, FontWeight.Normal, 18f),
+    /** "NEW BEST" badge: 700 13px/16px. */
+    val badge: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 13f, FontWeight.Bold, 16f),
+    /** "NEW IN YOUR FIELD GUIDE": 700 12px/16px, letter-spacing .6px. */
+    val overline: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 12f, FontWeight.Bold, 16f, 0.6f),
+    /** Sheet title "Parson's chameleon": DynaPuff 600 26px/32px. */
+    val sheetTitle: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 26f, FontWeight.SemiBold, 32f),
+    /** Latin name: italic 400 15px/20px, Ink 2. */
+    val latin: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Normal, 20f).copy(fontStyle = FontStyle.Italic),
+
+    // ---- Share card (Store screenshots / 19 counter) ----
+    /** Store screenshot headline: DynaPuff 600 30px/36px. */
+    val poster: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 30f, FontWeight.SemiBold, 36f),
+    /** Big counter (19 "17 / 20"): DynaPuff 600 64px/70px. */
+    val posterNumber: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 64f, FontWeight.SemiBold, 70f),
 ) {
     /** Every style by name, for the line-height and font-resolution tests. */
     fun all(): Map<String, TextStyle> = linkedMapOf(
@@ -131,5 +152,7 @@ data class ChameleonTypography(
         "buttonLabel" to buttonLabel, "textButton" to textButton, "chip" to chip, "toast" to toast,
         "cricketsCount" to cricketsCount,
         "timer" to timer, "hint" to hint, "playToast" to playToast,
+        "lead" to lead, "note" to note, "badge" to badge, "overline" to overline, "sheetTitle" to sheetTitle, "latin" to latin,
+        "poster" to poster, "posterNumber" to posterNumber,
     )
 }

@@ -45,7 +45,6 @@
     <string name="shell_06_wallpaper">06–12 Play (Wallpaper Hunt)</string>
     <string name="shell_13">13 Run over</string>
     <string name="shell_14">14 Run over – new best</string>
-    <string name="shell_15">15 New species found – sheet</string>
     <string name="shell_16">16 Today’s Hide – intro</string>
     <string name="shell_17">17 Today’s Hide – board</string>
     <string name="shell_18">18 Today’s Hide – result</string>
@@ -56,5 +55,35 @@
     <string name="shell_22_wallpaper">22 Locked mode – sheet (Wallpaper Hunt)</string>
     <string name="shell_23">23 Settings</string>
     <string name="shell_25">25 Edge – no video available</string>
-    <string name="shell_second_chance">13 Second chance → 06</string>
+    <!-- 13 Run over / 14 Run over – new best (specs 13, 14) -->
+    <string name="run_over_title">Run over</string>
+    <string name="run_over_title_best">Sharp eyes!</string>
+    <string name="run_over_got_away">It got away on level %1$d.</string>
+    <string name="run_over_reached">You reached level %1$d.</string>
+    <string name="run_over_badge">NEW BEST</string>
+    <string name="run_over_count">%1$d</string>
+    <string name="run_over_cleared">levels cleared</string>
+    <string name="run_over_eye_value">%1$.1f</string>
+    <!-- No board found this run: no eye (not in the design) -->
+    <string name="run_over_no_eye">–</string>
+    <string name="run_over_eye">your eye</string>
+    <string name="run_over_crickets_value">+%1$d</string>
+    <string name="run_over_crickets">crickets</string>
+    <string name="run_over_your_best">Your best: level %1$d · eye %2$.1f</string>
+    <string name="run_over_previous_best">Previous best: level %1$d · eye %2$.1f</string>
+    <string name="run_over_second_chance">Second chance · watch a video</string>
+    <string name="run_over_hunt_again">Hunt again</string>
+    <string name="run_over_home">Home</string>
+    <string name="run_over_share">Share my eye</string>
+    <!-- Share text, sent with the card image -->
+    <string name="run_over_share_text">My eye: %1$.1f in Spot the Chameleon\nhttps://play.google.com/store/apps/details?id=com.simobr.spotthechameleon</string>
+    <!-- Share card (no design frame; kit parts, Store 1 layout) -->
+    <string name="share_card_title">My eye</string>
+    <string name="share_card_reached">Reached level %1$d</string>
+    <string name="share_card_store">on Google Play</string>
+    <!-- 15 New species found – sheet (spec 15) -->
+    <string name="species_new_overline">NEW IN YOUR FIELD GUIDE</string>
+    <string name="species_found_level">Found for reaching level %1$d. Equip it and it pops out of every tile you find.</string>
+    <string name="species_later">Later</string>
+    <string name="species_equip">Equip</string>
 </resources>

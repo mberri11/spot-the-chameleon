@@ -146,7 +146,23 @@ class SessionAndResetTest {
             lastFullScreenAdAt = 123_456L,
         )
         assertEquals(expected, progress.progress.first())
+        assertEquals(setOf("veiled"), progress.progress.first().foundSpecies) // the starter stays found
+        assertEquals("veiled", progress.progress.first().equipped)
         assertEquals(settingsBefore, settings.settings.first())
+    }
+
+    @Test
+    fun aFreshInstallHasTheStarterFoundAndEquipped() = runBlocking {
+        assertEquals(setOf("veiled"), progress.progress.first().foundSpecies)
+        assertEquals("veiled", progress.progress.first().equipped)
+    }
+
+    @Test
+    fun anOldFileWithoutTheStarterGetsItAtAppStartOnce() = runBlocking {
+        progress.update { it.copy(foundSpecies = setOf("panther")) } // written by an earlier build
+        progress.ensureStarterSpecies()
+        progress.ensureStarterSpecies()
+        assertEquals(setOf("panther", "veiled"), progress.progress.first().foundSpecies)
     }
 
     private companion object {

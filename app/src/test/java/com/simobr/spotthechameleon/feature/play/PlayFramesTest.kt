@@ -13,7 +13,7 @@ import com.simobr.spotthechameleon.core.domain.TestContent
 import com.simobr.spotthechameleon.core.domain.board.Board
 import com.simobr.spotthechameleon.core.domain.content.SpeciesPattern
 import com.simobr.spotthechameleon.core.domain.level.Channel
-import com.simobr.spotthechameleon.feature.play.state.Equipped
+import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
 import com.simobr.spotthechameleon.feature.play.state.Phase
 import com.simobr.spotthechameleon.feature.play.state.PlayMessage
 import com.simobr.spotthechameleon.feature.play.state.PlayState
@@ -43,9 +43,9 @@ class PlayFramesTest {
     private val noop = PlayActions({}, {}, {}, {}, {}, {})
 
     /** Frame 09 shows the panther (L9) as the equipped chameleon. */
-    private val panther: Equipped = TestContent.species.species.first { it.id == "panther" }.let {
+    private val panther: SpeciesArt = TestContent.species.species.first { it.id == "panther" }.let {
         val c = requireNotNull(it.colors)
-        Equipped(c.body, c.accent, c.belly, requireNotNull(SpeciesPattern.fromKey(it.pattern)))
+        SpeciesArt(c.body, c.accent, c.belly, requireNotNull(SpeciesPattern.fromKey(it.pattern)))
     }
 
     private fun board(level: Int, grid: Int, blend: Double, channel: Channel, base: String, odd: String, de: Double, oddIndex: Int, timeS: Int) =

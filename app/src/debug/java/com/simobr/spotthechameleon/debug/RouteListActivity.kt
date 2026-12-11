@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.simobr.spotthechameleon.AppPlayScreen
+import com.simobr.spotthechameleon.AppRunOverScreen
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.audio.AudioController
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
@@ -56,6 +57,7 @@ class RouteListActivity : ComponentActivity() {
                     onOnboardingDone = {},
                     onAmbience = audio::setAmbience,
                     playScreen = AppPlayScreen,
+                    runOverScreen = AppRunOverScreen,
                     modifier = Modifier.fillMaxSize().background(ChameleonColors.Surface),
                 ) {
                     composable<RouteListRoute> {

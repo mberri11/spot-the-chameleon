@@ -28,7 +28,7 @@ import com.simobr.spotthechameleon.core.designsystem.component.NavItem
  * The app's one NavHost. Screens not built yet are placeholders (P05 shell). Back follows the
  * "Back:" line under each artboard and L8 (back on a board pauses: Leave dialog).
  * [onAmbience] gets the ambience level of every new screen (sheets keep the one below them).
- * [playScreen] draws 06–12 (the app passes the real one; tests pass a stand-in).
+ * [playScreen] draws 06–12 and [runOverScreen] 13/14 (the app passes the real ones; tests pass stand-ins).
  */
 @Composable
 fun ChameleonNavHost(
@@ -37,6 +37,7 @@ fun ChameleonNavHost(
     onOnboardingDone: () -> Unit,
     onAmbience: (AmbienceLevel) -> Unit,
     playScreen: PlayScreenSlot,
+    runOverScreen: RunOverScreenSlot,
     modifier: Modifier = Modifier,
     extraDestinations: NavGraphBuilder.() -> Unit = {},
 ) {
@@ -47,7 +48,7 @@ fun ChameleonNavHost(
     }
     NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
         extraDestinations()
-        shellGraph(navController, onOnboardingDone, playScreen)
+        shellGraph(navController, onOnboardingDone, playScreen, runOverScreen)
     }
 }
 
@@ -100,7 +101,12 @@ private fun Route.title(): String = stringResource(label())
 @Composable
 private fun link(route: Route, onClick: () -> Unit): Link = Link(route.title(), onClick)
 
-private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone: () -> Unit, playScreen: PlayScreenSlot) {
+private fun NavGraphBuilder.shellGraph(
+    nav: NavHostController,
+    onOnboardingDone: () -> Unit,
+    playScreen: PlayScreenSlot,
+    runOverScreen: RunOverScreenSlot,
+) {
     // 01 · Back: system default (leaves app).
     composable<Route.Onboarding> {
         PlaceholderScreen(
@@ -152,29 +158,20 @@ private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone:
         val play = entry.toRoute<Route.Play>()
         playScreen.Content(
             mode = play.mode,
-            // 13 stats, new best and the crickets payout arrive in P07.
-            onRunOver = { nav.navigate(Route.RunOver(newBest = false)) { popUpTo<Route.Play> { inclusive = true } } },
+            // 13/14 over the board: the board stays below for Second chance.
+            onRunOver = { newBest -> nav.navigate(Route.RunOver(newBest)) },
             onOpenCrickets = { nav.navigate(Route.Crickets(noVideo = false)) },
         )
     }
-    // 13 / 14 · Back: → 05 Home (the interstitial rule arrives in P12).
-    composable<Route.RunOver> { entry ->
-        val over = entry.toRoute<Route.RunOver>()
+    // 13 / 14 · Back: → 05 Home (the interstitial rule arrives in P12). Hunt again: a new run in
+    // place of this one and its board. Second chance: back to the board below.
+    composable<Route.RunOver> {
         BackHandler { nav.backToHome() }
-        val again = { nav.navigate(Route.Play(PlayMode.HUNT)) { popUpTo<Route.RunOver> { inclusive = true } } }
-        PlaceholderScreen(
-            over.title(),
-            listOf(
-                link(Route.Play(PlayMode.HUNT), again),
-                Link(stringResource(R.string.shell_second_chance), again),
-                link(Route.Home) { nav.backToHome() },
-                link(Route.NewSpecies) { nav.navigate(Route.NewSpecies) },
-            ),
+        runOverScreen.Content(
+            onHuntAgain = { nav.navigate(Route.Play(PlayMode.HUNT)) { popUpTo<Route.Play> { inclusive = true } } },
+            onHome = { nav.backToHome() },
+            onSecondChance = { nav.popBackStack<Route.Play>(inclusive = false) },
         )
-    }
-    // 15 · sheet. Back / scrim: same as Later (dismiss).
-    dialog<Route.NewSpecies> {
-        PlaceholderSheet(Route.NewSpecies.title(), emptyList())
     }
     // 16 · Back: → 05.
     composable<Route.HideIntro> {
@@ -219,7 +216,6 @@ private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone:
             Route.HideResult.title(),
             listOf(
                 link(Route.Home) { nav.backToHome() },
-                link(Route.NewSpecies) { nav.navigate(Route.NewSpecies) },
             ),
         )
     }
@@ -272,8 +268,14 @@ private fun NavGraphBuilder.shellGraph(nav: NavHostController, onOnboardingDone:
     }
 }
 
-/** Draws 06–12 for a [PlayMode]; Over → [onRunOver], too few crickets for Squint → [onOpenCrickets]. */
+/** Draws 06–12 for a [PlayMode]; Over → [onRunOver] (14 when newBest), too few crickets for Squint → [onOpenCrickets]. */
 fun interface PlayScreenSlot {
     @Composable
-    fun Content(mode: PlayMode, onRunOver: () -> Unit, onOpenCrickets: () -> Unit)
+    fun Content(mode: PlayMode, onRunOver: (newBest: Boolean) -> Unit, onOpenCrickets: () -> Unit)
+}
+
+/** Draws 13/14 (and sheet 15 over it). Back is the NavHost's. */
+fun interface RunOverScreenSlot {
+    @Composable
+    fun Content(onHuntAgain: () -> Unit, onHome: () -> Unit, onSecondChance: () -> Unit)
 }

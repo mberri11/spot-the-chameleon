@@ -26,5 +26,11 @@
             android:name=".debug.PlayLabActivity"
             android:exported="true"
             android:theme="@style/Theme.Chameleon" />
+        <!-- Debug only: 13 / 14 / 15 with the frames' fixed values; writes nothing.
+             Boolean extras "best" (14) and "species" (sheet 15). The adb commands are in RunOverLabActivity's KDoc. -->
+        <activity
+            android:name=".debug.RunOverLabActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Chameleon" />
     </application>
 </manifest>
