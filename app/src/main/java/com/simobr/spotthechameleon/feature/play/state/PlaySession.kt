@@ -38,7 +38,13 @@ sealed interface PlayMessage {
 
     /** 10: "Not that one. 2 lives left." */
     data class Wrong(val livesLeft: Int) : PlayMessage
+
+    /** 17: "12 found so far" (Today's Hide, from its second board). */
+    data class FoundSoFar(val found: Int) : PlayMessage
 }
+
+/** 17: "14 / 20" in place of the lives (Today's Hide has none). */
+data class BoardCount(val board: Int, val of: Int)
 
 /** A wrong tap on [index]; [serial] counts wrong taps so each one replays the shake. */
 data class WrongTapAt(val index: Int, val serial: Int)
@@ -80,6 +86,8 @@ data class PlayState(
     val wrong: WrongTapAt? = null,
     /** Set while [phase] is [Phase.PAUSED]. */
     val pause: PauseReason? = null,
+    /** Today's Hide: the board count shown instead of [lives]. */
+    val progress: BoardCount? = null,
 )
 
 /**

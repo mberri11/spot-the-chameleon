@@ -67,12 +67,23 @@ fun ShareCard(
         )
         Text(reached, style = type.lead, color = ChameleonColors.LeafTint, textAlign = TextAlign.Center)
         Spacer(Modifier.weight(1f))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing.s12)) {
-            AppIcon()
-            Column {
-                Text(appName, style = type.label, color = ChameleonColors.Card)
-                Text(store, style = type.caption, color = ChameleonColors.LeafTint)
-            }
+        ShareCardFooter(appName, store)
+    }
+}
+
+/** A share card's footer on a dark background: the app icon, the app name, "on Google Play". */
+@Composable
+fun ShareCardFooter(appName: String, store: String, modifier: Modifier = Modifier) {
+    val type = ChameleonTheme.type
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(ChameleonTheme.spacing.s12),
+        modifier = modifier,
+    ) {
+        AppIcon()
+        Column {
+            Text(appName, style = type.label, color = ChameleonColors.Card)
+            Text(store, style = type.caption, color = ChameleonColors.LeafTint)
         }
     }
 }

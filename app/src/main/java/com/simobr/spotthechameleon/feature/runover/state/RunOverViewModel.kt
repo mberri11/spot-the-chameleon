@@ -10,9 +10,9 @@ import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
 import com.simobr.spotthechameleon.core.data.run.RunEnd
 import com.simobr.spotthechameleon.core.data.run.RunOutcome
 import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
-import com.simobr.spotthechameleon.core.domain.content.art
 import com.simobr.spotthechameleon.core.domain.content.artOf
-import com.simobr.spotthechameleon.core.domain.fieldguide.SpeciesUnlocks
+import com.simobr.spotthechameleon.core.domain.fieldguide.NewSpecies
+import com.simobr.spotthechameleon.core.domain.fieldguide.newSpecies
 import com.simobr.spotthechameleon.core.haptics.Haptics
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -28,16 +28,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-/** What sheet 15 shows for one found species. [byHides] = a Today's Hide species (else Hunt level). */
-data class NewSpeciesUi(
-    val id: String,
-    val name: String,
-    val latin: String,
-    val art: SpeciesArt,
-    val byHides: Boolean,
-    val at: Int,
-)
 
 /**
  * 13 / 14. [eye] and [bestEye] are ΔE×100 ("your eye"); [bestLevel] 0 = no best yet. The best line
@@ -56,7 +46,7 @@ data class RunOverUiState(
     val secondChance: Boolean,
     val equipped: SpeciesArt,
     /** Sheet 15, once 13/14 has animated in; the next found species waits until this one closes. */
-    val sheet: NewSpeciesUi? = null,
+    val sheet: NewSpecies? = null,
 )
 
 /** A second chance paid out: back to the board. */
@@ -79,7 +69,7 @@ class RunOverViewModel @Inject constructor(
     private val outcome: RunOutcome? = runEnd.outcome.value
     private val species = content.species
     private val queue = ArrayDeque(outcome?.newSpecies.orEmpty())
-    private val sheet = MutableStateFlow<NewSpeciesUi?>(null)
+    private val sheet = MutableStateFlow<NewSpecies?>(null)
     private var entered = false
     private var introDone = false
     private var cricketsPlayed = false
@@ -151,15 +141,12 @@ class RunOverViewModel @Inject constructor(
     private fun showNext() {
         if (!introDone || sheet.value != null) return
         val id = queue.removeFirstOrNull() ?: return
-        val entry = species.species.firstOrNull { it.id == id } ?: return showNext()
-        val art = entry.art() ?: return showNext()
-        sheet.update {
-            NewSpeciesUi(id, entry.name.orEmpty(), entry.latin.orEmpty(), art, entry.unlock.by == SpeciesUnlocks.BY_HIDE, entry.unlock.at)
-        }
+        val next = species.newSpecies(id) ?: return showNext()
+        sheet.update { next }
         RunOverFeedback.sheet(audio, haptics)
     }
 
-    private fun toUi(o: RunOutcome, equipped: SpeciesArt, open: NewSpeciesUi?) = RunOverUiState(
+    private fun toUi(o: RunOutcome, equipped: SpeciesArt, open: NewSpecies?) = RunOverUiState(
         newBest = o.improved.any,
         levelReached = o.result.levelReached,
         levelsCleared = o.result.levelsCleared,

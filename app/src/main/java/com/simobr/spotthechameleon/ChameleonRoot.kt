@@ -9,12 +9,16 @@ import com.simobr.spotthechameleon.core.audio.AmbienceLevel
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.navigation.ChameleonNavHost
+import com.simobr.spotthechameleon.navigation.HideScreensSlot
 import com.simobr.spotthechameleon.navigation.PlayScreenSlot
 import com.simobr.spotthechameleon.navigation.RunOverScreenSlot
 import com.simobr.spotthechameleon.navigation.Route
 import com.simobr.spotthechameleon.navigation.nameRes
 import com.simobr.spotthechameleon.feature.play.ui.PlayRoute
 import com.simobr.spotthechameleon.feature.runover.ui.RunOverRoute
+import com.simobr.spotthechameleon.feature.hide.ui.HideIntroRoute
+import com.simobr.spotthechameleon.feature.hide.ui.HideResultRoute
+import com.simobr.spotthechameleon.feature.play.ui.HidePlayRoute
 
 /** App root: the theme, the app background edge to edge, the NavHost. */
 @Composable
@@ -32,6 +36,7 @@ fun ChameleonRoot(
             onAmbience = onAmbience,
             playScreen = AppPlayScreen,
             runOverScreen = AppRunOverScreen,
+            hideScreens = AppHideScreens,
             modifier = modifier.fillMaxSize().background(ChameleonColors.Surface),
         )
     }
@@ -45,4 +50,18 @@ val AppPlayScreen = PlayScreenSlot { mode, onRunOver, onOpenCrickets ->
 /** The real 13/14 (sheet 15 inside). */
 val AppRunOverScreen = RunOverScreenSlot { onHuntAgain, onHome, onSecondChance ->
     RunOverRoute(onHuntAgain = onHuntAgain, onHome = onHome, onSecondChance = onSecondChance)
+}
+
+/** The real 16, 17 and 18 (sheet 15 inside 18). */
+val AppHideScreens = object : HideScreensSlot {
+    @Composable
+    override fun Intro(onBack: () -> Unit, onPlay: () -> Unit, onResult: () -> Unit) =
+        HideIntroRoute(onBack = onBack, onPlay = onPlay, onResult = onResult)
+
+    @Composable
+    override fun Board(onResult: () -> Unit, onOpenCrickets: () -> Unit) =
+        HidePlayRoute(onResult = onResult, onOpenCrickets = onOpenCrickets)
+
+    @Composable
+    override fun Result(onHome: () -> Unit) = HideResultRoute(onHome = onHome)
 }

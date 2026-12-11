@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -47,19 +46,16 @@ import com.simobr.spotthechameleon.core.designsystem.component.ButtonStyle
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonArt
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonButton
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonIconButton
-import com.simobr.spotthechameleon.core.designsystem.component.ChameleonSheet
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonTextButton
 import com.simobr.spotthechameleon.core.designsystem.component.Confetti
 import com.simobr.spotthechameleon.core.designsystem.component.NewBestBadge
-import com.simobr.spotthechameleon.core.designsystem.component.NewSpeciesSheetBody
+import com.simobr.spotthechameleon.core.designsystem.component.FoundSpeciesSheet
 import com.simobr.spotthechameleon.core.designsystem.component.StatCard
 import com.simobr.spotthechameleon.core.designsystem.component.chameleonPattern
 import com.simobr.spotthechameleon.core.designsystem.component.palette
-import com.simobr.spotthechameleon.core.designsystem.component.speciesTint
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonMotion
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
-import com.simobr.spotthechameleon.feature.runover.state.NewSpeciesUi
 import com.simobr.spotthechameleon.feature.runover.state.RunOverUiState
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -151,7 +147,7 @@ fun RunOverScreen(state: RunOverUiState, actions: RunOverActions, modifier: Modi
         }
     }
     // A fresh sheet (and sheet state) per species, so a queued one rises after the last slid away.
-    state.sheet?.let { key(it.id) { SpeciesSheet(it, actions) } }
+    state.sheet?.let { key(it.id) { FoundSpeciesSheet(it, actions.onSheetLater, actions.onSheetEquip) } }
 }
 
 @Composable
@@ -267,34 +263,6 @@ private fun Buttons(state: RunOverUiState, actions: RunOverActions) {
             R.drawable.ic_replay,
         )
         ChameleonTextButton(stringResource(R.string.run_over_home), actions.onHome, wide)
-    }
-}
-
-/** 15 over 13/14: chime + double tick come from the ViewModel; the chameleon drops in 250 ms. */
-@Composable
-private fun SpeciesSheet(species: NewSpeciesUi, actions: RunOverActions) {
-    val motion = ChameleonTheme.motion
-    val drop = remember(species.id) { Animatable(0f) }
-    LaunchedEffect(species.id) { drop.animateTo(1f, tween(motion.speciesDrop, easing = ChameleonMotion.overshoot)) }
-    ChameleonSheet(onDismiss = actions.onSheetLater) { hide ->
-        NewSpeciesSheetBody(
-            art = species.art,
-            tint = speciesTint(species.id),
-            overline = stringResource(R.string.species_new_overline),
-            name = species.name,
-            latin = species.latin,
-            body = if (species.byHides) {
-                pluralStringResource(R.plurals.species_found_hides, species.at, species.at)
-            } else {
-                stringResource(R.string.species_found_level, species.at)
-            },
-            later = stringResource(R.string.species_later),
-            equip = stringResource(R.string.species_equip),
-            // Slide down first, then leave (not a cut).
-            onLater = { hide(actions.onSheetLater) },
-            onEquip = { hide(actions.onSheetEquip) },
-            drop = { drop.value },
-        )
     }
 }
 

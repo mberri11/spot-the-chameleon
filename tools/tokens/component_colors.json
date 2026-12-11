@@ -84,6 +84,18 @@
       "hex": "#ECEFDF",
       "use": "19 slot not found yet; 15 fallback for a species with no tint",
       "source": "Source Field Guide slots: tint: id ? SP[id].tint : '#ECEFDF'"
+    },
+    {
+      "name": "streak dot missed",
+      "hex": "#C4CCBF",
+      "use": "16 streak row: a day outside the streak",
+      "source": "Source streak7: ['#C4CCBF', '#1F7A4D', … '#FFC83D'] (16)"
+    },
+    {
+      "name": "result missed",
+      "hex": "#D5DACB",
+      "use": "18 / Hide share card: a board not found",
+      "source": "Source dailyGrid: [15, 18, 20].includes(i + 1) ? '#D5DACB' : '#1F7A4D' (18)"
     }
   ]
 }

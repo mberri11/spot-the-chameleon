@@ -3,6 +3,13 @@ package com.simobr.spotthechameleon.navigation
 import android.app.Application
 import androidx.activity.compose.BackHandler
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.simobr.spotthechameleon.core.designsystem.component.LeaveDialog
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -51,11 +58,37 @@ class BackTableTest {
         secondChance = onSecondChance
     }
 
+    /** Stands in for 16–18 (the real screens need Hilt; HideBookTest / HideSessionTest cover the rules). */
+    private val hideStub = object : HideScreensSlot {
+        @Composable
+        override fun Intro(onBack: () -> Unit, onPlay: () -> Unit, onResult: () -> Unit) = Unit
+
+        @Composable
+        override fun Board(onResult: () -> Unit, onOpenCrickets: () -> Unit) {
+            // As the real 17: Back pauses (Leave dialog); Leave → 18.
+            var paused by remember { mutableStateOf(false) }
+            BackHandler(enabled = !paused) { paused = true }
+            if (paused) {
+                LeaveDialog(
+                    title = stringResource(com.simobr.spotthechameleon.R.string.leave_hide_title),
+                    body = stringResource(com.simobr.spotthechameleon.R.string.leave_hide_body),
+                    keep = stringResource(com.simobr.spotthechameleon.R.string.leave_keep),
+                    leave = stringResource(com.simobr.spotthechameleon.R.string.leave_leave),
+                    onKeep = { paused = false },
+                    onLeave = onResult,
+                )
+            }
+        }
+
+        @Composable
+        override fun Result(onHome: () -> Unit) = Unit
+    }
+
     private fun host(start: Route = Route.Home) {
         compose.setContent {
             ChameleonTheme {
                 nav = rememberNavController()
-                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it }, playScreen = playStub, runOverScreen = runOverStub)
+                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it }, playScreen = playStub, runOverScreen = runOverStub, hideScreens = hideStub)
             }
         }
         compose.waitForIdle()

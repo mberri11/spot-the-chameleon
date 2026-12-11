@@ -59,6 +59,11 @@ object ChameleonRadii {
     val sheetHandle: Dp = 2.dp
     /** 14: confetti piece rx 2 (source svg). */
     val confetti: Dp = 2.dp
+    /** 18: result squares, border-radius 6px. */
+    val resultSquare: Dp = 6.dp
+    /** Store 4 (Hide share card): panel radius 24, squares radius 5. */
+    val hideCardPanel: Dp = 24.dp
+    val hideCardSquare: Dp = 5.dp
 }
 
 /**
@@ -159,6 +164,10 @@ data class ChameleonMotion(val reduced: Boolean = false) {
     val confettiFall: Int get() = d(1600)
     /** 15: chameleon drops onto the branch, 250 ms overshoot. */
     val speciesDrop: Int get() = d(250)
+
+    // Today's Hide (caption 18)
+    /** 18: squares fill left to right, 30 ms stagger; each fill takes [short]. */
+    val resultSquareStagger: Int get() = d(30)
 
     private fun d(ms: Int) = if (reduced) 0 else ms
 
@@ -349,6 +358,36 @@ object ChameleonSizes {
 
     /** Squint button icon (specs 06, 12: 24 dp). */
     val squintIcon: Dp = 24.dp
+
+    // Today's Hide (specs 16, 17, 18)
+    /** 17: "14 / 20" box [244,50 108×20] in place of the lives; the text ends 11 dp inside it. */
+    val playProgressBox: Dp = 108.dp
+    val playProgressEnd: Dp = 11.dp
+    /** 16: rule rows: 40 dp Leaf-tint circle, 22 dp icon, 14 dp to the text. */
+    val hideRuleBadge: Dp = 40.dp
+    val hideRuleIcon: Dp = 22.dp
+    val hideRuleGap: Dp = 14.dp
+    /** 16: streak row: label, 10 dp, seven 14 dp dots 4 dp apart. */
+    val streakGap: Dp = 10.dp
+    val streakDot: Dp = 14.dp
+    val streakDotGap: Dp = 4.dp
+    /** 18: 20 result squares in 10 columns, 6 dp apart, 20 dp below "chameleons found". */
+    val resultSquaresTop: Dp = 20.dp
+    val resultSquareGap: Dp = 6.dp
+    /** 18: "Missed boards …" 10 dp under the squares; "Next hide in …" 12 dp above the buttons. */
+    val missedTop: Dp = 10.dp
+    val nextHideBottom: Dp = 12.dp
+    /** 18: score block 8 dp under the top bar, 4 dp between the score and its label. */
+    val scoreTop: Dp = 8.dp
+    /** 18 score line "17 / 20": the "/ 20" span stretches the 70 dp line to 83 dp (spec 18 [121,96 117x83]). */
+    val scoreLine: Dp = 83.dp
+    val scoreGap: Dp = 4.dp
+    /** Store 4 (Hide share card): padding 40 24, gap 24; panel padding 24 × 20, gap 14; squares 5 dp apart. */
+    val hideCardGap: Dp = 24.dp
+    val hideCardPanelPaddingV: Dp = 24.dp
+    val hideCardPanelPaddingH: Dp = 20.dp
+    val hideCardPanelGap: Dp = 14.dp
+    val hideCardSquareGap: Dp = 5.dp
 }
 
 /**

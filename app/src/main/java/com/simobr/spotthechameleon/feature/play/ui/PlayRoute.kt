@@ -46,19 +46,7 @@ fun PlayRoute(
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { viewModel.onPause() }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onResume() }
 
-    // The level timer runs on frame time (monotonic), only while playing; a new board, a pause or
-    // a stop restarts the loop, so the first frame after it only sets the baseline.
-    val playing = state.play.phase == Phase.PLAYING
-    LaunchedEffect(playing, state.play.boardKey) {
-        if (!playing) return@LaunchedEffect
-        var last = NO_FRAME
-        while (true) {
-            withFrameNanos { now ->
-                if (last != NO_FRAME) viewModel.onFrame(now - last)
-                last = now
-            }
-        }
-    }
+    BoardFrameClock(state.play.phase == Phase.PLAYING, state.play.boardKey, viewModel::onFrame)
 
     LaunchedEffect(viewModel) {
         viewModel.exits.collect { exit ->
@@ -81,6 +69,25 @@ fun PlayRoute(
     }
     PlayScreen(state, modeName, { remaining.value }, actions, modifier, drawOverBoard)
     overlay(state)
+}
+
+/**
+ * The board timer runs on frame time (monotonic), only while [playing]; a new board, a pause or a
+ * stop restarts the loop, so the first frame after it only sets the baseline.
+ */
+@Composable
+internal fun BoardFrameClock(playing: Boolean, boardKey: Int, onFrame: (Long) -> Unit) {
+    val frame by rememberUpdatedState(onFrame)
+    LaunchedEffect(playing, boardKey) {
+        if (!playing) return@LaunchedEffect
+        var last = NO_FRAME
+        while (true) {
+            withFrameNanos { now ->
+                if (last != NO_FRAME) frame(now - last)
+                last = now
+            }
+        }
+    }
 }
 
 private const val NO_FRAME = -1L

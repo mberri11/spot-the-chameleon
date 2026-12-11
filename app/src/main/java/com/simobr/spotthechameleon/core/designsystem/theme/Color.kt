@@ -72,6 +72,10 @@ object ChameleonColors {
     val SpeciesTintBrookesiaMicra = Color(0xFFF1E6D6)
     /** species tint unfound: 19 slot not found yet; 15 fallback for a species with no tint */
     val SpeciesTintUnfound = Color(0xFFECEFDF)
+    /** streak dot missed: 16 streak row: a day outside the streak */
+    val StreakDotMissed = Color(0xFFC4CCBF)
+    /** result missed: 18 / Hide share card: a board not found */
+    val ResultMissed = Color(0xFFD5DACB)
 
     /** Palette by its design/tokens.json name, for the token test. */
     val palette: Map<String, Color> = linkedMapOf(
