@@ -86,4 +86,45 @@
     <string name="species_found_level">Found for reaching level %1$d. Equip it and it pops out of every tile you find.</string>
     <string name="species_later">Later</string>
     <string name="species_equip">Equip</string>
+    <!-- 16 Today's Hide – intro (spec 16) -->
+    <string name="hide_title">Today’s Hide</string>
+    <!-- Back arrow (no visible copy) -->
+    <string name="hide_back">Back</string>
+    <!-- "DAY 41 · SUNDAY 29 NOVEMBER": the date is the local date in the device language, upper-cased -->
+    <string name="hide_card_overline">DAY %1$d · %2$s</string>
+    <string name="hide_card_date_pattern">EEEE d MMMM</string>
+    <string name="hide_rule_boards_count">%1$d</string>
+    <string name="hide_rule_boards">boards, from easy to near-invisible</string>
+    <string name="hide_start">START TODAY’S HIDE</string>
+    <!-- 17 Today's Hide – board (spec 17) -->
+    <string name="mode_hide">Today’s Hide</string>
+    <string name="hide_board_count">%1$d / %2$d</string>
+    <!-- ✕ on 17 (no visible copy) -->
+    <string name="hide_close">Leave Today’s Hide</string>
+    <!-- 18 Today's Hide – result (spec 18) -->
+    <string name="hide_result_title">Day %1$d</string>
+    <!-- ✕ on 18 (no visible copy) -->
+    <string name="hide_result_close">Close</string>
+    <string name="hide_score">%1$d</string>
+    <string name="hide_score_of">\u0020/ %1$d</string>
+    <string name="hide_found_label">chameleons found</string>
+    <!-- "Missed boards 15, 18 and 20" (one missed board: not in the design) -->
+    <string name="hide_missed_one">Missed board %1$d</string>
+    <string name="hide_missed_many">Missed boards %1$s and %2$d</string>
+    <string name="hide_missed_separator">,\u0020</string>
+    <string name="hide_streak_label">streak</string>
+    <string name="hide_crickets_value">+%1$d</string>
+    <string name="hide_crickets_label">crickets</string>
+    <string name="hide_next">Next hide in %1$d h %2$d min</string>
+    <!-- 18 when its hide is from an earlier day (24 widget copy) -->
+    <string name="hide_ready">Today’s Hide is ready</string>
+    <string name="hide_share">Share result</string>
+    <string name="hide_done">Done</string>
+    <!-- Share text (caption 18): "Spot the Chameleon · Day 41 · 17/20" + 20 squares + Play link. Emoji only here, never in UI -->
+    <string name="hide_share_text">Spot the Chameleon · Day %1$d · %2$d/%3$d\n%4$s\nhttps://play.google.com/store/apps/details?id=com.simobr.spotthechameleon</string>
+    <string name="hide_share_found">🟩</string>
+    <string name="hide_share_missed">⬜</string>
+    <!-- Hide share card (no design frame; Store 4 layout) -->
+    <string name="hide_card_share_title">A new hide every day.</string>
+    <string name="hide_card_share_overline">TODAY’S HIDE · DAY %1$d</string>
 </resources>

@@ -19,4 +19,47 @@
         <item quantity="one">Found for finishing %1$d Today’s Hide. Equip it and it pops out of every tile you find.</item>
         <item quantity="other">Found for finishing %1$d Today’s Hides. Equip it and it pops out of every tile you find.</item>
     </plurals>
+    <!-- 16 card headline, rules -->
+    <plurals name="hide_card_title">
+        <item quantity="one">Same %1$d board for everyone today.</item>
+        <item quantity="other">Same %1$d boards for everyone today.</item>
+    </plurals>
+    <plurals name="hide_rule_time">
+        <item quantity="one">%1$d second each, one tap per board</item>
+        <item quantity="other">%1$d seconds each, one tap per board</item>
+    </plurals>
+    <plurals name="hide_rule_reward">
+        <item quantity="one">+%1$d cricket for finishing, one try a day</item>
+        <item quantity="other">+%1$d crickets for finishing, one try a day</item>
+    </plurals>
+    <!-- 16 "Streak: 5 days" -->
+    <plurals name="hide_streak">
+        <item quantity="one">Streak: %1$d day</item>
+        <item quantity="other">Streak: %1$d days</item>
+    </plurals>
+    <!-- 16 streak dots (accessibility; no visible copy) -->
+    <plurals name="hide_streak_dots">
+        <item quantity="one">%1$d of the last 7 days played</item>
+        <item quantity="other">%1$d of the last 7 days played</item>
+    </plurals>
+    <!-- 17 "12 found so far" -->
+    <plurals name="hide_found_so_far">
+        <item quantity="one">%1$d found so far</item>
+        <item quantity="other">%1$d found so far</item>
+    </plurals>
+    <!-- 18 streak stat "6 days" -->
+    <plurals name="hide_streak_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <!-- 18 squares (accessibility; no visible copy) -->
+    <plurals name="hide_squares">
+        <item quantity="one">%1$d of %2$d boards found</item>
+        <item quantity="other">%1$d of %2$d boards found</item>
+    </plurals>
+    <!-- Hide share card "Streak 6 days" (Store 4) -->
+    <plurals name="hide_card_streak">
+        <item quantity="one">Streak %1$d day</item>
+        <item quantity="other">Streak %1$d days</item>
+    </plurals>
 </resources>

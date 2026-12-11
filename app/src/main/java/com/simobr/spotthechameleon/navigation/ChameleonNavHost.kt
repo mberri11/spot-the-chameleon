@@ -3,10 +3,6 @@ package com.simobr.spotthechameleon.navigation
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
@@ -28,7 +24,8 @@ import com.simobr.spotthechameleon.core.designsystem.component.NavItem
  * The app's one NavHost. Screens not built yet are placeholders (P05 shell). Back follows the
  * "Back:" line under each artboard and L8 (back on a board pauses: Leave dialog).
  * [onAmbience] gets the ambience level of every new screen (sheets keep the one below them).
- * [playScreen] draws 06–12 and [runOverScreen] 13/14 (the app passes the real ones; tests pass stand-ins).
+ * [playScreen] draws 06–12, [runOverScreen] 13/14 and [hideScreens] 16–18 (the app passes the real
+ * ones; tests pass stand-ins).
  */
 @Composable
 fun ChameleonNavHost(
@@ -38,6 +35,7 @@ fun ChameleonNavHost(
     onAmbience: (AmbienceLevel) -> Unit,
     playScreen: PlayScreenSlot,
     runOverScreen: RunOverScreenSlot,
+    hideScreens: HideScreensSlot,
     modifier: Modifier = Modifier,
     extraDestinations: NavGraphBuilder.() -> Unit = {},
 ) {
@@ -48,7 +46,7 @@ fun ChameleonNavHost(
     }
     NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
         extraDestinations()
-        shellGraph(navController, onOnboardingDone, playScreen, runOverScreen)
+        shellGraph(navController, onOnboardingDone, playScreen, runOverScreen, hideScreens)
     }
 }
 
@@ -106,6 +104,7 @@ private fun NavGraphBuilder.shellGraph(
     onOnboardingDone: () -> Unit,
     playScreen: PlayScreenSlot,
     runOverScreen: RunOverScreenSlot,
+    hideScreens: HideScreensSlot,
 ) {
     // 01 · Back: system default (leaves app).
     composable<Route.Onboarding> {
@@ -173,51 +172,26 @@ private fun NavGraphBuilder.shellGraph(
             onSecondChance = { nav.popBackStack<Route.Play>(inclusive = false) },
         )
     }
-    // 16 · Back: → 05.
+    // 16 · Back: → 05. Start → 17 in place of 16. Played today (or a hide still open) → 18 in place of 16.
     composable<Route.HideIntro> {
-        PlaceholderScreen(
-            Route.HideIntro.title(),
-            listOf(
-                link(Route.HidePlay) { nav.navigate(Route.HidePlay) { popUpTo<Route.HideIntro> { inclusive = true } } },
-                link(Route.HideResult) { nav.navigate(Route.HideResult) { popUpTo<Route.HideIntro> { inclusive = true } } },
-            ),
+        BackHandler { nav.backToHome() }
+        hideScreens.Intro(
+            onBack = { nav.backToHome() },
+            onPlay = { nav.navigate(Route.HidePlay) { popUpTo<Route.HideIntro> { inclusive = true } } },
+            onResult = { nav.navigate(Route.HideResult) { popUpTo<Route.HideIntro> { inclusive = true } } },
         )
     }
-    // 17 · Back / ✕: pause → Leave Today's Hide? (Keep → board, Leave → 18).
+    // 17 · Back / ✕: pause → Leave Today's Hide? (Keep → board, Leave → 18). The screen owns Back.
     composable<Route.HidePlay> {
-        var paused by rememberSaveable { mutableStateOf(false) }
-        val toResult = { nav.navigate(Route.HideResult) { popUpTo<Route.HidePlay> { inclusive = true } } }
-        BackHandler(enabled = !paused) { paused = true }
-        PlaceholderScreen(
-            Route.HidePlay.title(),
-            listOf(
-                link(Route.HideResult) { toResult() },
-                link(Route.Crickets(noVideo = false)) { nav.navigate(Route.Crickets(noVideo = false)) },
-            ),
+        hideScreens.Board(
+            onResult = { nav.navigate(Route.HideResult) { popUpTo<Route.HidePlay> { inclusive = true } } },
+            onOpenCrickets = { nav.navigate(Route.Crickets(noVideo = false)) },
         )
-        if (paused) {
-            LeaveDialog(
-                title = stringResource(R.string.leave_hide_title),
-                body = stringResource(R.string.leave_hide_body),
-                keep = stringResource(R.string.leave_keep),
-                leave = stringResource(R.string.leave_leave),
-                onKeep = { paused = false },
-                onLeave = {
-                    paused = false
-                    toResult()
-                },
-            )
-        }
     }
     // 18 · Back / ✕ / Done: → 05 (no interstitial after Today's Hide).
     composable<Route.HideResult> {
         BackHandler { nav.backToHome() }
-        PlaceholderScreen(
-            Route.HideResult.title(),
-            listOf(
-                link(Route.Home) { nav.backToHome() },
-            ),
-        )
+        hideScreens.Result(onHome = { nav.backToHome() })
     }
     // 19 · tab. Back: → 05 Hunt tab (Home is under every tab: navigateToTab).
     composable<Route.FieldGuide> {
@@ -272,6 +246,18 @@ private fun NavGraphBuilder.shellGraph(
 fun interface PlayScreenSlot {
     @Composable
     fun Content(mode: PlayMode, onRunOver: (newBest: Boolean) -> Unit, onOpenCrickets: () -> Unit)
+}
+
+/** Draws 16, 17 and 18 (sheet 15 over 18). Back on 16 and 18 is the NavHost's; 17 owns Back (pause). */
+interface HideScreensSlot {
+    @Composable
+    fun Intro(onBack: () -> Unit, onPlay: () -> Unit, onResult: () -> Unit)
+
+    @Composable
+    fun Board(onResult: () -> Unit, onOpenCrickets: () -> Unit)
+
+    @Composable
+    fun Result(onHome: () -> Unit)
 }
 
 /** Draws 13/14 (and sheet 15 over it). Back is the NavHost's. */
