@@ -76,6 +76,8 @@ object ChameleonColors {
     val StreakDotMissed = Color(0xFFC4CCBF)
     /** result missed: 18 / Hide share card: a board not found */
     val ResultMissed = Color(0xFFD5DACB)
+    /** no video card: 21 in its 25 state: the "No videos right now" card */
+    val NoVideoCard = Color(0xFFF0F2E8)
 
     /** Palette by its design/tokens.json name, for the token test. */
     val palette: Map<String, Color> = linkedMapOf(

@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -239,7 +240,7 @@ private fun BestLine(state: RunOverUiState) {
     val speed = state.speed
     if (speed != null) {
         // L11: best = speedBest; hidden before the first Speed run.
-        if (speed.best > 0) BestText(stringResource(if (state.newBest) R.string.run_over_speed_previous_best else R.string.run_over_speed_best, speed.best))
+        if (speed.best > 0) BestText(pluralStringResource(if (state.newBest) R.plurals.run_over_speed_previous_best else R.plurals.run_over_speed_best, speed.best, speed.best))
         return
     }
     val eye = state.bestEye ?: return

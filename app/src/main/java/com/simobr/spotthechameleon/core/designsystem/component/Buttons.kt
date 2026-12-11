@@ -49,7 +49,13 @@ enum class ButtonStyle {
 
     /** Leaf fill, ink text, no border ("Squint on · half hidden", spec 12). */
     Active,
+
+    /** Ink fill, white text ("Watch · 3 of 5 left today", spec 21). */
+    Dark,
 }
+
+/** Regular: 56 dp, label 600 16/20. Compact: 48 dp, 600 15/20 (the buttons inside cards, specs 21, 25). */
+enum class ButtonSize { Regular, Compact }
 
 private class ButtonColors(val fill: Color, val pressedFill: Color, val content: Color, val border: Color?, val thinBorder: Boolean = false)
 
@@ -63,6 +69,7 @@ private fun colorsFor(style: ButtonStyle, enabled: Boolean): ButtonColors = with
         style == ButtonStyle.Outline -> ButtonColors(Color.Transparent, Color.Transparent, Jungle, Jungle)
         style == ButtonStyle.Neutral -> ButtonColors(Card, Card, Ink, Outline, thinBorder = true)
         style == ButtonStyle.Active -> ButtonColors(Leaf, Leaf, Ink, null)
+        style == ButtonStyle.Dark -> ButtonColors(Ink, Ink, Card, null)
         else -> ButtonColors(LeafTint, LeafTint, Ink, null)
     }
 }
@@ -83,20 +90,24 @@ fun ChameleonButton(
     forcePressed: Boolean = false,
     forceFocused: Boolean = false,
     iconSize: Dp = ChameleonTheme.sizes.buttonIcon,
+    size: ButtonSize = ButtonSize.Regular,
+    inert: Boolean = false,
 ) {
-    val colors = colorsFor(style, enabled)
+    // [inert]: drawn in its style but not clickable ("Equipped", spec 20: tonal, disabled).
+    val colors = colorsFor(style, enabled || inert)
+    val compact = size == ButtonSize.Compact
     PillButton(
         text = text,
-        textStyle = ChameleonTheme.type.buttonLabel,
+        textStyle = if (compact) ChameleonTheme.type.textButton else ChameleonTheme.type.buttonLabel,
         onClick = onClick,
         modifier = modifier,
         colors = colors,
-        minHeight = ChameleonTheme.sizes.buttonMinHeight,
+        minHeight = if (compact) ChameleonTheme.sizes.sheetCardButtonHeight else ChameleonTheme.sizes.buttonMinHeight,
         icon = icon,
         iconSize = iconSize,
         iconFilled = false,
         shadowY = ChameleonTheme.elevation.flat,
-        enabled = enabled,
+        enabled = enabled && !inert,
         forcePressed = forcePressed,
         forceFocused = forceFocused,
     )

@@ -62,4 +62,52 @@
         <item quantity="one">Streak %1$d day</item>
         <item quantity="other">Streak %1$d days</item>
     </plurals>
+    <!-- 19 Today's Hide cells: "3 hides", "1 more hide" (design source dailySlots) -->
+    <plurals name="guide_hides">
+        <item quantity="one">%1$d hide</item>
+        <item quantity="other">%1$d hides</item>
+    </plurals>
+    <plurals name="guide_more_hides">
+        <item quantity="one">%1$d more hide</item>
+        <item quantity="other">%1$d more hides</item>
+    </plurals>
+    <!-- 20 "Found" fact for a Today's Hide species (no frame: the Hunt one is "Reached level 6") -->
+    <plurals name="species_found_after_hides">
+        <item quantity="one">Finished %1$d Today’s Hide</item>
+        <item quantity="other">Finished %1$d Today’s Hides</item>
+    </plurals>
+    <!-- 21 under the balance: "crickets" -->
+    <plurals name="crickets_balance_label">
+        <item quantity="one">cricket</item>
+        <item quantity="other">crickets</item>
+    </plurals>
+    <!-- P09: counts that lint wants as plurals (the design copy is the "other" form) -->
+    <plurals name="run_over_speed_best">
+        <item quantity="one">Your best: %1$d found</item>
+        <item quantity="other">Your best: %1$d found</item>
+    </plurals>
+    <plurals name="run_over_speed_previous_best">
+        <item quantity="one">Previous best: %1$d found</item>
+        <item quantity="other">Previous best: %1$d found</item>
+    </plurals>
+    <plurals name="guide_counter">
+        <item quantity="one">%1$d / %2$d found</item>
+        <item quantity="other">%1$d / %2$d found</item>
+    </plurals>
+    <plurals name="crickets_watch_left">
+        <item quantity="one">Watch · %1$d of %2$d left today</item>
+        <item quantity="other">Watch · %1$d of %2$d left today</item>
+    </plurals>
+    <plurals name="crickets_cap_line">
+        <item quantity="one">You’ve watched %1$d today. More tomorrow.</item>
+        <item quantity="other">You’ve watched %1$d today. More tomorrow.</item>
+    </plurals>
+    <plurals name="crickets_earn_levels">
+        <item quantity="one">Every %1$d level cleared in a run</item>
+        <item quantity="other">Every %1$d levels cleared in a run</item>
+    </plurals>
+    <plurals name="locked_progress">
+        <item quantity="one">%1$d of %2$d cricket</item>
+        <item quantity="other">%1$d of %2$d crickets</item>
+    </plurals>
 </resources>

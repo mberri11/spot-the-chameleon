@@ -56,7 +56,7 @@ object Crickets {
     const val REWARDED_REWARD = 10
 
     /** floor(cleared ÷ 2): +1 for every 2 levels cleared in a Hunt run. */
-    private const val LEVELS_PER_CRICKET = 2
+    const val LEVELS_PER_CRICKET = 2
 
     /** L11: floor(found ÷ 2) for a Speed run. */
     private const val SPEED_FOUND_PER_CRICKET = 2

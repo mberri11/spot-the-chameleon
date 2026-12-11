@@ -1,5 +1,6 @@
 package com.simobr.spotthechameleon.core.data.progress
 
+import com.simobr.spotthechameleon.core.domain.ads.AdState
 import com.simobr.spotthechameleon.core.data.store.LocalDateIsoSerializer
 import kotlinx.serialization.Serializable
 import java.time.LocalDate
@@ -50,3 +51,12 @@ data class Progress(
         const val FILE = "progress.json"
     }
 }
+
+/** What the ad rules need from saved progress (L10 fields). */
+fun Progress.adState(): AdState = AdState(
+    sessions = sessions,
+    runsSinceInterstitial = runsSinceInterstitial,
+    lastFullScreenAdAtMs = lastFullScreenAdAt,
+    rewardedToday = rewardedToday,
+    rewardedDate = rewardedDate,
+)

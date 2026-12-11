@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonAlpha
@@ -106,6 +107,42 @@ fun speciesTint(id: String): Color = when (id) {
 }
 
 /**
+ * A drawn species on its branch, the source's viewBox −4 26 250 96 (15, 20): [modifier] sets the
+ * width, the height follows. [drop] 0..1 (draw phase) lowers the chameleon onto the branch, which
+ * does not move (15: 250 ms overshoot).
+ */
+@Composable
+fun SpeciesOnBranch(art: SpeciesArt, modifier: Modifier = Modifier, drop: () -> Float = { 1f }, contentDescription: String? = null) {
+    val dropBy = ChameleonTheme.sizes.runOverSlide
+    Box(
+        modifier
+            .aspectRatio(ChameleonTileGeometry.sheetArtAspect)
+            .semantics { if (contentDescription != null) this.contentDescription = contentDescription },
+    ) {
+        Box(
+            Modifier
+                .layout { measurable, constraints ->
+                    val w = (constraints.maxWidth * ChameleonTileGeometry.sheetSpeciesWidth).roundToInt()
+                    val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w, minHeight = 0))
+                    layout(constraints.maxWidth, constraints.maxHeight) {
+                        placeable.place((constraints.maxWidth * ChameleonTileGeometry.sheetSpeciesX).roundToInt(), 0)
+                    }
+                }
+                .branchBehind(),
+        ) {
+            ChameleonArt(
+                palette = art.palette(),
+                pattern = art.chameleonPattern(),
+                contentDescription = null,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .graphicsLayer { translationY = -dropBy.toPx() * (1f - drop()) },
+            )
+        }
+    }
+}
+
+/**
  * 15 body (below the handle): the tinted art panel, overline, name, latin, the unlock line, then
  * Later (outline) and Equip (primary). [drop] 0..1 (draw phase) lowers the chameleon onto the
  * branch, which does not move.
@@ -143,30 +180,7 @@ fun NewSpeciesSheetBody(
                 .background(tint, RoundedCornerShape(ChameleonTheme.radii.sheetArt))
                 .padding(vertical = sizes.sheetArtPadding),
         ) {
-            Box(Modifier.width(sizes.sheetArtWidth).aspectRatio(ChameleonTileGeometry.sheetArtAspect)) {
-                val dropBy = sizes.runOverSlide
-                // The branch stays put; only the chameleon drops onto it (250 ms overshoot).
-                Box(
-                    Modifier
-                        .layout { measurable, constraints ->
-                            val w = (constraints.maxWidth * ChameleonTileGeometry.sheetSpeciesWidth).roundToInt()
-                            val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w, minHeight = 0))
-                            layout(constraints.maxWidth, constraints.maxHeight) {
-                                placeable.place((constraints.maxWidth * ChameleonTileGeometry.sheetSpeciesX).roundToInt(), 0)
-                            }
-                        }
-                        .branchBehind(),
-                ) {
-                    ChameleonArt(
-                        palette = art.palette(),
-                        pattern = art.chameleonPattern(),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .graphicsLayer { translationY = -dropBy.toPx() * (1f - drop()) },
-                    )
-                }
-            }
+            SpeciesOnBranch(art, Modifier.width(sizes.sheetArtWidth), drop)
         }
         Column(
             verticalArrangement = Arrangement.spacedBy(sizes.sheetTextGap),

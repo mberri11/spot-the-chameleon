@@ -160,6 +160,28 @@ data class ChameleonTypography(
     val posterScore: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 56f, FontWeight.SemiBold, 60f),
     /** Store 4 " / 20" inside [posterScore]: 24px (only its size is used, as a span). */
     val posterScoreOf: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 24f, FontWeight.SemiBold, 60f),
+
+    // ---- Field Guide, species detail, sheets (specs 19–22, 25) ----
+    /** 19 "Field Guide": DynaPuff 600 24px/30px. */
+    val screenTitle: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 24f, FontWeight.SemiBold, 30f),
+    /** 19 "7 / 24 found": 600 15/20, tabular figures. */
+    val counter: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.SemiBold, 20f, tabular = true),
+    /** 19 cell name "Veiled chameleon": 600 12px/15px. */
+    val cellName: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 12f, FontWeight.SemiBold, 15f),
+    /** 19 cell condition "Level 3": 500 11px/14px. */
+    val cellCond: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 11f, FontWeight.Medium, 14f),
+    /** 20 fact value "Up to 50 cm"; 21 earn rows: 600 15/20 (earn rows 500, values 700). */
+    val fact: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.SemiBold, 20f),
+    val earn: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Medium, 20f),
+    val earnValue: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 15f, FontWeight.Bold, 20f, tabular = true),
+    /** 21 "crickets" under the balance: 500 14/20. */
+    val balanceLabel: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.Medium, 20f),
+    /** 21 video card "+10": 700 16/22. */
+    val labelValue: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 16f, FontWeight.Bold, 22f, tabular = true),
+    /** 25 "Check your connection and try again in a bit.": 400 14/20. */
+    val small: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.Normal, 20f),
+    /** 22 "14 of 40 crickets" / "26 to go": 600 14/20, tabular figures. */
+    val progress: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.SemiBold, 20f, tabular = true),
 ) {
     /** Every style by name, for the line-height and font-resolution tests. */
     fun all(): Map<String, TextStyle> = linkedMapOf(
@@ -172,5 +194,8 @@ data class ChameleonTypography(
         "poster" to poster, "posterNumber" to posterNumber,
         "rule" to rule, "ruleNumber" to ruleNumber, "streak" to streak, "boardCount" to boardCount,
         "nextHide" to nextHide, "posterScore" to posterScore, "posterScoreOf" to posterScoreOf,
+        "screenTitle" to screenTitle, "counter" to counter, "cellName" to cellName, "cellCond" to cellCond, "fact" to fact,
+        "earn" to earn, "earnValue" to earnValue, "balanceLabel" to balanceLabel, "labelValue" to labelValue, "small" to small,
+        "progress" to progress,
     )
 }

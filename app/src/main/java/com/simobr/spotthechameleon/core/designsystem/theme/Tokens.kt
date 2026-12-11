@@ -64,6 +64,12 @@ object ChameleonRadii {
     /** Store 4 (Hide share card): panel radius 24, squares radius 5. */
     val hideCardPanel: Dp = 24.dp
     val hideCardSquare: Dp = 5.dp
+    /** 21, 22: the 56 dp sheet badge (cricket / bolt), radius 18. */
+    val sheetBadge: Dp = 18.dp
+    /** 22: crickets progress bar 8 dp, radius 4. */
+    val unlockBar: Dp = 4.dp
+    /** 20: the art header's bottom corners, radius 28 (= xl). */
+    val speciesHeader: Dp = 28.dp
 }
 
 /**
@@ -399,6 +405,72 @@ object ChameleonSizes {
     val hideCardPanelPaddingH: Dp = 20.dp
     val hideCardPanelGap: Dp = 14.dp
     val hideCardSquareGap: Dp = 5.dp
+
+    // 19 Field Guide (spec 19)
+    /** Header [20,32 320x56] (title 24/30, counter on the right), the chips (48 dp touch row) under it, grid from y 136. */
+    val guideMarginH: Dp = 20.dp
+    val guideHeaderHeight: Dp = 56.dp
+    val guideChipsGap: Dp = 8.dp
+    /** Grid: 3 columns (4 at ≥ 600 dp), cells 104 × 116, 8 dp apart, 16 dp side margin, 8 dp top padding. */
+    val guideCellHeight: Dp = 116.dp
+    val guideCellGap: Dp = 8.dp
+    val guideGridTop: Dp = 8.dp
+    val guideWideBreakpoint: Dp = 600.dp
+    /** Cell: art 84 × 44 box 10 dp in; name box 30 dp (two lines) 4 dp under it; the condition 4 dp under that. */
+    val guideCellPadding: Dp = 10.dp
+    val guideCellArtWidth: Dp = 84.dp
+    val guideCellArtHeight: Dp = 44.dp
+    val guideCellNameTop: Dp = 4.dp
+    val guideCellNameHeight: Dp = 30.dp
+    val guideCellNamePaddingH: Dp = 6.dp
+    val guideCellCondTop: Dp = 4.dp
+    /** Equipped cell: 2 dp Jungle ring inside the cell. */
+    val guideEquippedRing: Dp = 2.dp
+
+    // 20 Species detail (spec 20)
+    /** Art header: 243 dp from the top (behind the status bar), back button row at 32, art 290 × 111 at y 104. */
+    val speciesHeaderHeight: Dp = 243.dp
+    val speciesArtTop: Dp = 16.dp
+    val speciesArtWidth: Dp = 290.dp
+    /** 28 dp under the art the header ends (243 = 32 + 56 + 16 + 111 + 28). */
+    val speciesArtBottom: Dp = 28.dp
+    /** Name 24 dp under the header, latin 6 dp under the name; fact rows 20 dp under the latin, 60 dp tall, 8 dp apart. */
+    val speciesNameTop: Dp = 24.dp
+    val speciesLatinTop: Dp = 6.dp
+    val speciesFactsTop: Dp = 20.dp
+    val speciesFactHeight: Dp = 60.dp
+    val speciesFactGap: Dp = 8.dp
+    val speciesFactPaddingH: Dp = 16.dp
+    val speciesFactIcon: Dp = 22.dp
+    val speciesFactTextStart: Dp = 14.dp
+
+    // 21 / 22 / 25 sheets (specs 21, 22, 25)
+    /** Badge 56 dp with a 30 dp icon, 21 dp under the handle; balance 14 dp right of it. */
+    val sheetBadgeSize: Dp = 56.dp
+    val sheetBadgeIcon: Dp = 30.dp
+    val sheetBadgeTop: Dp = 21.dp
+    val sheetBalanceGap: Dp = 14.dp
+    /** 21: the line 12 dp under the header; the video card 20 dp under it; the card padding 16, its button 48 dp, 12 dp under the title row. */
+    val sheetBodyTop: Dp = 12.dp
+    val sheetCardTop: Dp = 20.dp
+    val sheetCardPadding: Dp = 16.dp
+    val sheetCardIconGap: Dp = 12.dp
+    val sheetCardButtonTop: Dp = 12.dp
+    val sheetCardButtonHeight: Dp = 48.dp
+    /** 25: the no-video line 12 dp under its title row, the button 12 dp under the line. */
+    val sheetCardLineTop: Dp = 12.dp
+    /** 21: "ALSO EARN" 20 dp under the card; rows 20 dp tall, 12 dp apart, the first 12 dp under the overline. */
+    val sheetEarnTop: Dp = 20.dp
+    val sheetEarnGap: Dp = 12.dp
+    /** 22: title 10 dp under the badge, body 10 dp under the title; progress 20 dp under the body (bar 8 dp, 8 dp under its row); buttons 24 dp under the bar, 10 dp apart. */
+    val sheetTitleTop: Dp = 10.dp
+    val sheetTextTopGap: Dp = 10.dp
+    val unlockProgressTop: Dp = 20.dp
+    val unlockBarHeight: Dp = 8.dp
+    val unlockBarTop: Dp = 8.dp
+    val unlockButtonsTop: Dp = 24.dp
+    /** 22: lock icon 20 dp in the Unlock button. */
+    val unlockIcon: Dp = 20.dp
 }
 
 /**

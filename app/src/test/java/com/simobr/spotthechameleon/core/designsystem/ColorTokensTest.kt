@@ -48,6 +48,7 @@ class ColorTokensTest {
             "species tint unfound" to ChameleonColors.SpeciesTintUnfound,
             "streak dot missed" to ChameleonColors.StreakDotMissed,
             "result missed" to ChameleonColors.ResultMissed,
+            "no video card" to ChameleonColors.NoVideoCard,
         )
         assertEquals(extra.keys, kotlin.keys)
         extra.forEach { (name, hex) -> assertEquals(name, color(hex), kotlin.getValue(name)) }

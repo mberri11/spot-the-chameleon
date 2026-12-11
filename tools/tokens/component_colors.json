@@ -96,6 +96,12 @@
       "hex": "#D5DACB",
       "use": "18 / Hide share card: a board not found",
       "source": "Source dailyGrid: [15, 18, 20].includes(i + 1) ? '#D5DACB' : '#1F7A4D' (18)"
+    },
+    {
+      "name": "no video card",
+      "hex": "#F0F2E8",
+      "use": "21 in its 25 state: the \"No videos right now\" card",
+      "source": "Spec 25: [16,462 328x148] div bg=rgb(240, 242, 232) r=20px"
     }
   ]
 }

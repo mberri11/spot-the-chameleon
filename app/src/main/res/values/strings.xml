@@ -65,8 +65,6 @@
     <!-- 13 / 14 after Speed (L11: "Found N in 60 s", best = speedBest; the rest has no design) -->
     <string name="run_over_speed_found">Found %1$d in %2$d s</string>
     <string name="run_over_speed_label">found</string>
-    <string name="run_over_speed_best">Your best: %1$d found</string>
-    <string name="run_over_speed_previous_best">Previous best: %1$d found</string>
     <string name="run_over_count">%1$d</string>
     <string name="run_over_cleared">levels cleared</string>
     <string name="run_over_eye_value">%1$.1f</string>
@@ -133,4 +131,36 @@
     <!-- Hide share card (no design frame; Store 4 layout) -->
     <string name="hide_card_share_title">A new hide every day.</string>
     <string name="hide_card_share_overline">TODAY’S HIDE · DAY %1$d</string>
+    <!-- 19 Field Guide -->
+    <string name="guide_title">Field Guide</string>
+    <string name="guide_tab_hunt">Hunt · %1$d/%2$d</string>
+    <string name="guide_tab_hide">Today’s Hide · %1$d/%2$d</string>
+    <string name="guide_not_found">Not found yet</string>
+    <string name="guide_level">Level %1$d</string>
+    <string name="guide_reach_level">Reach level %1$d</string>
+    <!-- 19 cell read as one item (TalkBack) -->
+    <string name="guide_cell">%1$s, %2$s</string>
+    <string name="guide_cell_equipped">%1$s, %2$s, equipped</string>
+    <!-- 20 Species detail -->
+    <string name="species_back">Back</string>
+    <string name="species_lives_in">Lives in</string>
+    <string name="species_size">Size</string>
+    <string name="species_found">Found</string>
+    <string name="species_reached_level">Reached level %1$d</string>
+    <string name="species_equipped">Equipped</string>
+    <!-- 21 Crickets sheet / 25 no video -->
+    <string name="crickets_sheet_body">Spend them on Squint (%1$d) and on new modes.</string>
+    <string name="crickets_watch_title">Watch a video</string>
+    <string name="crickets_watch_value">+%1$d</string>
+    <string name="crickets_no_video_title">No videos right now</string>
+    <string name="crickets_no_video_line">Check your connection and try again in a bit.</string>
+    <string name="crickets_watch_unavailable">Watch · unavailable</string>
+    <string name="crickets_also_earn">ALSO EARN</string>
+    <string name="crickets_earn_hide">Finish Today’s Hide</string>
+    <string name="crickets_earn_value">+%1$d</string>
+    <!-- 22 Locked mode sheet (Speed) -->
+    <string name="locked_speed_body">One minute on the clock. Find as many as you can. No lives.</string>
+    <string name="locked_to_go">%1$d to go</string>
+    <string name="locked_unlock">Unlock for %1$d</string>
+    <string name="locked_watch">Watch a video · +%1$d</string>
 </resources>
