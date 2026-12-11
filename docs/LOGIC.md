@@ -18,13 +18,19 @@
 - Session = cold start, or a return after >= 30 min in the background.
 - Today's Hide uses the local date (the screen 16 caption "UTC date" is wrong).
 - Colour maths uses StrictMath, so a board is the same colour on every phone.
-- Later phases: Today's Hide flow P08, Squint once per board P06, crickets payout around a second chance P07.
+- Later phases: Squint once per board P06, crickets payout around a second chance P07 (done); Today's Hide P08 (below).
 - Best level (P07, Simo): bestLevel = the highest level reached ("Your best: level 19"). 14 shows when the run reached a higher level than bestLevel and cleared at least one level, or its eye is below bestEye (any eye beats none). The 14 caption's "levels cleared > stored best" read literally would miss a run that reaches exactly one level past the best.
 - Run end (P07): at every Over, every drawn species whose L9 condition is met (best or this run's level; dailyTotal for hides) and not yet found is added to foundSpecies (a set, so never twice; TODO_* slots never), queued for 15 lowest unlock first. Best level, best eye and the hunt_levels row are written once per run, when it is final: at once if Second chance is not offered, else when 13/14 is left without it; a Second chance taken writes nothing and the next Over decides.
 - Branch (P07 review, design/svg/art_branch.svg): art_branch is drawn behind the species wherever the design has branch=true (05 Home, 15 sheet, 20 species detail): box left = species left − 26 u, width 264 u, top = species top, height 92 u, u = species width / 182. On 15 only the chameleon drops (250 ms overshoot); the branch does not move.
 - Veiled is the starter (P07 review): in foundSpecies from install and after reset (and added at app start to a file from an earlier build), so sheet 15 never shows for it.
 - 13/14 sit over the board they ended (Second chance returns to it); 15 is a sheet hosted by the screen under it (13/14, later 18), not a route.
 - Species art panel tints (15, 19, 20) are in the source (SP.*.tint), not in content/species.json; they live in tools/tokens/component_colors.json until the studio chat adds a tint field to content.
+- Today's Hide Day number (P08, Simo): Day 1 = the local date of the player's first hide (Progress.dailyFirstDate), Day N = days since then + 1, never below 1. Reset progress clears it.
+- Today's Hide once a day (P08): the hide (date, board results, start time) is saved in Progress when 17 starts and after every board. A hide that was started is never started again: an unfinished one (app killed, or Leave) opens 18 with the boards played so far, and only then is a new date's hide offered. The hide keeps the date it started on, even across midnight. No check against a changed phone date.
+- Today's Hide reward (P08): +10 on 18 (finish or leave), once per hide: the `hide` ledger row is inserted only if none exists since that hide's start time (one transaction). Streak, dailyTotal, dailyLastScore and the species check are written in the same Progress update that marks the hide finished.
+- Today's Hide results (P08): boards not played after Leave count as missed (18's "Missed boards" lists them; the share squares are ⬜). Board 1 shows the 06 hint "Tap the chameleon"; boards 2–20 show "N found so far" (frame 17).
+- Squint in Today's Hide (P08): allowed, same cost (caption 17). Its tile pick uses SplitMix64(fnv1a64("hide-" + yyyymmdd) + board), so it never changes the shared boards.
+- 18 "Next hide in": minutes to the next local midnight, rounded up; "Today's Hide is ready" when 18 shows an earlier date's hide. The fanfare + success haptic play only on the open that finished the hide.
 
 ## Open
 - Speed and Wallpaper Hunt have no rules on the LOGIC board (only the 22 sheet copy for Speed). Until then both play exactly as Hunt. Their rules come from the studio chat before P09.
