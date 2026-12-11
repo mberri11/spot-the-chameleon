@@ -7,10 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
-import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonSheet
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
@@ -20,6 +18,9 @@ import com.simobr.spotthechameleon.feature.crickets.state.VideoState
 import com.simobr.spotthechameleon.feature.crickets.ui.CricketsSheetContent
 import com.simobr.spotthechameleon.feature.crickets.ui.LockedModeSheetContent
 import org.junit.Rule
+import com.simobr.spotthechameleon.FrameVariant
+import org.junit.rules.RuleChain
+import org.robolectric.ParameterizedRobolectricTestRunner
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -27,13 +28,15 @@ import org.robolectric.annotation.GraphicsMode
 
 /** Roborazzi sheets over the frames' Jungle backdrop, 360 × 800 dp at 3×, after the rise. */
 @OptIn(ExperimentalRoborazziApi::class)
-@RunWith(AndroidJUnit4::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w360dp-h800dp-port-xxhdpi", application = Application::class)
-class CricketsFramesTest {
+class CricketsFramesTest(private val variant: FrameVariant) {
+
+    private val compose = createComposeRule()
 
     @get:Rule
-    val compose = createComposeRule()
+    val rules: RuleChain = variant.around(compose)
 
     private fun sheet(name: String, body: @Composable () -> Unit) {
         compose.mainClock.autoAdvance = false
@@ -45,7 +48,7 @@ class CricketsFramesTest {
         }
         compose.mainClock.advanceTimeBy(SETTLED_MS)
         compose.waitForIdle()
-        captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
+        captureScreenRoboImage(variant.path(name))
     }
 
     /** Frame 21: 14 crickets, a video loaded, 3 of 5 left today. */
@@ -66,7 +69,11 @@ class CricketsFramesTest {
         CricketsSheetContent(CricketsSheetUiState(balance = 2, video = VideoState.NONE, videosLeft = 5), {})
     }
 
-    private companion object {
-        const val SETTLED_MS = 2_000L
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants(): List<Array<Any>> = FrameVariant.all()
+        private const val SETTLED_MS = 2_000L
     }
 }

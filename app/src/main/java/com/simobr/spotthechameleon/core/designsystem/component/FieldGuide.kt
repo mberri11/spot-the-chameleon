@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -92,7 +92,6 @@ fun SpeciesCell(
             style = ChameleonTheme.type.cellCond,
             color = ChameleonColors.Ink2,
             textAlign = TextAlign.Center,
-            maxLines = 1,
             modifier = Modifier.padding(top = sizes.guideCellCondTop, start = sizes.guideCellNamePaddingH, end = sizes.guideCellNamePaddingH),
         )
     }
@@ -124,14 +123,20 @@ fun FactRow(@DrawableRes icon: Int, label: String, value: String, modifier: Modi
 /** 19 · the filter chips row (single select). */
 @Composable
 fun FilterChips(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    Row(horizontalArrangement = Arrangement.spacedBy(ChameleonTheme.sizes.guideChipsGap), modifier = modifier.height(ChameleonTheme.spacing.touchMin)) {
-        labels.forEachIndexed { i, label ->
-            ModeChip(
-                text = label,
-                state = if (i == selected) ModeChipState.Selected else ModeChipState.Unselected,
-                onClick = { onSelect(i) },
-                modifier = Modifier.align(Alignment.CenterVertically),
-            )
+    // A FlowRow so a chip that no longer fits at 320 dp / font 1.3 drops to its own line.
+    Box(contentAlignment = Alignment.CenterStart, modifier = modifier.heightIn(min = ChameleonTheme.spacing.touchMin)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(ChameleonTheme.sizes.guideChipsGap),
+            verticalArrangement = Arrangement.spacedBy(ChameleonTheme.sizes.guideChipsGap),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            labels.forEachIndexed { i, label ->
+                ModeChip(
+                    text = label,
+                    state = if (i == selected) ModeChipState.Selected else ModeChipState.Unselected,
+                    onClick = { onSelect(i) },
+                )
+            }
         }
     }
 }

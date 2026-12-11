@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -252,7 +253,7 @@ fun ModeChip(text: String, state: ModeChipState, onClick: () -> Unit, modifier: 
             )
             .clickable(role = Role.Tab, onClick = onClick)
             .semantics { this.selected = selected }
-            .height(sizes.chipHeight)
+            .heightIn(min = sizes.chipHeight)
             .padding(start = if (state == ModeChipState.Unselected) sizes.chipPaddingEnd else sizes.chipPaddingStart, end = sizes.chipPaddingEnd),
     ) {
         if (state != ModeChipState.Unselected) {

@@ -3,10 +3,8 @@ package com.simobr.spotthechameleon.feature.hide
 import android.app.Application
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.domain.board.Board
@@ -23,6 +21,9 @@ import com.simobr.spotthechameleon.feature.play.ui.PlayCopy
 import com.simobr.spotthechameleon.feature.play.ui.PlayScreen
 import com.simobr.spotthechameleon.feature.runover.RunOverSamples
 import org.junit.Rule
+import com.simobr.spotthechameleon.FrameVariant
+import org.junit.rules.RuleChain
+import org.robolectric.ParameterizedRobolectricTestRunner
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -30,15 +31,17 @@ import org.robolectric.annotation.GraphicsMode
 
 /** Frames 16–18 at 360 × 800 dp, 3×, in each frame's state (file name = frame name). */
 @OptIn(ExperimentalRoborazziApi::class)
-@RunWith(AndroidJUnit4::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w360dp-h800dp-port-xxhdpi", application = Application::class)
-class HideFramesTest {
+class HideFramesTest(private val variant: FrameVariant) {
+
+    private val compose = createComposeRule()
 
     @get:Rule
-    val compose = createComposeRule()
+    val rules: RuleChain = variant.around(compose)
 
-    private fun shot(name: String) = compose.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
+    private fun shot(name: String) = compose.onRoot().captureRoboImage(variant.path(name))
 
     @Test
     fun frame16() {
@@ -77,7 +80,11 @@ class HideFramesTest {
         shot("18_today-s-hide-result")
     }
 
-    private companion object {
-        const val SETTLED_MS = 1_500L
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants(): List<Array<Any>> = FrameVariant.all()
+        private const val SETTLED_MS = 1_500L
     }
 }

@@ -3,10 +3,8 @@ package com.simobr.spotthechameleon.feature.play
 import android.app.Application
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.domain.TestContent
@@ -22,6 +20,9 @@ import com.simobr.spotthechameleon.feature.play.state.WrongTapAt
 import com.simobr.spotthechameleon.feature.play.ui.PlayActions
 import com.simobr.spotthechameleon.feature.play.ui.PlayScreen
 import org.junit.Rule
+import com.simobr.spotthechameleon.FrameVariant
+import org.junit.rules.RuleChain
+import org.robolectric.ParameterizedRobolectricTestRunner
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -32,13 +33,15 @@ import org.robolectric.annotation.GraphicsMode
  * frames use (exact hex); the chameleon tile and squinted tiles are where the specs put them.
  */
 @OptIn(ExperimentalRoborazziApi::class)
-@RunWith(AndroidJUnit4::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w360dp-h800dp-port-xxhdpi", application = Application::class)
-class PlayFramesTest {
+class PlayFramesTest(private val variant: FrameVariant) {
+
+    private val compose = createComposeRule()
 
     @get:Rule
-    val compose = createComposeRule()
+    val rules: RuleChain = variant.around(compose)
 
     private val noop = PlayActions({}, {}, {}, {}, {}, {})
 
@@ -65,7 +68,7 @@ class PlayFramesTest {
             }
         }
         if (atMs != null) compose.mainClock.advanceTimeBy(atMs)
-        compose.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
+        compose.onRoot().captureRoboImage(variant.path(name))
     }
 
     private val l4 = board(4, 3, 15.0, Channel.L, "#759322", "#A2C358", 15.13, 2, 15)
@@ -133,7 +136,11 @@ class PlayFramesTest {
         atMs = 400,
     )
 
-    private companion object {
-        const val SQUINT_COST = 3
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants(): List<Array<Any>> = FrameVariant.all()
+        private const val SQUINT_COST = 3
     }
 }

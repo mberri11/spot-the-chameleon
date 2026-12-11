@@ -12,13 +12,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import org.junit.Rule
+import com.simobr.spotthechameleon.FrameVariant
+import org.junit.rules.RuleChain
+import org.robolectric.ParameterizedRobolectricTestRunner
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -30,13 +31,15 @@ import org.robolectric.annotation.GraphicsMode
  * 288 dp splash box inset to 240 dp (res/drawable/splash_icon.xml), centred.
  */
 @OptIn(ExperimentalRoborazziApi::class)
-@RunWith(AndroidJUnit4::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w360dp-h800dp-port-xxhdpi", application = Application::class)
-class SplashFrameTest {
+class SplashFrameTest(private val variant: FrameVariant) {
+
+    private val compose = createComposeRule()
 
     @get:Rule
-    val compose = createComposeRule()
+    val rules: RuleChain = variant.around(compose)
 
     @Test
     fun frame00() {
@@ -45,10 +48,14 @@ class SplashFrameTest {
                 Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(SPLASH_ICON))
             }
         }
-        compose.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/00_icon-splash-launch.png")
+        compose.onRoot().captureRoboImage(variant.path("00_icon-splash-launch"))
     }
 
-    private companion object {
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants(): List<Array<Any>> = FrameVariant.all()
         /** 288 dp system box − 2 × 24 dp inset. */
         val SPLASH_ICON = 240.dp
     }

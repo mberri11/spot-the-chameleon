@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -267,7 +268,8 @@ private fun TimerRow(remainingMs: () -> Long, boardTimeMs: Long) {
                 color = if (low) ChameleonColors.TongueText else ChameleonColors.Ink,
                 textAlign = TextAlign.End,
                 maxLines = 1,
-                modifier = Modifier.width(sizes.playTimerLabelWidth),
+                softWrap = false,
+                modifier = Modifier.widthIn(min = sizes.playTimerLabelWidth),
             )
         }
     }
