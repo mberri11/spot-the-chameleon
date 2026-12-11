@@ -26,6 +26,9 @@ interface LedgerDao {
     @Query("SELECT EXISTS(SELECT 1 FROM ledger WHERE reason = :reason)")
     suspend fun hasReason(reason: String): Boolean
 
+    @Query("SELECT EXISTS(SELECT 1 FROM ledger WHERE reason = :reason AND timeMs >= :sinceMs)")
+    suspend fun hasReasonSince(reason: String, sinceMs: Long): Boolean
+
     @Query("SELECT * FROM ledger ORDER BY id")
     fun observeAll(): Flow<List<LedgerEntity>>
 }

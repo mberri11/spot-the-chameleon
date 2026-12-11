@@ -48,6 +48,18 @@ class CricketsRepository @Inject constructor(
     /** Today's Hide finished or left. */
     suspend fun earnHide(): LedgerEntry = Crickets.hideEarn(clock.nowMs()).also { dao.insert(it.toEntity()) }
 
+    /**
+     * Today's Hide finished or left, once per hide: one transaction that inserts the +10 only if
+     * no hide row was written since the hide started ([startedAtMs]). Calling it again (18 opened
+     * again, or after a crash between the hide's save and this insert) pays nothing more.
+     * True if inserted.
+     */
+    suspend fun earnHideOnce(startedAtMs: Long): Boolean = db.withTransaction {
+        val paid = dao.hasReasonSince(LedgerReason.HIDE.key, startedAtMs)
+        if (!paid) dao.insert(Crickets.hideEarn(maxOf(clock.nowMs(), startedAtMs)).toEntity())
+        !paid
+    }
+
     /** Call only from onUserEarnedReward. */
     suspend fun earnRewarded(): LedgerEntry = Crickets.rewardedEarn(clock.nowMs()).also { dao.insert(it.toEntity()) }
 

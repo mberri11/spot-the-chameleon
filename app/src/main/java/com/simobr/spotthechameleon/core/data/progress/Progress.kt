@@ -4,6 +4,15 @@ import com.simobr.spotthechameleon.core.data.store.LocalDateIsoSerializer
 import kotlinx.serialization.Serializable
 import java.time.LocalDate
 
+/** [com.simobr.spotthechameleon.core.domain.hide.HideRecord] on disk. */
+@Serializable
+data class StoredHide(
+    @Serializable(with = LocalDateIsoSerializer::class) val date: LocalDate,
+    val results: List<Boolean> = emptyList(),
+    val startedAtMs: Long = 0,
+    val finished: Boolean = false,
+)
+
 /**
  * LOGIC L10 Progress without the crickets balance and the owned modes (both derived from the
  * Room ledger, kit decision). Dates are ISO strings on disk.
@@ -20,6 +29,10 @@ data class Progress(
     val dailyLastScore: Int? = null,
     val dailyStreak: Int = 0,
     val dailyTotal: Int = 0,
+    /** Day 1 of "Day 41" (16, 18): the date of the player's first hide (Simo, P08). */
+    @Serializable(with = LocalDateIsoSerializer::class) val dailyFirstDate: LocalDate? = null,
+    /** The hide of the last date started, saved at its start and after every board (P08). */
+    val hide: StoredHide? = null,
     val rewardedToday: Int = 0,
     @Serializable(with = LocalDateIsoSerializer::class) val rewardedDate: LocalDate? = null,
     val sessions: Int = 0,
