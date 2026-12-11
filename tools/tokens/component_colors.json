@@ -102,6 +102,12 @@
       "hex": "#F0F2E8",
       "use": "21 in its 25 state: the \"No videos right now\" card",
       "source": "Spec 25: [16,462 328x148] div bg=rgb(240, 242, 232) r=20px"
+    },
+    {
+      "name": "home leaf",
+      "hex": "#2E9A62",
+      "use": "05 header leaves",
+      "source": "Source 05 header: <path d=\"M110 10C60 10 20 40 14 100 70 96 104 60 110 10z\" fill=\"#2E9A62\">"
     }
   ]
 }

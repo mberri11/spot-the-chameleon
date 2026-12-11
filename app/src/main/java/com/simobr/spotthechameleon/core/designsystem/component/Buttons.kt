@@ -200,7 +200,7 @@ private fun PillButton(
     }
 }
 
-/** Text button "Home": 600 15/20 Jungle, min height 48. Press: scale .97. */
+/** Text button "Home": 600 15/20 Jungle (or [color]: Error for "Reset", 23), min height 48. Press: scale .97. */
 @Composable
 fun ChameleonTextButton(
     text: String,
@@ -208,6 +208,7 @@ fun ChameleonTextButton(
     modifier: Modifier = Modifier,
     forcePressed: Boolean = false,
     forceFocused: Boolean = false,
+    color: Color = ChameleonColors.Jungle,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed = interaction.pressedState(forcePressed)
@@ -220,7 +221,7 @@ fun ChameleonTextButton(
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
             .defaultMinSize(minWidth = ChameleonTheme.spacing.touchMin, minHeight = ChameleonTheme.sizes.textButtonMinHeight),
     ) {
-        Text(text, style = ChameleonTheme.type.textButton, color = ChameleonColors.Jungle)
+        Text(text, style = ChameleonTheme.type.textButton, color = color)
     }
 }
 

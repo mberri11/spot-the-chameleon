@@ -51,9 +51,7 @@ fun ChameleonNavigationBar(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val density = LocalDensity.current
-    val widthDp = with(density) { LocalWindowInfo.current.containerSize.width.toDp() }
-    val short = density.fontScale >= ChameleonSizes.NAV_SHORT_LABEL_FONT_SCALE && widthDp < ChameleonSizes.navShortLabelBelowWidth
+    val short = isCompactEdge()
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -106,4 +104,15 @@ private fun NavBarItem(item: NavItem, label: String, selected: Boolean, onClick:
             modifier = Modifier.padding(top = sizes.navLabelTop),
         )
     }
+}
+
+/**
+ * The 26 edge rule: font scale ≥ 1.3 on a window narrower than 360 dp. The nav label shortens to
+ * "Guide" and the 05 Today's Hide card wraps its Play button under the text.
+ */
+@Composable
+fun isCompactEdge(): Boolean {
+    val density = LocalDensity.current
+    val widthDp = with(density) { LocalWindowInfo.current.containerSize.width.toDp() }
+    return density.fontScale >= ChameleonSizes.NAV_SHORT_LABEL_FONT_SCALE && widthDp < ChameleonSizes.navShortLabelBelowWidth
 }

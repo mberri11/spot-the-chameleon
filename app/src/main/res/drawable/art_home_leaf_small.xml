@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 05 header, left leaf: the source's svg (viewBox 0 0 96 96), path copied verbatim. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="@color/cham_home_leaf"
+        android:pathData="M8 88C10 44 40 14 88 8 84 56 54 84 8 88z"/>
+</vector>

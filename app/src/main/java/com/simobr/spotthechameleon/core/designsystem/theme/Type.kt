@@ -182,6 +182,10 @@ data class ChameleonTypography(
     val small: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.Normal, 20f),
     /** 22 "14 of 40 crickets" / "26 to go": 600 14/20, tabular figures. */
     val progress: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.SemiBold, 20f, tabular = true),
+
+    // ---- Settings (spec 23) ----
+    /** 23 row subtitle "Pops, chirps and jungle ambience" and "Version 1.0.0": 400 12/16. */
+    val rowSub: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 12f, FontWeight.Normal, 16f),
 ) {
     /** Every style by name, for the line-height and font-resolution tests. */
     fun all(): Map<String, TextStyle> = linkedMapOf(
@@ -196,6 +200,6 @@ data class ChameleonTypography(
         "nextHide" to nextHide, "posterScore" to posterScore, "posterScoreOf" to posterScoreOf,
         "screenTitle" to screenTitle, "counter" to counter, "cellName" to cellName, "cellCond" to cellCond, "fact" to fact,
         "earn" to earn, "earnValue" to earnValue, "balanceLabel" to balanceLabel, "labelValue" to labelValue, "small" to small,
-        "progress" to progress,
+        "progress" to progress, "rowSub" to rowSub,
     )
 }

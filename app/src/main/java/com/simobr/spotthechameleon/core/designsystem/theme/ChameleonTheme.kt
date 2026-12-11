@@ -78,6 +78,9 @@ object ChameleonShapes {
     val unlockBar: Shape = RoundedCornerShape(ChameleonRadii.unlockBar)
     /** 20: the art header, square on top, radius 28 at the bottom. */
     val speciesHeader: Shape = RoundedCornerShape(bottomStart = ChameleonRadii.speciesHeader, bottomEnd = ChameleonRadii.speciesHeader)
+    /** 05: the Jungle header, square on top, radius xl 28 at the bottom. */
+    val homeHeader: Shape = RoundedCornerShape(bottomStart = ChameleonRadii.xl, bottomEnd = ChameleonRadii.xl)
+    val homeGuideBar: Shape = RoundedCornerShape(ChameleonRadii.guideBar)
     /** radius.full (buttons, crickets chip). */
     val full: Shape = CircleShape
 }

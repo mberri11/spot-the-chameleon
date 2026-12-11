@@ -49,6 +49,7 @@ class ColorTokensTest {
             "streak dot missed" to ChameleonColors.StreakDotMissed,
             "result missed" to ChameleonColors.ResultMissed,
             "no video card" to ChameleonColors.NoVideoCard,
+            "home leaf" to ChameleonColors.HomeLeaf,
         )
         assertEquals(extra.keys, kotlin.keys)
         extra.forEach { (name, hex) -> assertEquals(name, color(hex), kotlin.getValue(name)) }
