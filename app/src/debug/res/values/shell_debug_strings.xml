@@ -12,6 +12,11 @@
     <string name="lab_ambience_duck">Duck (× 0.5, play screen)</string>
     <string name="lab_ambience_stop">Stop</string>
     <string name="routes_title">Every route</string>
+    <!-- Debug +10 crickets: one "debug" ledger row (DebugCrickets) -->
+    <plurals name="routes_debug_crickets">
+        <item quantity="one">+%1$d cricket (debug)</item>
+        <item quantity="other">+%1$d crickets (debug)</item>
+    </plurals>
     <string name="lab_play_info">Level %1$d · %2$d×%3$d · ΔE×100 %4$s · channel %5$s · base %6$s · odd %7$s</string>
     <string name="lab_play_outline">Outline the chameleon</string>
 </resources>

@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.simobr.spotthechameleon.core.data.crickets.CricketsRepository
 import com.simobr.spotthechameleon.core.data.db.ChameleonDatabase
+import com.simobr.spotthechameleon.core.data.db.LedgerEntity
 import com.simobr.spotthechameleon.core.domain.FakeClock
 import com.simobr.spotthechameleon.core.domain.crickets.LedgerEntry
 import com.simobr.spotthechameleon.core.domain.crickets.LedgerReason
@@ -117,6 +118,18 @@ class LedgerTest {
         assertEquals(null, repo.earnSpeed(1))
         assertEquals(LedgerEntry(6, LedgerReason.SPEED, NOW), repo.earnSpeed(13))
         assertEquals(6, balance())
+    }
+
+    /** The debug build's +10 (a "debug" row): counts in SUM, so it can buy Speed; never an earn, spend or unlock. */
+    @Test
+    fun anUnknownRowCountsInTheBalanceOnlyAndCanPayForSpeed() = runBlocking {
+        repeat(4) { db.ledgerDao().insert(LedgerEntity(amount = 10, reason = "debug", timeMs = NOW)) }
+        assertEquals(40, balance())
+        assertEquals(emptyList<LedgerEntry>(), entries())
+        assertEquals(setOf(Mode.HUNT), repo.modes.first())
+        assertTrue(repo.spend(Purchase.UNLOCK_SPEED) is SpendDecision.Allowed)
+        assertEquals(0, balance())
+        assertEquals(setOf(Mode.HUNT, Mode.SPEED), repo.modes.first())
     }
 
     private companion object {
