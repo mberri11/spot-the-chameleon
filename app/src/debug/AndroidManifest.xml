@@ -32,5 +32,11 @@
             android:name=".debug.RunOverLabActivity"
             android:exported="true"
             android:theme="@style/Theme.Chameleon" />
+        <!-- Debug only: Today's Hide (16 → 17 → 18) for any date, in memory; real progress untouched.
+             String extra "date" (YYYY-MM-DD); int extras "day", "streak", "hides". The adb commands are in HideLabActivity's KDoc. -->
+        <activity
+            android:name=".debug.HideLabActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Chameleon" />
     </application>
 </manifest>
