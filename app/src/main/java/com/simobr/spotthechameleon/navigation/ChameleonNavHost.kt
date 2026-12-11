@@ -55,6 +55,9 @@ fun ChameleonNavHost(
     guideScreens: GuideScreensSlot,
     sheets: SheetsSlot,
     modifier: Modifier = Modifier,
+    homeScreen: HomeScreenSlot = PlaceholderHome,
+    settingsScreen: SettingsScreenSlot = PlaceholderSettings,
+    boardBrightness: BoardBrightness = BoardBrightness {},
     extraDestinations: NavGraphBuilder.() -> Unit = {},
 ) {
     LaunchedEffect(navController) {
@@ -69,7 +72,10 @@ fun ChameleonNavHost(
         CompositionLocalProvider(LocalSharedTransitionScope provides this) {
             NavHost(navController = navController, startDestination = startDestination, modifier = Modifier.fillMaxSize()) {
                 extraDestinations()
-                shellGraph(navController, axis, motion, onOnboardingDone, playScreen, runOverScreen, hideScreens, guideScreens, sheets)
+                shellGraph(
+                    navController, axis, motion, onOnboardingDone, Screens(homeScreen, playScreen, runOverScreen, hideScreens, guideScreens, sheets, settingsScreen),
+                    boardBrightness,
+                )
             }
         }
     }
@@ -129,12 +135,10 @@ private fun NavGraphBuilder.shellGraph(
     axis: SharedAxisZ,
     motion: ChameleonMotion,
     onOnboardingDone: () -> Unit,
-    playScreen: PlayScreenSlot,
-    runOverScreen: RunOverScreenSlot,
-    hideScreens: HideScreensSlot,
-    guideScreens: GuideScreensSlot,
-    sheets: SheetsSlot,
+    screens: Screens,
+    boardBrightness: BoardBrightness,
 ) {
+    val (homeScreen, playScreen, runOverScreen, hideScreens, guideScreens, sheets, settingsScreen) = screens
     // 01 · Back: system default (leaves app).
     composable<Route.Onboarding> {
         PlaceholderScreen(
@@ -171,14 +175,13 @@ private fun NavGraphBuilder.shellGraph(
         exitTransition = { if (targetState.destination.hasRoute<Route.HideIntro>()) axis.exit(forward = true) else null },
         popEnterTransition = { if (initialState.destination.hasRoute<Route.HideIntro>()) axis.enter(forward = false) else null },
     ) {
-        PlaceholderScreen(
-            Route.Home.title(),
-            listOf(
-                link(Route.Play(PlayMode.HUNT)) { nav.navigate(Route.Play(PlayMode.HUNT)) },
-                link(Route.Crickets(noVideo = false)) { nav.navigate(Route.Crickets(noVideo = false)) },
-                link(Route.LockedMode(PlayMode.SPEED)) { nav.navigate(Route.LockedMode(PlayMode.SPEED)) },
-                link(Route.HideIntro) { nav.navigate(Route.HideIntro) },
-                link(Route.FieldGuide) { nav.navigateToTab(Route.FieldGuide) },
+        homeScreen.Content(
+            HomeNav(
+                onPlay = { mode -> nav.navigate(Route.Play(mode)) },
+                onCrickets = { nav.navigate(Route.Crickets(noVideo = false)) },
+                onLocked = { mode -> nav.navigate(Route.LockedMode(mode)) },
+                onHide = { nav.navigate(Route.HideIntro) },
+                onGuide = { nav.navigateToTab(Route.FieldGuide) },
             ),
             bottomBar = { TabBar(nav, Route.Home) },
         )
@@ -186,6 +189,7 @@ private fun NavGraphBuilder.shellGraph(
     // 06–12 · Back / ✕: L8 Playing → Paused: Leave run? (Keep → Playing, Leave → 13). The screen owns Back.
     composable<Route.Play> { entry ->
         val play = entry.toRoute<Route.Play>()
+        boardBrightness.Apply()
         playScreen.Content(
             mode = play.mode,
             // 13/14 over the board: the board stays below for Second chance.
@@ -218,6 +222,7 @@ private fun NavGraphBuilder.shellGraph(
     }
     // 17 · Back / ✕: pause → Leave Today's Hide? (Keep → board, Leave → 18). The screen owns Back.
     composable<Route.HidePlay> {
+        boardBrightness.Apply()
         hideScreens.Board(
             onResult = { nav.navigate(Route.HideResult) { popUpTo<Route.HidePlay> { inclusive = true } } },
             onOpenCrickets = { nav.navigate(Route.Crickets(noVideo = false)) },
@@ -267,7 +272,7 @@ private fun NavGraphBuilder.shellGraph(
     }
     // 23 · tab. Back: → 05 (Home is under every tab: navigateToTab).
     composable<Route.Settings> {
-        PlaceholderScreen(Route.Settings.title(), emptyList(), bottomBar = { TabBar(nav, Route.Settings) })
+        settingsScreen.Content(bottomBar = { TabBar(nav, Route.Settings) })
     }
 }
 
@@ -277,6 +282,58 @@ private fun containerFadeIn(motion: ChameleonMotion): EnterTransition =
 
 private fun containerFadeOut(motion: ChameleonMotion): ExitTransition =
     if (motion.reduced) ExitTransition.None else fadeOut(tween(motion.containerTransform, easing = ChameleonMotion.emphasizedDecelerate))
+
+/** Every screen slot of the graph. */
+data class Screens(
+    val home: HomeScreenSlot,
+    val play: PlayScreenSlot,
+    val runOver: RunOverScreenSlot,
+    val hide: HideScreensSlot,
+    val guide: GuideScreensSlot,
+    val sheets: SheetsSlot,
+    val settings: SettingsScreenSlot,
+)
+
+/** Where 05 leads (05 caption "Taps"): START HUNTING, the crickets chip, a locked chip, Today's Hide, the Field Guide card. */
+class HomeNav(
+    val onPlay: (PlayMode) -> Unit,
+    val onCrickets: () -> Unit,
+    val onLocked: (PlayMode) -> Unit,
+    val onHide: () -> Unit,
+    val onGuide: () -> Unit,
+)
+
+/** Draws 05. Back is the system default (start destination). */
+fun interface HomeScreenSlot {
+    @Composable
+    fun Content(nav: HomeNav, bottomBar: @Composable () -> Unit)
+}
+
+/** Draws 23. Back is the NavHost's (→ 05). */
+fun interface SettingsScreenSlot {
+    @Composable
+    fun Content(bottomBar: @Composable () -> Unit)
+}
+
+/** Shell stand-in for 05 (tests, debug): one button per place the design leads to. */
+val PlaceholderHome = HomeScreenSlot { nav, bottomBar ->
+    PlaceholderScreen(
+        stringResource(Route.Home.label()),
+        listOf(
+            Link(stringResource(Route.Play(PlayMode.HUNT).label())) { nav.onPlay(PlayMode.HUNT) },
+            Link(stringResource(Route.Crickets(noVideo = false).label())) { nav.onCrickets() },
+            Link(stringResource(Route.LockedMode(PlayMode.SPEED).label())) { nav.onLocked(PlayMode.SPEED) },
+            Link(stringResource(Route.HideIntro.label())) { nav.onHide() },
+            Link(stringResource(Route.FieldGuide.label())) { nav.onGuide() },
+        ),
+        bottomBar = bottomBar,
+    )
+}
+
+/** Shell stand-in for 23 (tests). */
+val PlaceholderSettings = SettingsScreenSlot { bottomBar ->
+    PlaceholderScreen(stringResource(Route.Settings.label()), emptyList(), bottomBar = bottomBar)
+}
 
 /** Draws 06–12 for a [PlayMode]; Over → [onRunOver] (14 when newBest), too few crickets for Squint → [onOpenCrickets]. */
 fun interface PlayScreenSlot {

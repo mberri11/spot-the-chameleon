@@ -201,6 +201,7 @@ dependencies {
 
     implementation(libs.play.services.ads)
     implementation(libs.ump)
+    implementation(libs.androidx.browser)
 
     testImplementation(libs.junit)
     testImplementation(libs.androidx.test.core)

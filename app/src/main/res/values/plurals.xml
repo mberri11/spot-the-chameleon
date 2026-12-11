@@ -110,4 +110,13 @@
         <item quantity="one">%1$d of %2$d cricket</item>
         <item quantity="other">%1$d of %2$d crickets</item>
     </plurals>
+    <!-- 05 Home -->
+    <plurals name="home_hide_not_done">
+        <item quantity="one">%1$d board · not done yet</item>
+        <item quantity="other">%1$d boards · not done yet</item>
+    </plurals>
+    <plurals name="home_guide_open">
+        <item quantity="one">Field Guide, %1$d of %2$d found</item>
+        <item quantity="other">Field Guide, %1$d of %2$d found</item>
+    </plurals>
 </resources>
