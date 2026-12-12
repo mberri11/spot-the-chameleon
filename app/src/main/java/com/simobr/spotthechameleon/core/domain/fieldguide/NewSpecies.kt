@@ -15,9 +15,8 @@ data class NewSpecies(
     val at: Int,
 )
 
-/** Sheet 15 for this entry; null for a slot with no art (TODO slots are never found). */
-fun SpeciesEntry.newSpecies(): NewSpecies? = art()?.let { art ->
-    NewSpecies(id, name.orEmpty(), latin.orEmpty(), art, unlock.by == SpeciesUnlocks.BY_HIDE, unlock.at)
-}
+/** Sheet 15 for this entry. */
+fun SpeciesEntry.newSpecies(): NewSpecies =
+    NewSpecies(id, name, latin, art(), unlock.by == SpeciesUnlocks.BY_HIDE, unlock.at)
 
 fun SpeciesContent.newSpecies(id: String): NewSpecies? = species.firstOrNull { it.id == id }?.newSpecies()

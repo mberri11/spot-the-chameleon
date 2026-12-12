@@ -26,9 +26,8 @@ sealed interface GuideCondition {
 }
 
 /**
- * One 19 cell. [species] is set only when found (a drawn, non-TODO species in foundSpecies); a
- * TODO_* slot is never found, so it is always a locked cell: silhouette + its unlock line, never
- * opened, never equipped.
+ * One 19 cell. [name] and [art] are set only when found (in foundSpecies); a cell not found is a
+ * locked cell: silhouette + its unlock line, never opened, never equipped.
  */
 data class GuideCell(
     val id: String,
@@ -69,11 +68,11 @@ object FieldGuide {
         }
     }
 
-    /** Found species of [tab] (TODO slots never count). */
+    /** Found species of [tab]. */
     fun foundIn(entries: List<SpeciesEntry>, found: Set<String>, tab: GuideTab): Int =
         entries.count { it.unlock.by == tab.by && isFound(it, found) }
 
-    /** 05 / 19 counter: found species over both tabs (TODO slots never count). */
+    /** 05 / 19 counter: found species over both tabs. */
     fun foundTotal(entries: List<SpeciesEntry>, found: Set<String>): Int = entries.count { isFound(it, found) }
 
     /**
@@ -90,10 +89,9 @@ object FieldGuide {
 
     fun slotsIn(entries: List<SpeciesEntry>, tab: GuideTab): Int = entries.count { it.unlock.by == tab.by }
 
-    /** 20 opens only for a found, drawn species. */
+    /** 20 opens only for a found species. */
     fun canOpen(entries: List<SpeciesEntry>, found: Set<String>, id: String): Boolean =
         entries.firstOrNull { it.id == id }?.let { isFound(it, found) } ?: false
 
-    private fun isFound(e: SpeciesEntry, found: Set<String>): Boolean =
-        !e.isTodo && e.id in found && e.name != null && e.art() != null
+    private fun isFound(e: SpeciesEntry, found: Set<String>): Boolean = e.id in found
 }

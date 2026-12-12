@@ -6,6 +6,7 @@ import com.simobr.spotthechameleon.core.domain.board.GridGeometry
 import com.simobr.spotthechameleon.core.domain.color.OkLab
 import com.simobr.spotthechameleon.core.domain.hide.TodaysHide
 import com.simobr.spotthechameleon.core.domain.level.Channel
+import com.simobr.spotthechameleon.core.domain.tutorial.TutorialBoard
 import com.simobr.spotthechameleon.core.domain.rng.SplitMix64
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -35,7 +36,7 @@ class GoldenTest {
     @Test
     fun goldenHasExactlyTheKnownSections() {
         assertEquals(
-            setOf("huntSeed42_cvd", "todaysHide_cvd", "canvasFixtures", "tileDp360", "tileDp320", "todaysHide", "huntSeed42"),
+            setOf("tutorial", "tutorial_cvd", "huntSeed42_cvd", "todaysHide_cvd", "canvasFixtures", "tileDp360", "tileDp320", "todaysHide", "huntSeed42"),
             golden.keys,
         )
     }
@@ -90,6 +91,18 @@ class GoldenTest {
         val boards = expected.map { generator.makeBoard(rng, it.jsonObject.getValue("level").jsonPrimitive.int) }
         assertBoards("huntSeed42", expected, boards)
         println("GOLDEN huntSeed42: ${boards.size} boards reproduced (levels ${boards.map { it.level }})")
+    }
+
+    @Test
+    fun tutorialBoardAndItsLayouts() {
+        val tutorial = TutorialBoard(generator)
+        for ((key, cvd) in listOf("tutorial" to false, "tutorial_cvd" to true)) {
+            val expected = golden.getValue(key).jsonArray
+            val boards = expected.indices.map { tutorial.board(layout = it, cvd = cvd) }
+            assertBoards(key, expected, boards)
+            boards.zipWithNext().forEach { (a, b) -> assertTrue("$key: a new layout moves the chameleon", a.oddIndex != b.oddIndex) }
+            println("GOLDEN $key: ${boards.size} layouts reproduced (oddIndex ${boards.map { it.oddIndex }})")
+        }
     }
 
     @Test

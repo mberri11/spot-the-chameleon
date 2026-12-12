@@ -117,7 +117,7 @@ private fun Grid(cells: List<GuideCell>, onCell: (GuideCell) -> Unit) {
                 SpeciesCell(
                     name = name,
                     condition = condition,
-                    tint = if (cell.found) speciesTint(cell.id) else ChameleonColors.SpeciesTintUnfound,
+                    tint = if (cell.found) speciesTint(cell.art) else ChameleonColors.SpeciesTintUnfound,
                     art = cell.art,
                     equipped = cell.equipped,
                     description = when {

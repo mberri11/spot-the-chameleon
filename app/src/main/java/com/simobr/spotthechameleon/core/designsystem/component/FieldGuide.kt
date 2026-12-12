@@ -112,7 +112,7 @@ fun FactRow(@DrawableRes icon: Int, label: String, value: String, modifier: Modi
             .background(ChameleonColors.Card)
             .semantics(mergeDescendants = true) {}
             .heightIn(min = sizes.speciesFactHeight)
-            .padding(horizontal = sizes.speciesFactPaddingH),
+            .padding(horizontal = sizes.speciesFactPaddingH, vertical = sizes.speciesFactPaddingV),
     ) {
         ChameleonIcon(icon, contentDescription = null, tint = ChameleonColors.Jungle, size = sizes.speciesFactIcon)
         Column {

@@ -26,16 +26,16 @@
     <color name="cham_error_toast_fill">#FFE0EB</color>
     <color name="cham_error_toast_text">#8A1240</color>
     <color name="cham_squinted_tile">#CFCABF</color>
-    <color name="cham_species_tint_veiled">#E4F3C4</color>
-    <color name="cham_species_tint_panther">#D9EEF7</color>
-    <color name="cham_species_tint_jacksons">#DDF3E4</color>
-    <color name="cham_species_tint_carpet">#EEF2D6</color>
-    <color name="cham_species_tint_flap_necked">#E7F3D2</color>
-    <color name="cham_species_tint_parsons">#D8EFE9</color>
-    <color name="cham_species_tint_brookesia_micra">#F1E6D6</color>
     <color name="cham_species_tint_unfound">#ECEFDF</color>
     <color name="cham_streak_dot_missed">#C4CCBF</color>
     <color name="cham_result_missed">#D5DACB</color>
     <color name="cham_no_video_card">#F0F2E8</color>
     <color name="cham_home_leaf">#2E9A62</color>
+    <color name="cham_page_dot_off">#C4CCBF</color>
+    <color name="cham_swatch_level_1_base">#4D8C3E</color>
+    <color name="cham_swatch_level_1_odd">#96D987</color>
+    <color name="cham_swatch_level_12_base">#AF784E</color>
+    <color name="cham_swatch_level_12_odd">#978172</color>
+    <color name="cham_swatch_level_22_base">#B593DC</color>
+    <color name="cham_swatch_level_22_odd">#C08FD3</color>
 </resources>

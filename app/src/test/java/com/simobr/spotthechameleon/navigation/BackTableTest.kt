@@ -42,6 +42,7 @@ class BackTableTest {
 
     private lateinit var nav: NavHostController
     private val ambience = mutableListOf<AmbienceLevel>()
+    private var onboardingDone = 0
     private var playBacks = 0
     private var endRun: () -> Unit = {}
     private var huntAgain: () -> Unit = {}
@@ -109,7 +110,7 @@ class BackTableTest {
         compose.setContent {
             ChameleonTheme {
                 nav = rememberNavController()
-                ChameleonNavHost(nav, start, onOnboardingDone = {}, onAmbience = { ambience += it }, playScreen = playStub, runOverScreen = runOverStub, hideScreens = hideStub, guideScreens = guideStub, sheets = sheetsStub)
+                ChameleonNavHost(nav, start, onOnboardingDone = { onboardingDone++ }, onAmbience = { ambience += it }, playScreen = playStub, runOverScreen = runOverStub, hideScreens = hideStub, guideScreens = guideStub, sheets = sheetsStub)
             }
         }
         compose.waitForIdle()
@@ -152,9 +153,34 @@ class BackTableTest {
     @Test
     fun tutorialBackGoesTo01() {
         host(Route.Onboarding)
-        open(Route.Tutorial)
+        open(Route.Tutorial())
         back()
         assertAt(Route.Onboarding::class)
+    }
+
+    @Test
+    fun tutorialDoneMarksOnboardedOnceAndMakesHomeTheRoot() {
+        host(Route.Onboarding)
+        compose.onNodeWithText(text(com.simobr.spotthechameleon.R.string.shell_go).format(text(com.simobr.spotthechameleon.R.string.shell_02))).performClick()
+        compose.waitForIdle()
+        assertAt(Route.Tutorial::class)
+        compose.onNodeWithText(text(com.simobr.spotthechameleon.R.string.shell_go).format(text(com.simobr.spotthechameleon.R.string.shell_05))).performClick()
+        compose.waitForIdle()
+        assertAt(Route.Home::class)
+        assertEquals(1, onboardingDone)
+        back()
+        assertTrue(compose.activity.isFinishing)
+    }
+
+    @Test
+    fun skipOn01MarksOnboardedAndGoesHome() {
+        host(Route.Onboarding)
+        compose.onNodeWithText(text(com.simobr.spotthechameleon.R.string.shell_go).format(text(com.simobr.spotthechameleon.R.string.shell_05))).performClick()
+        compose.waitForIdle()
+        assertAt(Route.Home::class)
+        assertEquals(1, onboardingDone)
+        back()
+        assertTrue(compose.activity.isFinishing)
     }
 
     @Test
@@ -170,7 +196,7 @@ class BackTableTest {
     @Test
     fun adsExplainerContinueMakesHomeTheRoot() {
         host(Route.Onboarding)
-        open(Route.Tutorial)
+        open(Route.Tutorial())
         open(Route.AdsExplainer)
         compose.onNodeWithText(text(com.simobr.spotthechameleon.R.string.shell_go).format(text(com.simobr.spotthechameleon.R.string.shell_05))).performClick()
         compose.waitForIdle()

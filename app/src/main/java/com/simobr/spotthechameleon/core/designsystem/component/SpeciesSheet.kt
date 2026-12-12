@@ -46,6 +46,7 @@ import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonAlpha
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTileGeometry
+import com.simobr.spotthechameleon.core.designsystem.theme.hexColor
 import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -95,17 +96,8 @@ fun SheetHandle(modifier: Modifier = Modifier) {
     )
 }
 
-/** Species art panel tint (source SP.*.tint), by content id; a species without one gets the unfound tint. */
-fun speciesTint(id: String): Color = when (id) {
-    "veiled" -> ChameleonColors.SpeciesTintVeiled
-    "panther" -> ChameleonColors.SpeciesTintPanther
-    "jacksons" -> ChameleonColors.SpeciesTintJacksons
-    "carpet" -> ChameleonColors.SpeciesTintCarpet
-    "flap_necked" -> ChameleonColors.SpeciesTintFlapNecked
-    "parsons" -> ChameleonColors.SpeciesTintParsons
-    "brookesia_micra" -> ChameleonColors.SpeciesTintBrookesiaMicra
-    else -> ChameleonColors.SpeciesTintUnfound
-}
+/** Species art panel tint: content's tint for [art]; no art or no tint gets the unfound tint. */
+fun speciesTint(art: SpeciesArt?): Color = art?.tint?.let(::hexColor) ?: ChameleonColors.SpeciesTintUnfound
 
 /**
  * A drawn species on its branch, the source's viewBox −4 26 250 96 (15, 20): [modifier] sets the
@@ -216,7 +208,7 @@ fun FoundSpeciesSheet(species: NewSpecies, onLater: () -> Unit, onEquip: () -> U
     ChameleonSheet(onDismiss = onLater) { hide ->
         NewSpeciesSheetBody(
             art = species.art,
-            tint = speciesTint(species.id),
+            tint = speciesTint(species.art),
             overline = stringResource(R.string.species_new_overline),
             name = species.name,
             latin = species.latin,

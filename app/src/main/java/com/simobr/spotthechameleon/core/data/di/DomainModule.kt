@@ -5,6 +5,7 @@ import com.simobr.spotthechameleon.core.data.time.SystemClock
 import com.simobr.spotthechameleon.core.domain.ads.AdPolicy
 import com.simobr.spotthechameleon.core.domain.board.BoardGenerator
 import com.simobr.spotthechameleon.core.domain.hide.TodaysHide
+import com.simobr.spotthechameleon.core.domain.tutorial.TutorialBoard
 import com.simobr.spotthechameleon.core.domain.level.LevelTable
 import com.simobr.spotthechameleon.core.domain.run.RunReducer
 import com.simobr.spotthechameleon.core.domain.time.Clock
@@ -35,6 +36,10 @@ abstract class DomainModule {
         @Provides
         @Singleton
         fun todaysHide(generator: BoardGenerator): TodaysHide = TodaysHide(generator)
+
+        @Provides
+        @Singleton
+        fun tutorialBoard(generator: BoardGenerator): TutorialBoard = TutorialBoard(generator)
 
         @Provides
         @Singleton

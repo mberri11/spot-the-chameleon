@@ -117,6 +117,19 @@ def todays_hide(yyyymmdd: int, cvd=False):
     rng = SplitMix64(fnv1a64('hide-%d' % yyyymmdd))
     return [make_board(rng, b + 2, cvd) for b in range(1, 21)]
 
+TUTORIAL_LEVEL = 3          # caption 01: level 3 difficulty (3x3, blend 17, lightness, Leaf)
+TUTORIAL_SEED = fnv1a64('tutorial')
+
+def tutorial_board(layout=0, cvd=False):
+    """01/02 tutorial (P11): one fixed board; layout k > 0 (02 Back -> 01, "same board, new layout")
+    keeps the colours and moves the chameleon to another tile, drawn from the same RNG."""
+    rng = SplitMix64(TUTORIAL_SEED)
+    b = make_board(rng, TUTORIAL_LEVEL, cvd); n = b['grid']; idx = b['oddIndex']
+    for _ in range(layout):
+        j = rng.next_int(n * n - 1); idx = j + 1 if j >= idx else j
+    b = dict(b); b['oddIndex'] = idx
+    return b
+
 def tile_dp(n, width=360):
     return (width - 32 - 6 * (n - 1)) / n
 
@@ -127,9 +140,11 @@ CANVAS_FIXTURES = [  # L4 rows: (base, odd, ΔE shown on canvas)
     ('#B593DC', '#C08FD3', 2.13)]
 
 def golden():
-    # _cvd cases first, so every existing line of the golden file stays byte-identical.
+    # New cases go first, so every existing line of the golden file stays byte-identical.
     r = SplitMix64(42)
-    g = {'huntSeed42_cvd': [make_board(r, lv, cvd=True) for lv in (1, 6, 12, 17, 25, 34, 40)],
+    g = {'tutorial': [tutorial_board(k) for k in range(4)],
+         'tutorial_cvd': [tutorial_board(k, cvd=True) for k in range(4)],
+         'huntSeed42_cvd': [make_board(r, lv, cvd=True) for lv in (1, 6, 12, 17, 25, 34, 40)],
          'todaysHide_cvd': {str(d): todays_hide(d, cvd=True) for d in (20261203, 20270101)}}
     g.update({'canvasFixtures': [{'base': b, 'odd': o, 'canvas': e, 'ref': round(delta_e100(b, o), 2)} for b, o, e in CANVAS_FIXTURES],
          'tileDp360': {n: round(tile_dp(n), 2) for n in range(2, 9)},

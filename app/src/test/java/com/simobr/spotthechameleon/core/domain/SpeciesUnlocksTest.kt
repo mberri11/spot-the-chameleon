@@ -1,14 +1,12 @@
 package com.simobr.spotthechameleon.core.domain
 
 import com.simobr.spotthechameleon.core.domain.content.SpeciesColors
-import com.simobr.spotthechameleon.core.domain.content.SpeciesEntry
 import com.simobr.spotthechameleon.core.domain.content.SpeciesUnlock
 import com.simobr.spotthechameleon.core.domain.fieldguide.SpeciesUnlocks
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** L9: Hunt species at their level, Today's Hide species at their hide count, never a TODO_* slot. */
+/** L9: Hunt species at their level, Today's Hide species at their hide count. */
 class SpeciesUnlocksTest {
 
     private val all = TestContent.species.species
@@ -37,10 +35,11 @@ class SpeciesUnlocksTest {
     }
 
     @Test
-    fun todoSlotsAreNeverAwardedEvenFarPastTheirCondition() {
+    fun farPastEveryConditionAll24AreDueHuntThenHideLadderLowestFirst() {
         val ids = due(level = 99, hides = 99)
-        assertTrue(ids.none { it.startsWith(SpeciesEntry.TODO_PREFIX) })
-        assertEquals(7, ids.size)
+        assertEquals(24, ids.size)
+        assertEquals(ids.size, ids.toSet().size)
+        assertEquals(all.sortedBy { it.unlock.at }.map { it.id }, ids)
     }
 
     @Test
@@ -51,15 +50,11 @@ class SpeciesUnlocksTest {
 
     @Test
     fun aSlotFilledInLaterIsCaughtUpAtTheNextRunEnd() {
-        // TODO_hunt_21 becomes a drawn species in a later content drop; the player reached 24 long ago.
-        val filled = all.map {
-            if (it.id == "TODO_hunt_21") {
-                it.copy(id = "new_21", name = "New", latin = "Novus", colors = SpeciesColors("#000000", "#111111", "#222222"), pattern = "none")
-            } else {
-                it
-            }
-        }
-        val found = all.filter { !it.isTodo && it.unlock.by == "hunt" }.map { it.id }.toSet()
+        // Hunt 21 arrives in a later content drop; the player reached 24 before it existed.
+        val before = all.filter { !(it.unlock.by == "hunt" && it.unlock.at == 21) }
+        val found = before.filter { it.unlock.by == "hunt" && it.unlock.at <= 24 }.map { it.id }.toSet()
+        val filled = before + all.first { it.unlock.by == "hunt" && it.unlock.at == 21 }
+            .copy(id = "new_21", name = "New", latin = "Novus", colors = SpeciesColors("#000000", "#111111", "#222222"), pattern = "none")
         assertEquals(listOf("new_21"), SpeciesUnlocks.due(filled, found, levelReached = 24, hides = 0).map { it.id })
         assertEquals(SpeciesUnlock("hunt", 21), filled.first { it.id == "new_21" }.unlock)
     }

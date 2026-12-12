@@ -121,7 +121,7 @@ fun HomeScreen(
                     count = stringResource(R.string.home_guide_count, state.guideFound, state.guideTotal),
                     fraction = if (state.guideTotal == 0) 0f else state.guideFound.toFloat() / state.guideTotal,
                     thumbs = state.thumbs.map { t ->
-                        GuideThumb(t.art, if (t.id != null) speciesTint(t.id) else ChameleonColors.SpeciesTintUnfound)
+                        GuideThumb(t.art, speciesTint(t.art))
                     },
                     description = pluralStringResource(R.plurals.home_guide_open, state.guideFound, state.guideFound, state.guideTotal),
                     onClick = onGuide,

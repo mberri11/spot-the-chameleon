@@ -1,6 +1,6 @@
 {
- "version": 1,
- "rule": "24 slots: 12 Hunt (every 3 levels), 12 Today's Hide (every 3 hides). Every fact checked against the IUCN Red List before ship (factsChecked = true). Patterns: bands | spots | speckle | none.",
+ "version": 4,
+ "rule": "24 slots: 12 Hunt (every 3 levels), 12 Today's Hide (every 3 hides). Every fact checked against the IUCN Red List before ship (factsChecked = true). Each filled species has a tint (art panel colour). Patterns: bands | spots | speckle | none.",
  "species": [
   {
    "id": "panther",
@@ -17,8 +17,9 @@
     "accent": "#FF7A3D",
     "belly": "#9FE0F0"
    },
+   "tint": "#D9EEF7",
    "pattern": "bands",
-   "factsChecked": false
+   "factsChecked": true
   },
   {
    "id": "veiled",
@@ -35,6 +36,7 @@
     "accent": "#F2C53D",
     "belly": "#BFE58A"
    },
+   "tint": "#E4F3C4",
    "pattern": "bands",
    "factsChecked": false
   },
@@ -53,8 +55,9 @@
     "accent": "#B8E05A",
     "belly": "#CFF0A0"
    },
+   "tint": "#DDF3E4",
    "pattern": "none",
-   "factsChecked": false
+   "factsChecked": true
   },
   {
    "id": "carpet",
@@ -71,6 +74,7 @@
     "accent": "#F3E2A0",
     "belly": "#E9D27A"
    },
+   "tint": "#EEF2D6",
    "pattern": "spots",
    "factsChecked": false
   },
@@ -89,6 +93,7 @@
     "accent": "#F5E07A",
     "belly": "#CDE89A"
    },
+   "tint": "#E7F3D2",
    "pattern": "none",
    "factsChecked": false
   },
@@ -107,6 +112,7 @@
     "accent": "#F0B43C",
     "belly": "#A8DCCB"
    },
+   "tint": "#D8EFE9",
    "pattern": "none",
    "factsChecked": false
   },
@@ -125,246 +131,332 @@
     "accent": "#F08A3C",
     "belly": "#C9A57A"
    },
+   "tint": "#F1E6D6",
    "pattern": "speckle",
    "factsChecked": false
   },
   {
-   "id": "TODO_hunt_21",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "mellers",
+   "name": "Meller’s chameleon",
+   "latin": "Trioceros melleri",
+   "range": "Tanzania, Malawi & Mozambique",
+   "size": "Up to 61 cm",
    "unlock": {
     "by": "hunt",
     "at": 21
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#3E9A5A",
+    "accent": "#F2D04A",
+    "belly": "#BFE3A0"
+   },
+   "tint": "#E2F2DA",
+   "pattern": "bands",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hunt_24",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "labords",
+   "name": "Labord’s chameleon",
+   "latin": "Furcifer labordi",
+   "range": "Western Madagascar",
+   "size": "Body up to 11 cm",
    "unlock": {
     "by": "hunt",
     "at": 24
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#7E58B8",
+    "accent": "#FF8A3D",
+    "belly": "#D7C2F0"
+   },
+   "tint": "#ECE4F7",
+   "pattern": "spots",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hunt_27",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "oustalets",
+   "name": "Oustalet’s chameleon",
+   "latin": "Furcifer oustaleti",
+   "range": "Across Madagascar",
+   "size": "Up to 68.5 cm",
    "unlock": {
     "by": "hunt",
     "at": 27
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#8C7A52",
+    "accent": "#ECE5CF",
+    "belly": "#CDBF98"
+   },
+   "tint": "#EFEADB",
+   "pattern": "bands",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hunt_30",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "four_horned",
+   "name": "Four-horned chameleon",
+   "latin": "Trioceros quadricornis",
+   "range": "Highlands of Cameroon & SE Nigeria",
+   "size": "Up to 35 cm",
    "unlock": {
     "by": "hunt",
     "at": 30
    },
-   "colors": null,
-   "pattern": null,
+   "colors": {
+    "body": "#2F8FA0",
+    "accent": "#F4D03F",
+    "belly": "#A6DCE3"
+   },
+   "tint": "#DAEEF2",
+   "pattern": "none",
    "factsChecked": false
   },
   {
-   "id": "TODO_hunt_33",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "common",
+   "name": "Common chameleon",
+   "latin": "Chamaeleo chamaeleon",
+   "range": "Mediterranean, Morocco to Türkiye",
+   "size": "Up to 40 cm",
    "unlock": {
     "by": "hunt",
     "at": 33
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#8E9A3A",
+    "accent": "#F6E6A2",
+    "belly": "#D3D58F"
+   },
+   "tint": "#F1F1D8",
+   "pattern": "spots",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hunt_36",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "cape_dwarf",
+   "name": "Cape dwarf chameleon",
+   "latin": "Bradypodion pumilum",
+   "range": "South-western Cape, South Africa",
+   "size": "Over 15 cm",
    "unlock": {
     "by": "hunt",
     "at": 36
    },
-   "colors": null,
-   "pattern": null,
+   "colors": {
+    "body": "#4FAE46",
+    "accent": "#F28AA8",
+    "belly": "#C8EBA0"
+   },
+   "tint": "#E3F4D6",
+   "pattern": "bands",
    "factsChecked": false
   },
   {
-   "id": "TODO_hide_6",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "spectral_pygmy",
+   "name": "Spectral pygmy chameleon",
+   "latin": "Rhampholeon spectrum",
+   "range": "West-central African rainforest",
+   "size": "Up to 10 cm",
    "unlock": {
     "by": "hide",
     "at": 6
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#9A8466",
+    "accent": "#EADDC4",
+    "belly": "#C9B79A"
+   },
+   "tint": "#F0EADF",
+   "pattern": "speckle",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hide_9",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "brown_leaf",
+   "name": "Brown leaf chameleon",
+   "latin": "Brookesia superciliaris",
+   "range": "Eastern Madagascar",
+   "size": "Up to 10 cm",
    "unlock": {
     "by": "hide",
     "at": 9
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#8A5A3C",
+    "accent": "#D9A066",
+    "belly": "#B98A68"
+   },
+   "tint": "#F2E5DA",
+   "pattern": "speckle",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hide_12",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "bearded_pygmy",
+   "name": "Bearded pygmy chameleon",
+   "latin": "Rieppeleon brevicaudatus",
+   "range": "Eastern Tanzania & SE Kenya",
+   "size": "Up to 8 cm",
    "unlock": {
     "by": "hide",
     "at": 12
    },
-   "colors": null,
-   "pattern": null,
+   "colors": {
+    "body": "#8F8044",
+    "accent": "#F0C24A",
+    "belly": "#C8B880"
+   },
+   "tint": "#F0EBD6",
+   "pattern": "speckle",
    "factsChecked": false
   },
   {
-   "id": "TODO_hide_15",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "high_casqued",
+   "name": "High-casqued chameleon",
+   "latin": "Trioceros hoehnelii",
+   "range": "Highlands of Kenya & Uganda",
+   "size": "Up to 25 cm",
    "unlock": {
     "by": "hide",
     "at": 15
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#4E9E6B",
+    "accent": "#E6F08F",
+    "belly": "#BFE0B8"
+   },
+   "tint": "#E1F1E6",
+   "pattern": "none",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hide_18",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "globe_horned",
+   "name": "Globe-horned chameleon",
+   "latin": "Calumma globifer",
+   "range": "Eastern Madagascar highlands",
+   "size": "Up to 40 cm",
    "unlock": {
     "by": "hide",
     "at": 18
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#5C9A3A",
+    "accent": "#2F5D33",
+    "belly": "#C6E39A"
+   },
+   "tint": "#E6F1D9",
+   "pattern": "bands",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hide_21",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "lesser",
+   "name": "Lesser chameleon",
+   "latin": "Furcifer minor",
+   "range": "South-central Madagascar highlands",
+   "size": "Up to 24 cm",
    "unlock": {
     "by": "hide",
     "at": 21
    },
-   "colors": null,
-   "pattern": null,
+   "colors": {
+    "body": "#B8931F",
+    "accent": "#5A3F9E",
+    "belly": "#EAD98A"
+   },
+   "tint": "#F6F0D2",
+   "pattern": "spots",
    "factsChecked": false
   },
   {
-   "id": "TODO_hide_24",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "kilimanjaro",
+   "name": "Kilimanjaro two-horned chameleon",
+   "latin": "Kinyongia tavetana",
+   "range": "Southern Kenya & northern Tanzania",
+   "size": "Up to 24 cm",
    "unlock": {
     "by": "hide",
     "at": 24
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#6F8C5A",
+    "accent": "#BFD36A",
+    "belly": "#C3CFA4"
+   },
+   "tint": "#EBEFDF",
+   "pattern": "bands",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hide_27",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "namaqua",
+   "name": "Namaqua chameleon",
+   "latin": "Chamaeleo namaquensis",
+   "range": "Deserts of Namibia, South Africa & Angola",
+   "size": "Up to 25 cm",
    "unlock": {
     "by": "hide",
     "at": 27
    },
-   "colors": null,
-   "pattern": null,
+   "colors": {
+    "body": "#A9824F",
+    "accent": "#F1DDB0",
+    "belly": "#D9C29A"
+   },
+   "tint": "#F5EBDA",
+   "pattern": "spots",
    "factsChecked": false
   },
   {
-   "id": "TODO_hide_30",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "rosette_nosed",
+   "name": "Rosette-nosed chameleon",
+   "latin": "Rhampholeon spinosus",
+   "range": "Usambara Mountains, Tanzania",
+   "size": "Up to 5 cm",
    "unlock": {
     "by": "hide",
     "at": 30
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#7F8781",
+    "accent": "#C98B5A",
+    "belly": "#BFC4BE"
+   },
+   "tint": "#E2E9F2",
+   "pattern": "speckle",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hide_33",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "armoured_leaf",
+   "name": "Armoured leaf chameleon",
+   "latin": "Brookesia perarmata",
+   "range": "Tsingy de Bemaraha, Madagascar",
+   "size": "Up to 11 cm",
    "unlock": {
     "by": "hide",
     "at": 33
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#7E6A55",
+    "accent": "#D8C2A0",
+    "belly": "#B5A189"
+   },
+   "tint": "#EFEAE2",
+   "pattern": "spots",
+   "factsChecked": true
   },
   {
-   "id": "TODO_hide_36",
-   "name": null,
-   "latin": null,
-   "range": null,
-   "size": null,
+   "id": "tarzan",
+   "name": "Tarzan chameleon",
+   "latin": "Calumma tarzan",
+   "range": "Central-east Madagascar",
+   "size": "Up to 15 cm",
    "unlock": {
     "by": "hide",
     "at": 36
    },
-   "colors": null,
-   "pattern": null,
-   "factsChecked": false
+   "colors": {
+    "body": "#3FA74A",
+    "accent": "#F2E45A",
+    "belly": "#CDEFA0"
+   },
+   "tint": "#E4F5D8",
+   "pattern": "none",
+   "factsChecked": true
   }
  ]
 }

@@ -43,7 +43,7 @@ import java.time.LocalDate
 
 /**
  * P08 Today's Hide storage: saved at start and after every board, once a day (a killed hide is
- * never replayed), +10 once per hide, streak, Day 1, species at 3 hides (TODO slots never).
+ * never replayed), +10 once per hide, streak, Day 1, species at 3 and 6 hides.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = Application::class)
@@ -186,7 +186,7 @@ class HideBookTest {
     }
 
     @Test
-    fun theThirdHideFindsTheLeafChameleonAndTodoSlotsNever() = runBlocking {
+    fun theThirdHideFindsTheLeafChameleonTheSixthTheSpectralPygmy() = runBlocking {
         val p = progress()
         p.update { it.copy(dailyTotal = 2, dailyLastDate = nov29.minusDays(1), dailyStreak = 2) }
         val book = book(p)
@@ -194,15 +194,15 @@ class HideBookTest {
         val f = book.finish()!!
         assertEquals(listOf("brookesia_micra"), f.newSpecies)
         assertTrue("brookesia_micra" in p.progress.first().foundSpecies)
-        // Hide 6 is a TODO slot in content: never awarded.
+        // Hide 6: spectral_pygmy (content version 3).
         p.update { it.copy(dailyTotal = 5, dailyLastDate = nov29) }
         clock.today = nov29.plusDays(1)
         clock.nowMs = NOW + DAY_MS
         book.start(clock.today)
         val six = book.finish()!!
         assertEquals(6, six.stats.total)
-        assertEquals(emptyList<String>(), six.newSpecies)
-        assertFalse(p.progress.first().foundSpecies.any { it.startsWith("TODO") })
+        assertEquals(listOf("spectral_pygmy"), six.newSpecies)
+        assertTrue("spectral_pygmy" in p.progress.first().foundSpecies)
     }
 
     @Test

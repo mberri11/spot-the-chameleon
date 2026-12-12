@@ -202,4 +202,18 @@
     <string name="about_close">Close</string>
     <string name="support_email" translatable="false">TODO_EMAIL</string>
     <string name="privacy_policy_url" translatable="false">https://simobr-studio.github.io/spotthechameleon/privacy/</string>
+
+    <!-- 01 Onboarding – find it / 02 Tutorial – reveal, it gets harder -->
+    <string name="onboard_skip">Skip</string>
+    <string name="onboard_title">One of these tiles is a chameleon.</string>
+    <string name="onboard_body">It’s a tiny shade off from the rest. Tap it.</string>
+    <string name="onboard_show_me">Show me</string>
+    <!-- 01 / 02 page dots (TalkBack): page N of 3 (03 is the third, P12) -->
+    <string name="onboard_page">Page %1$d of %2$d</string>
+    <!-- 02: the player's time on 01, seconds with one decimal ("2.1") -->
+    <string name="tutorial_title">Got it! It hid for %1$.1f s.</string>
+    <string name="tutorial_harder">It gets harder every level</string>
+    <!-- 02 swatch pair label: level · blend (content/levels.json) -->
+    <string name="tutorial_pair">Level %1$d · %2$s</string>
+    <string name="tutorial_next">Next</string>
 </resources>

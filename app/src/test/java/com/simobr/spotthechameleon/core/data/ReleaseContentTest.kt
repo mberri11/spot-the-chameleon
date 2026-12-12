@@ -5,17 +5,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Ignore
 import org.junit.Test
 
-/** Ship gate for content/: no TODO slot, every fact checked against the IUCN Red List. */
+/**
+ * Ship gate for content/: every fact checked against the IUCN Red List. Stays ignored: 10 species
+ * are still factsChecked = false (a facts pass comes before P14).
+ */
 @Ignore("enable in P14")
 class ReleaseContentTest {
 
     private val species = TestContent.species.species
-
-    @Test
-    fun noTodoSpeciesSlotRemains() {
-        val todo = species.filter { it.isTodo }.map { it.id }
-        assertTrue("${todo.size} TODO slots in species.json: $todo", todo.isEmpty())
-    }
 
     @Test
     fun everySpeciesFactIsChecked() {

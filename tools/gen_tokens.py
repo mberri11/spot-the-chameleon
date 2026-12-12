@@ -24,6 +24,7 @@ SPECIES = os.path.join(ROOT, 'content', 'species.json')
 DRAWABLES = os.path.join(ROOT, 'design', 'android', 'drawable')
 SLOTS = ('body', 'accent', 'belly')
 SOURCE = os.path.join(ROOT, 'design', 'source', 'chameleon_design.html')
+HANDOFF = os.path.join(ROOT, 'design', 'DESIGN_HANDOFF.txt')
 KT = os.path.join(ROOT, 'app', 'src', 'main', 'java', 'com', 'simobr', 'spotthechameleon',
                   'core', 'designsystem', 'theme', 'Color.kt')
 XML = os.path.join(ROOT, 'app', 'src', 'main', 'res', 'values', 'colors.xml')
@@ -44,7 +45,8 @@ def xml_name(token_name):
 
 
 def design_source_text():
-    """The design HTML is a bundle: decode every text asset so hex values can be checked."""
+    """The design HTML is a bundle: decode every text asset so hex values can be checked. The canvas
+    text (DESIGN_HANDOFF.txt, with the LOGIC board's L4 example boards) counts as design source too."""
     html = open(SOURCE, encoding='utf-8').read()
     m = re.search(r'<script type="__bundler/manifest">\s*(.*?)\s*</script>', html, re.S)
     parts = [html]
@@ -53,6 +55,7 @@ def design_source_text():
             continue
         data = base64.b64decode(entry['data'])
         parts.append((gzip.decompress(data) if entry.get('compressed') else data).decode('utf-8', 'replace'))
+    parts.append(open(HANDOFF, encoding='utf-8').read())
     return '\n'.join(parts).upper()
 
 

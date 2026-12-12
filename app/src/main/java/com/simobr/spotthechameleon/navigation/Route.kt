@@ -19,7 +19,8 @@ enum class PlayMode(val mode: Mode) {
 sealed interface Route {
     @Serializable data object Onboarding : Route
 
-    @Serializable data object Tutorial : Route
+    /** 02 for 01's board [layout] (0 first, +1 after every Back), and the time it hid on 01. */
+    @Serializable data class Tutorial(val layout: Int = 0, val hidMs: Long = 0) : Route
 
     /** 03; the 04 UMP form is Google's dialog over it, not a route. */
     @Serializable data object AdsExplainer : Route
@@ -57,7 +58,7 @@ sealed interface Route {
     companion object {
         /** One instance of every route, in design order (for the debug walk-through). */
         val all: List<Route> = listOf(
-            Onboarding, Tutorial, AdsExplainer, Home,
+            Onboarding, Tutorial(), AdsExplainer, Home,
             Play(PlayMode.HUNT), Play(PlayMode.SPEED),
             RunOver(newBest = false), RunOver(newBest = true), RunOver(newBest = false, speed = true),
             HideIntro, HidePlay, HideResult, FieldGuide, SpeciesDetail(SAMPLE_SPECIES),
@@ -74,7 +75,7 @@ sealed interface Route {
 @StringRes
 fun Route.label(): Int = when (this) {
     Route.Onboarding -> R.string.shell_01
-    Route.Tutorial -> R.string.shell_02
+    is Route.Tutorial -> R.string.shell_02
     Route.AdsExplainer -> R.string.shell_03
     Route.Home -> R.string.shell_05
     is Route.Play -> when (mode) {

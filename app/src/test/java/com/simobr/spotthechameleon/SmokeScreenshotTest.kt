@@ -15,8 +15,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The app root at the design frame size: 360x800 dp at 3x (xxhdpi) = 1080x2400 px. Starts on 01
- * (still a placeholder): 05 is real since P10 and needs Hilt, which this test does not set up.
+ * The app root at the design frame size: 360x800 dp at 3x (xxhdpi) = 1080x2400 px. Starts on 03
+ * (still a placeholder until P12): 01 / 02 (P11) and 05 (P10) are real and need Hilt, which this
+ * test does not set up.
  */
 @OptIn(ExperimentalRoborazziApi::class)
 @RunWith(AndroidJUnit4::class)
@@ -29,7 +30,7 @@ class SmokeScreenshotTest {
 
     @Test
     fun smoke() {
-        composeRule.setContent { ChameleonRoot(startRoute = Route.Onboarding, onOnboardingDone = {}, onAmbience = {}) }
+        composeRule.setContent { ChameleonRoot(startRoute = Route.AdsExplainer, onOnboardingDone = {}, onAmbience = {}) }
         composeRule.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/_smoke.png")
     }
 }
