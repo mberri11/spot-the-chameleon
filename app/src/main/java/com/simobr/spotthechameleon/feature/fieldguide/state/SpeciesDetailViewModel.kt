@@ -33,7 +33,7 @@ data class SpeciesDetailUiState(
 
 /**
  * 20 Species detail for the route's species. Only a found, drawn species has a page
- * ([FieldGuide.canOpen]); for any other id (a TODO slot, not found yet) [uiState] holds null and
+ * ([FieldGuide.canOpen]); for any other id (unknown, not found yet) [uiState] holds null and
  * the screen goes back. Equip sets the equipped species (tick).
  */
 @HiltViewModel
@@ -50,18 +50,17 @@ class SpeciesDetailViewModel @Inject constructor(
     /** Absent = still loading; Present(null) = no page for this id. */
     val uiState: StateFlow<Loaded?> = progress.progress.map { p ->
         val entry = entries.firstOrNull { it.id == id }
-        val art = entry?.art()
         Loaded(
-            if (entry == null || art == null || !FieldGuide.canOpen(entries, p.foundSpecies, id)) {
+            if (entry == null || !FieldGuide.canOpen(entries, p.foundSpecies, id)) {
                 null
             } else {
                 SpeciesDetailUiState(
                     id = id,
-                    name = entry.name.orEmpty(),
-                    latin = entry.latin.orEmpty(),
-                    range = entry.range.orEmpty(),
-                    size = entry.size.orEmpty(),
-                    art = art,
+                    name = entry.name,
+                    latin = entry.latin,
+                    range = entry.range,
+                    size = entry.size,
+                    art = entry.art(),
                     byHides = entry.unlock.by == SpeciesUnlocks.BY_HIDE,
                     at = entry.unlock.at,
                     equipped = p.equipped == id,

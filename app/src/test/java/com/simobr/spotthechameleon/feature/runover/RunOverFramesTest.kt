@@ -67,7 +67,7 @@ class RunOverFramesTest(private val variant: FrameVariant) {
                 ChameleonSheet(onDismiss = {}) { _ ->
                     NewSpeciesSheetBody(
                         art = sp.art,
-                        tint = speciesTint(sp.id),
+                        tint = speciesTint(sp.art),
                         overline = stringResource(R.string.species_new_overline),
                         name = sp.name,
                         latin = sp.latin,

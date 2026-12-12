@@ -40,7 +40,7 @@ sealed interface FieldGuideEvent {
     /** A found species: 20. */
     data class Open(val id: String) : FieldGuideEvent
 
-    /** Not found yet (a TODO slot too): the snackbar with its condition, no detail page. */
+    /** Not found yet: the snackbar with its condition, no detail page. */
     data class Locked(val condition: GuideCondition) : FieldGuideEvent
 }
 

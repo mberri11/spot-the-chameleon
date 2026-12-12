@@ -9,7 +9,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** 19 from the live content/species.json: 7 drawn species + 17 TODO slots, 12 per tab. */
+/** 19 from the live content/species.json: 24 species, 12 per tab. */
 class FieldGuideTest {
 
     private val entries = TestContent.species.species
@@ -36,18 +36,19 @@ class FieldGuideTest {
     }
 
     @Test
-    fun aTodoSlotIsAlwaysLockedNeverOpenedNeverEquippedNeverCounted() {
-        val cheat = frame19Found + "TODO_hunt_21" + "TODO_hide_6"
-        val hunt = FieldGuide.cells(entries, cheat, "TODO_hunt_21", hides = 40, GuideTab.HUNT)
-        val todo = hunt.first { it.id == "TODO_hunt_21" }
-        assertFalse(todo.found)
-        assertFalse(todo.equipped)
-        assertNull(todo.art)
-        assertNull(todo.name)
-        assertEquals(GuideCondition.ReachLevel(21), todo.condition)
-        assertFalse(FieldGuide.canOpen(entries, cheat, "TODO_hunt_21"))
-        assertEquals(6, FieldGuide.foundIn(entries, cheat, GuideTab.HUNT))
-        assertEquals(1, FieldGuide.foundIn(entries, cheat, GuideTab.HIDE))
+    fun aLockedCellHasNoNameNoArtAndIsNeverEquippedOrCounted() {
+        val withUnknown = frame19Found + "no_such_id"
+        val hunt = FieldGuide.cells(entries, withUnknown, "mellers", hides = 40, GuideTab.HUNT)
+        val locked = hunt.first { it.at == 21 }
+        assertFalse(locked.found)
+        assertFalse(locked.equipped)
+        assertNull(locked.art)
+        assertNull(locked.name)
+        assertEquals(GuideCondition.ReachLevel(21), locked.condition)
+        assertFalse(FieldGuide.canOpen(entries, withUnknown, locked.id))
+        assertFalse(FieldGuide.canOpen(entries, withUnknown, "no_such_id"))
+        assertEquals(6, FieldGuide.foundIn(entries, withUnknown, GuideTab.HUNT))
+        assertEquals(1, FieldGuide.foundIn(entries, withUnknown, GuideTab.HIDE))
     }
 
     @Test
@@ -73,8 +74,8 @@ class FieldGuideTest {
         val order = linkedSetOf("veiled", "panther", "jacksons", "carpet", "brookesia_micra", "flap_necked", "parsons")
         assertEquals(7, FieldGuide.foundTotal(entries, order))
         assertEquals(listOf("parsons", "flap_necked", "brookesia_micra", "carpet"), FieldGuide.recent(entries, order).map { it.id })
-        // TODO slots and unknown ids never show; fewer than four found gives fewer.
-        assertEquals(listOf("veiled"), FieldGuide.recent(entries, linkedSetOf("veiled", "TODO_hunt_21", "nope")).map { it.id })
-        assertEquals(1, FieldGuide.foundTotal(entries, linkedSetOf("veiled", "TODO_hunt_21")))
+        // Unknown ids never show; fewer than four found gives fewer.
+        assertEquals(listOf("veiled"), FieldGuide.recent(entries, linkedSetOf("veiled", "nope")).map { it.id })
+        assertEquals(1, FieldGuide.foundTotal(entries, linkedSetOf("veiled", "nope")))
     }
 }

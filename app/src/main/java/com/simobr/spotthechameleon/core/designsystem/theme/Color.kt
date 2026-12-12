@@ -56,21 +56,7 @@ object ChameleonColors {
     val ErrorToastText = Color(0xFF8A1240)
     /** squinted tile: tile greyed out by Squint */
     val SquintedTile = Color(0xFFCFCABF)
-    /** species tint veiled: 15 / 20 species art panel: veiled */
-    val SpeciesTintVeiled = Color(0xFFE4F3C4)
-    /** species tint panther: 15 / 20 species art panel: panther */
-    val SpeciesTintPanther = Color(0xFFD9EEF7)
-    /** species tint jacksons: 15 / 20 species art panel: jacksons */
-    val SpeciesTintJacksons = Color(0xFFDDF3E4)
-    /** species tint carpet: 15 / 20 species art panel: carpet */
-    val SpeciesTintCarpet = Color(0xFFEEF2D6)
-    /** species tint flap necked: 15 / 20 species art panel: flap_necked */
-    val SpeciesTintFlapNecked = Color(0xFFE7F3D2)
-    /** species tint parsons: 15 / 20 species art panel: parsons */
-    val SpeciesTintParsons = Color(0xFFD8EFE9)
-    /** species tint brookesia micra: 15 / 20 species art panel: brookesia_micra */
-    val SpeciesTintBrookesiaMicra = Color(0xFFF1E6D6)
-    /** species tint unfound: 19 slot not found yet; 15 fallback for a species with no tint */
+    /** species tint unfound: 19 slot not found yet; fallback for a species with no tint (species tints come from content/species.json, version 3) */
     val SpeciesTintUnfound = Color(0xFFECEFDF)
     /** streak dot missed: 16 streak row: a day outside the streak */
     val StreakDotMissed = Color(0xFFC4CCBF)

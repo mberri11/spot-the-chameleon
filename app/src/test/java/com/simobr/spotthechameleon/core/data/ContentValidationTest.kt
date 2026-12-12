@@ -22,7 +22,6 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,8 +31,8 @@ import kotlin.math.abs
 
 /**
  * Every file in content/, strictly decoded (unknown keys fail), plus the semantic checks: ids
- * resolve, nothing orphaned, counts as the content says. TODO_* species slots are allowed until
- * P14 (see ReleaseContentTest).
+ * resolve, nothing orphaned, counts as the content says. factsChecked = false is allowed until
+ * the facts pass before P14 (see ReleaseContentTest).
  */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = Application::class)
@@ -105,43 +104,57 @@ class ContentValidationTest {
     // ---- species.json ---------------------------------------------------------------------
 
     @Test
-    fun twentyFourSlotsTwelveHuntTwelveHideEveryThree() {
+    fun version3TwentyFourUniqueSpecies() {
+        assertEquals(3, TestContent.species.version)
         assertEquals(24, species.size)
-        assertEquals(species.size, species.map { it.id }.toSet().size)
-        val everyThree = (3..36 step 3).toList()
-        assertEquals(everyThree, species.filter { it.unlock.by == HUNT }.map { it.unlock.at }.sorted())
-        assertEquals(everyThree, species.filter { it.unlock.by == HIDE }.map { it.unlock.at }.sorted())
+        assertEquals("unique ids", species.size, species.map { it.id }.toSet().size)
+        val checked = species.count { it.factsChecked }
+        println("CONTENT species.json: ${species.size} species, factsChecked $checked, unchecked ${species.filterNot { it.factsChecked }.map { it.id }}")
+        assertEquals(14, checked)
+    }
+
+    @Test
+    fun noTodoLeftInSpeciesJson() {
+        val raw = TestContent.text(ContentJson.SPECIES_FILE)
+        assertEquals("\"TODO_ occurrences", 0, Regex("\"TODO_").findAll(raw).count())
+        assertTrue(species.none { it.id.startsWith(TODO) || it.name.startsWith(TODO) })
+    }
+
+    /** Unlock ladder: Hunt = the starter (veiled, level 3) + 6..36 step 3; Today's Hide 3..36 step 3. */
+    @Test
+    fun unlockLadderHuntAndHideEveryThree() {
         assertTrue(species.all { it.unlock.by == HUNT || it.unlock.by == HIDE })
+        val hunt = species.filter { it.unlock.by == HUNT }
+        assertEquals(3, hunt.single { it.id == DEFAULT_EQUIPPED }.unlock.at)
+        assertEquals((6..36 step 3).toList(), hunt.filter { it.id != DEFAULT_EQUIPPED }.map { it.unlock.at }.sorted())
+        assertEquals((3..36 step 3).toList(), species.filter { it.unlock.by == HIDE }.map { it.unlock.at }.sorted())
     }
 
     @Test
-    fun todoSlotsAreAllowedForNowAndEmpty() {
-        val todo = species.filter { it.isTodo }
-        println("CONTENT species.json TODO slots: ${todo.size} (${todo.joinToString { it.id }})")
-        assertEquals(17, todo.size)
-        todo.forEach { s ->
-            assertNull(s.id, s.name)
-            assertNull(s.id, s.latin)
-            assertNull(s.id, s.range)
-            assertNull(s.id, s.size)
-            assertNull(s.id, s.colors)
-            assertNull(s.id, s.pattern)
-        }
-    }
-
-    @Test
-    fun everyDrawnSpeciesIsComplete() {
-        species.filterNot { it.isTodo }.forEach { s ->
-            listOf(s.name, s.latin, s.range, s.size).forEach { assertFalse("${s.id} text", it.isNullOrBlank()) }
-            val c = assertNotNullOf(s.id, s.colors)
+    fun everySpeciesIsComplete() {
+        species.forEach { s ->
+            listOf(s.name, s.latin, s.range, s.size).forEach { assertFalse("${s.id} text", it.isBlank()) }
+            val c = s.colors
             listOf(c.body, c.accent, c.belly).forEach { assertTrue("${s.id} colour $it", OkLab.isHex(it)) }
             assertNotNull("${s.id} pattern ${s.pattern}", SpeciesPattern.fromKey(s.pattern))
         }
     }
 
+    /** Every tint is a valid colour, and the body reads on it: WCAG contrast body vs tint >= 2.2:1. */
     @Test
-    fun everyDrawnSpeciesHasATemplateDrawable() {
-        species.filterNot { it.isTodo }.forEach { s ->
+    fun everyTintIsValidAndTheBodyReadsOnIt() {
+        val ratios = species.map { s ->
+            assertTrue("${s.id} tint ${s.tint}", OkLab.isHex(s.tint))
+            s.id to contrast(s.colors.body, s.tint)
+        }
+        ratios.forEach { (id, r) -> assertTrue("$id body vs tint $r", r >= MIN_BODY_TINT_CONTRAST) }
+        val low = ratios.minBy { it.second }
+        println("CONTENT tint contrast: lowest ${low.first} ${"%.3f".format(low.second)}:1")
+    }
+
+    @Test
+    fun everySpeciesHasATemplateDrawable() {
+        species.forEach { s ->
             val pattern = SpeciesPattern.fromKey(s.pattern)!!
             val template = ChameleonPattern.entries.single { it.name.equals(pattern.key, ignoreCase = true) }
             val id = chameleonTemplateDrawable(template)
@@ -162,9 +175,19 @@ class ContentValidationTest {
         }
     }
 
-    private fun <T : Any> assertNotNullOf(message: String, value: T?): T {
-        assertNotNull(message, value)
-        return value!!
+    /** WCAG 2 contrast ratio of two "#RRGGBB" colours. */
+    private fun contrast(a: String, b: String): Double {
+        val la = luminance(a)
+        val lb = luminance(b)
+        return (maxOf(la, lb) + WCAG_FLARE) / (minOf(la, lb) + WCAG_FLARE)
+    }
+
+    private fun luminance(hex: String): Double {
+        val (r, g, b) = listOf(1, 3, 5).map { i ->
+            val c = hex.substring(i, i + 2).toInt(16) / 255.0
+            if (c <= 0.04045) c / 12.92 else StrictMath.pow((c + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
     }
 
     private companion object {
@@ -176,5 +199,8 @@ class ContentValidationTest {
         const val WIDTH_DP = 360.0
         const val HALF_TENTH = 0.05 + 1e-9
         const val FULL_TURN = 360.0
+        const val TODO = "TODO_"
+        const val MIN_BODY_TINT_CONTRAST = 2.2
+        const val WCAG_FLARE = 0.05
     }
 }

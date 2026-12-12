@@ -56,7 +56,7 @@ fun SpeciesDetailScreen(state: SpeciesDetailUiState, onBack: () -> Unit, onEquip
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(speciesTint(state.id), ChameleonTheme.shapes.speciesHeader)
+                    .background(speciesTint(state.art), ChameleonTheme.shapes.speciesHeader)
                     .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets(top = spacing.safeTop)).only(WindowInsetsSides.Top))
                     .padding(bottom = sizes.speciesArtBottom),
             ) {

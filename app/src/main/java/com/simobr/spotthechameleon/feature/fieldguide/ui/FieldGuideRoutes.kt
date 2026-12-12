@@ -51,7 +51,7 @@ fun FieldGuideRoute(
     FieldGuideScreen(ui, viewModel::onTab, viewModel::onCell, snackbar, modifier, bottomBar)
 }
 
-/** 20 wired to [SpeciesDetailViewModel]. No page for this species (not found, a TODO slot) → [onBack]. */
+/** 20 wired to [SpeciesDetailViewModel]. No page for this species (not found, unknown id) → [onBack]. */
 @Composable
 fun SpeciesDetailRoute(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: SpeciesDetailViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()

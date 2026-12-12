@@ -80,11 +80,11 @@ class FieldGuideFramesTest(private val variant: FrameVariant) {
         val p = entries.first { it.id == "panther" }
         val state = SpeciesDetailUiState(
             id = p.id,
-            name = p.name.orEmpty(),
-            latin = p.latin.orEmpty(),
-            range = p.range.orEmpty(),
-            size = p.size.orEmpty(),
-            art = requireNotNull(p.art()),
+            name = p.name,
+            latin = p.latin,
+            range = p.range,
+            size = p.size,
+            art = p.art(),
             byHides = false,
             at = p.unlock.at,
             equipped = true,
