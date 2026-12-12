@@ -7,6 +7,7 @@ import com.simobr.spotthechameleon.core.audio.AudioController
 import com.simobr.spotthechameleon.core.data.content.ContentRepository
 import com.simobr.spotthechameleon.core.data.hide.HideBooks
 import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
+import com.simobr.spotthechameleon.core.data.settings.SettingsRepository
 import com.simobr.spotthechameleon.core.domain.content.artOf
 import com.simobr.spotthechameleon.core.domain.crickets.Purchase
 import com.simobr.spotthechameleon.core.domain.hide.HideReducer
@@ -22,6 +23,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -55,6 +57,7 @@ class HidePlayViewModel @Inject constructor(
     content: ContentRepository,
     private val audio: AudioController,
     private val haptics: Haptics,
+    private val settings: SettingsRepository,
 ) : ViewModel() {
 
     private val book = books.of(savedState)
@@ -89,7 +92,7 @@ class HidePlayViewModel @Inject constructor(
             val s = HideSession(
                 reducer = HideReducer(),
                 date = date,
-                boards = todaysHide.boards(date),
+                boards = todaysHide.boards(date, settings.settings.first().cvdFriendly),
                 habitatOf = { levels.spec(it).habitat.name },
                 scope = viewModelScope,
                 spendSquint = book::spendSquint,

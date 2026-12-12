@@ -72,12 +72,29 @@ def pick_hue(rng, ranges):
         u -= b - a
     return ranges[-1][1] % 360
 
-def make_board(rng, level):
+def make_board(rng, level, cvd=False):
+    """cvd (Settings.cvdFriendly, P10 fixes): the shifted channel is always L, with the blend the drawn
+    channel gives. The channel and sign draws consume the RNG as without cvd. So that the chameleon's
+    position and every later board never move, the RNG ends where the non-cvd board leaves it and
+    oddIndex is the non-cvd board's (computed on a copy of the RNG); only the colours come from the
+    L-only attempt loop. A board whose drawn channel is already L is identical with cvd on or off."""
+    if cvd:
+        twin = SplitMix64(0); twin.s = rng.s
+        ref = make_board(twin, level)
+        if ref['channel'] == 'L':
+            rng.s = twin.s; return ref
+        b = _make_board(rng, level, force_l=True)
+        b['oddIndex'] = ref['oddIndex']; rng.s = twin.s
+        return b
+    return _make_board(rng, level)
+
+def _make_board(rng, level, force_l=False):
     row = level_row(level); n = row['grid']
     (L0, L1), (C0, C1), hues = HABITAT[row['habitat']]
     channel = CHANNELS[row['channels']][rng.next_int(len(CHANNELS[row['channels']]))]
     sign = 1 if rng.next_int(2) == 0 else -1
     blend = row['blend'] * SCALE[channel]; d = blend / 100
+    if force_l: channel = 'L'
     for attempt in range(64):
         L, C, h = uni(rng, L0, L1), uni(rng, C0, C1), pick_hue(rng, hues)
         base = lch_to_lab(L, C, h)
@@ -96,9 +113,9 @@ def make_board(rng, level):
                     'oddIndex': rng.next_int(n * n), 'timeS': row['timeS'], 'attempts': attempt + 1}
     raise RuntimeError('no board after 64 attempts')
 
-def todays_hide(yyyymmdd: int):
+def todays_hide(yyyymmdd: int, cvd=False):
     rng = SplitMix64(fnv1a64('hide-%d' % yyyymmdd))
-    return [make_board(rng, b + 2) for b in range(1, 21)]
+    return [make_board(rng, b + 2, cvd) for b in range(1, 21)]
 
 def tile_dp(n, width=360):
     return (width - 32 - 6 * (n - 1)) / n
@@ -110,11 +127,15 @@ CANVAS_FIXTURES = [  # L4 rows: (base, odd, ΔE shown on canvas)
     ('#B593DC', '#C08FD3', 2.13)]
 
 def golden():
-    g = {'canvasFixtures': [{'base': b, 'odd': o, 'canvas': e, 'ref': round(delta_e100(b, o), 2)} for b, o, e in CANVAS_FIXTURES],
+    # _cvd cases first, so every existing line of the golden file stays byte-identical.
+    r = SplitMix64(42)
+    g = {'huntSeed42_cvd': [make_board(r, lv, cvd=True) for lv in (1, 6, 12, 17, 25, 34, 40)],
+         'todaysHide_cvd': {str(d): todays_hide(d, cvd=True) for d in (20261203, 20270101)}}
+    g.update({'canvasFixtures': [{'base': b, 'odd': o, 'canvas': e, 'ref': round(delta_e100(b, o), 2)} for b, o, e in CANVAS_FIXTURES],
          'tileDp360': {n: round(tile_dp(n), 2) for n in range(2, 9)},
          'tileDp320': {n: round(tile_dp(n, 320), 2) for n in range(2, 9)},
          'todaysHide': {str(d): todays_hide(d) for d in (20261203, 20270101)},
-         'huntSeed42': []}
+         'huntSeed42': []})
     r = SplitMix64(42); g['huntSeed42'] = [make_board(r, lv) for lv in (1, 6, 12, 17, 25, 34, 40)]
     return g
 

@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import com.simobr.spotthechameleon.R
@@ -203,3 +204,10 @@ data class ChameleonTypography(
         "progress" to progress, "rowSub" to rowSub,
     )
 }
+
+/**
+ * A species name (15, 19, 20; P10 fixes): automatic hyphenation, so a long name such as
+ * "Flap-necked chameleon" breaks at its hyphen instead of mid-word when the line is short
+ * (320 dp, font scale 1.3).
+ */
+fun TextStyle.speciesName(): TextStyle = copy(hyphens = Hyphens.Auto)

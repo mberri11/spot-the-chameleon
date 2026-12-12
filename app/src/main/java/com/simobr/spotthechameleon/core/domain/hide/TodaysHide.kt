@@ -13,11 +13,12 @@ import java.time.LocalDate
  */
 class TodaysHide(private val generator: BoardGenerator) {
 
-    fun boards(date: LocalDate): List<Board> = boards(yyyymmdd(date))
+    /** [cvd] = Settings.cvdFriendly: L-only colours, the same tiles and blends (BoardGenerator.makeBoard). */
+    fun boards(date: LocalDate, cvd: Boolean = false): List<Board> = boards(yyyymmdd(date), cvd)
 
-    fun boards(yyyymmdd: Int): List<Board> {
+    fun boards(yyyymmdd: Int, cvd: Boolean = false): List<Board> {
         val rng = SplitMix64(seed(yyyymmdd))
-        return (1..BOARDS).map { b -> generator.makeBoard(rng, levelFor(b)) }
+        return (1..BOARDS).map { b -> generator.makeBoard(rng, levelFor(b), cvd) }
     }
 
     companion object {

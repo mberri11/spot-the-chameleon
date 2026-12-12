@@ -15,13 +15,35 @@ import kotlin.math.min
  */
 class BoardGenerator(private val levels: LevelTable) {
 
-    fun makeBoard(rng: SplitMix64, level: Int): Board {
+    /**
+     * [cvd] = Settings.cvdFriendly (P10 fixes, caption 23: "boards use lightness only; blend values
+     * unchanged"): the shifted channel is always L, with the blend the drawn channel gives. The
+     * channel and sign draws consume [rng] as without cvd. So that the chameleon's tile and every
+     * later board never move, [rng] ends where the non-cvd board leaves it and oddIndex is the
+     * non-cvd board's (made on a copy of [rng]); only the colours come from the L-only attempt loop.
+     * A board whose drawn channel is already L is the same with cvd on or off.
+     */
+    fun makeBoard(rng: SplitMix64, level: Int, cvd: Boolean = false): Board {
+        if (!cvd) return generate(rng, level, forceLightness = false)
+        val twin = rng.copy()
+        val reference = generate(twin, level, forceLightness = false)
+        if (reference.channel == Channel.L) {
+            rng.resumeFrom(twin)
+            return reference
+        }
+        val board = generate(rng, level, forceLightness = true)
+        rng.resumeFrom(twin)
+        return board.copy(oddIndex = reference.oddIndex)
+    }
+
+    private fun generate(rng: SplitMix64, level: Int, forceLightness: Boolean): Board {
         val spec = levels.spec(level)
         val n = spec.grid
         val habitat = spec.habitat
-        val channel = spec.channels[rng.nextInt(spec.channels.size)]
+        val drawn = spec.channels[rng.nextInt(spec.channels.size)]
         val sign = if (rng.nextInt(2) == 0) 1 else -1
-        val blend = spec.blend * levels.channelScale(channel)
+        val blend = spec.blend * levels.channelScale(drawn)
+        val channel = if (forceLightness) Channel.L else drawn
         val d = blend / 100
 
         repeat(MAX_ATTEMPTS) { attempt ->

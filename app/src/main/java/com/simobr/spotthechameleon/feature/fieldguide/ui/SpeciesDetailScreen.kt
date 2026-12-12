@@ -32,6 +32,7 @@ import com.simobr.spotthechameleon.core.designsystem.component.ChameleonIconButt
 import com.simobr.spotthechameleon.core.designsystem.component.FactRow
 import com.simobr.spotthechameleon.core.designsystem.component.SpeciesOnBranch
 import com.simobr.spotthechameleon.core.designsystem.component.speciesTint
+import com.simobr.spotthechameleon.core.designsystem.theme.speciesName
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.designsystem.theme.containerKey
@@ -69,7 +70,7 @@ fun SpeciesDetailScreen(state: SpeciesDetailUiState, onBack: () -> Unit, onEquip
             }
             Text(
                 state.name,
-                style = type.headline,
+                style = type.headline.speciesName(),
                 color = ChameleonColors.Ink,
                 modifier = Modifier
                     .padding(top = sizes.speciesNameTop, start = spacing.screenMarginText, end = spacing.screenMarginText)

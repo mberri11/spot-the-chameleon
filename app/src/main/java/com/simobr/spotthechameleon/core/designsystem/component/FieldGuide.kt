@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import com.simobr.spotthechameleon.core.designsystem.theme.speciesName
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
 import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
@@ -79,10 +80,11 @@ fun SpeciesCell(
         }
         Text(
             name,
-            style = ChameleonTheme.type.cellName,
+            style = ChameleonTheme.type.cellName.speciesName(),
             color = if (art != null) ChameleonColors.Ink else ChameleonColors.Ink3,
             textAlign = TextAlign.Center,
-            maxLines = 2,
+            // No line cap: the box is two lines tall at least; at 320 dp × font 1.3 a hyphenated
+            // name ("Flap-/necked/chameleon") needs a third line rather than being cut.
             modifier = Modifier
                 .padding(top = sizes.guideCellNameTop, start = sizes.guideCellNamePaddingH, end = sizes.guideCellNamePaddingH)
                 .heightIn(min = sizes.guideCellNameHeight),
