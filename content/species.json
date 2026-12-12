@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "rule": "24 slots: 12 Hunt (every 3 levels), 12 Today's Hide (every 3 hides). Every fact checked against the IUCN Red List before ship (factsChecked = true). Each filled species has a tint (art panel colour). Patterns: bands | spots | speckle | none.",
  "species": [
   {
@@ -413,10 +413,10 @@
    },
    "colors": {
     "body": "#7F8781",
-    "accent": "#E3E6DF",
+    "accent": "#C98B5A",
     "belly": "#BFC4BE"
    },
-   "tint": "#EDEFEC",
+   "tint": "#E2E9F2",
    "pattern": "speckle",
    "factsChecked": true
   },

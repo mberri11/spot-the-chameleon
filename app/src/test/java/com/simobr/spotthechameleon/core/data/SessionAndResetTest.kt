@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.simobr.spotthechameleon.core.data.crickets.CricketsRepository
 import com.simobr.spotthechameleon.core.data.db.ChameleonDatabase
 import com.simobr.spotthechameleon.core.data.di.DataModule
+import com.simobr.spotthechameleon.core.data.onboarding.Onboarding
 import com.simobr.spotthechameleon.core.data.progress.Progress
 import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
 import com.simobr.spotthechameleon.core.data.reset.ResetProgress
@@ -26,6 +27,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -149,6 +152,18 @@ class SessionAndResetTest {
         assertEquals(setOf("veiled"), progress.progress.first().foundSpecies) // the starter stays found
         assertEquals("veiled", progress.progress.first().equipped)
         assertEquals(settingsBefore, settings.settings.first())
+    }
+
+    /** P11 fixes: onboarded lives in Progress; reset keeps it, so 01 / 02 never come back. */
+    @Test
+    fun resetKeepsOnboardedSoOnboardingStaysDone() = runBlocking {
+        val onboarding = Onboarding(progress)
+        onboarding.finish()
+        progress.update { it.copy(bestLevel = 7) }
+        ResetProgress(db, progress, crickets, Dispatchers.IO).invoke()
+        assertTrue(progress.progress.first().onboarded)
+        assertFalse(onboarding.active.first())
+        assertEquals(0, progress.progress.first().bestLevel)
     }
 
     @Test

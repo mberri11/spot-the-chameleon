@@ -104,8 +104,8 @@ class ContentValidationTest {
     // ---- species.json ---------------------------------------------------------------------
 
     @Test
-    fun version3TwentyFourUniqueSpecies() {
-        assertEquals(3, TestContent.species.version)
+    fun version4TwentyFourUniqueSpecies() {
+        assertEquals(4, TestContent.species.version)
         assertEquals(24, species.size)
         assertEquals("unique ids", species.size, species.map { it.id }.toSet().size)
         val checked = species.count { it.factsChecked }

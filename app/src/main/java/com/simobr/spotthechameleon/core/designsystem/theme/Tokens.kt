@@ -526,6 +526,8 @@ object ChameleonSizes {
     val speciesFactHeight: Dp = 60.dp
     val speciesFactGap: Dp = 8.dp
     val speciesFactPaddingH: Dp = 16.dp
+    /** P11 fixes: the card grows with its text (font 1.3 × 320 dp), 12 dp above and below it. */
+    val speciesFactPaddingV: Dp = 12.dp
     val speciesFactIcon: Dp = 22.dp
     val speciesFactTextStart: Dp = 14.dp
 

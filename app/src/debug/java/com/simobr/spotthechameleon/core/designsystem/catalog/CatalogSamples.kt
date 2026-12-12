@@ -44,7 +44,7 @@ internal object CatalogSamples {
         "lesser" to ChameleonPalette(Color(0xFFB8931F), Color(0xFF5A3F9E), Color(0xFFEAD98A)),
         "kilimanjaro" to ChameleonPalette(Color(0xFF6F8C5A), Color(0xFFBFD36A), Color(0xFFC3CFA4)),
         "namaqua" to ChameleonPalette(Color(0xFFA9824F), Color(0xFFF1DDB0), Color(0xFFD9C29A)),
-        "rosette_nosed" to ChameleonPalette(Color(0xFF7F8781), Color(0xFFE3E6DF), Color(0xFFBFC4BE)),
+        "rosette_nosed" to ChameleonPalette(Color(0xFF7F8781), Color(0xFFC98B5A), Color(0xFFBFC4BE)),
         "armoured_leaf" to ChameleonPalette(Color(0xFF7E6A55), Color(0xFFD8C2A0), Color(0xFFB5A189)),
         "tarzan" to ChameleonPalette(Color(0xFF3FA74A), Color(0xFFF2E45A), Color(0xFFCDEFA0)),
     )
