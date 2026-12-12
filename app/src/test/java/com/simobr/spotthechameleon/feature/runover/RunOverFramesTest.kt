@@ -7,11 +7,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
-import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonSheet
 import com.simobr.spotthechameleon.core.designsystem.component.NewSpeciesSheetBody
@@ -23,6 +21,9 @@ import com.simobr.spotthechameleon.feature.runover.ui.RunOverActions
 import com.simobr.spotthechameleon.feature.runover.ui.RunOverScreen
 import androidx.compose.ui.res.stringResource
 import org.junit.Rule
+import com.simobr.spotthechameleon.FrameVariant
+import org.junit.rules.RuleChain
+import org.robolectric.ParameterizedRobolectricTestRunner
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -30,13 +31,15 @@ import org.robolectric.annotation.GraphicsMode
 
 /** Roborazzi, one image per design frame (file name = frame name), 360 × 800 dp at 3×, after the entry motion. */
 @OptIn(ExperimentalRoborazziApi::class)
-@RunWith(AndroidJUnit4::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w360dp-h800dp-port-xxhdpi", application = Application::class)
-class RunOverFramesTest {
+class RunOverFramesTest(private val variant: FrameVariant) {
+
+    private val compose = createComposeRule()
 
     @get:Rule
-    val compose = createComposeRule()
+    val rules: RuleChain = variant.around(compose)
 
     private val noop = RunOverActions({}, {}, {}, {}, {}, {}, {}, {})
 
@@ -44,7 +47,7 @@ class RunOverFramesTest {
         compose.mainClock.autoAdvance = false
         compose.setContent { ChameleonTheme(reduceMotion = false) { RunOverScreen(state, noop) } }
         compose.mainClock.advanceTimeBy(SETTLED_MS) // entry, count-up, badge and the confetti fall are over
-        compose.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
+        compose.onRoot().captureRoboImage(variant.path(name))
     }
 
     @Test
@@ -79,10 +82,14 @@ class RunOverFramesTest {
         }
         compose.mainClock.advanceTimeBy(SETTLED_MS)
         compose.waitForIdle()
-        captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/15_new-species-found-sheet.png")
+        captureScreenRoboImage(variant.path("15_new-species-found-sheet"))
     }
 
-    private companion object {
-        const val SETTLED_MS = 2_000L
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants(): List<Array<Any>> = FrameVariant.all()
+        private const val SETTLED_MS = 2_000L
     }
 }

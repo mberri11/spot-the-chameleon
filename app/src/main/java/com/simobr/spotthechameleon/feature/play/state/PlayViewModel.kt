@@ -11,6 +11,7 @@ import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
 import com.simobr.spotthechameleon.core.data.progress.Progress
 import com.simobr.spotthechameleon.core.data.run.RunEnd
 import com.simobr.spotthechameleon.core.data.run.RunSeeds
+import com.simobr.spotthechameleon.core.data.settings.LoadedSettings
 import com.simobr.spotthechameleon.core.domain.board.BoardGenerator
 import com.simobr.spotthechameleon.core.domain.content.SpeciesArt
 import com.simobr.spotthechameleon.core.domain.content.artOf
@@ -66,6 +67,7 @@ class PlayViewModel @Inject constructor(
     private val audio: AudioController,
     private val haptics: Haptics,
     private val runEnd: RunEnd,
+    settings: LoadedSettings,
 ) : ViewModel() {
 
     private val session = PlaySession(
@@ -77,6 +79,7 @@ class PlayViewModel @Inject constructor(
         scope = viewModelScope,
         spendSquint = { crickets.spend(Purchase.SQUINT) },
         feedback = ::feedback,
+        cvdFriendly = settings::cvdFriendly,
     )
 
     private val species = content.species

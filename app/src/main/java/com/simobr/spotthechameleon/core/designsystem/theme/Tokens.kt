@@ -70,6 +70,8 @@ object ChameleonRadii {
     val unlockBar: Dp = 4.dp
     /** 20: the art header's bottom corners, radius 28 (= xl). */
     val speciesHeader: Dp = 28.dp
+    /** 05 Field Guide card progress bar: 6 dp tall, radius 3. */
+    val guideBar: Dp = 3.dp
 }
 
 /**
@@ -177,6 +179,17 @@ data class ChameleonMotion(val reduced: Boolean = false) {
     /** 18: squares fill left to right, 30 ms stagger; each fill takes [short]. */
     val resultSquareStagger: Int get() = d(30)
 
+    // Home (caption 05)
+    /** 05: crickets +n: the chip scales 1 → 1.15 → 1 in 300 ms (overshoot); the number counts up 400 ms. */
+    val cricketsPop: Int get() = d(300)
+    val cricketsCount: Int get() = d(400)
+
+    // Field Guide (captions 19, 20)
+    /** 19: tab switch fade-through 200 ms. */
+    val fadeThrough: Int get() = d(200)
+    /** 20: container transform from the grid cell, 350 ms emphasized. */
+    val containerTransform: Int get() = d(350)
+
     private fun d(ms: Int) = if (reduced) 0 else ms
 
     companion object {
@@ -210,6 +223,15 @@ data class ChameleonMotion(val reduced: Boolean = false) {
         const val sharedAxisSmall = 0.8f
         const val sharedAxisLarge = 1.1f
         const val sharedAxisFadeSplit = 0.35f
+
+        /**
+         * Material fade-through (caption 19): the old content fades out over the first 35 % of the
+         * duration ([sharedAxisFadeSplit]); the new one fades in and grows 0.92 → 1 over the rest.
+         */
+        const val fadeThroughFrom = 0.92f
+
+        /** 05: crickets chip peak scale. */
+        const val cricketsPopPeak = 1.15f
 
         /** 01/06: tile pop-in starts at 0.8. */
         const val tilePopFrom = 0.8f
@@ -273,9 +295,63 @@ object ChameleonSizes {
     val chipPaddingEnd: Dp = 12.dp
     val chipGap: Dp = 6.dp
 
-    // Navigation bar (05 spec): item icon 24, label 12/16; 26: "Field Guide" → "Guide" at font ≥ 1.3× and width < 360 dp.
+    // Navigation bar (specs 05 / 19 / 23): 88 dp as drawn, the system navigation inset added below it.
+    // Each item: a 64 × 32 pill (radius 16) 12 dp from the top, 24 dp icon, 12/16 label 4 dp under the pill.
+    // 26: "Field Guide" → "Guide" at font ≥ 1.3× and width < 360 dp.
+    val navBarHeight: Dp = 88.dp
+    val navItemTop: Dp = 12.dp
+    val navPillWidth: Dp = 64.dp
+    val navPillHeight: Dp = 32.dp
+    val navLabelTop: Dp = 4.dp
     val navShortLabelBelowWidth: Dp = 360.dp
     const val NAV_SHORT_LABEL_FONT_SCALE = 1.3f
+
+    // 05 Home (spec 05): header content-height on Jungle (radius 28 at the bottom), then a column of
+    // cards 16 dp in, 12 dp apart.
+    val homeTitlePaddingStart: Dp = 20.dp
+    val homeTitlePaddingEnd: Dp = 16.dp
+    val homeTitleRowHeight: Dp = 56.dp
+    val homeHeroTop: Dp = 4.dp
+    val homeHeroWidth: Dp = 270.dp
+    val homeBestTop: Dp = 8.dp
+    val homeHeaderBottom: Dp = 16.dp
+    /** Header leaves: 120 dp at top 40, 20 dp past the right edge; 96 dp at top 96, 24 dp past the left. */
+    val homeLeafLarge: Dp = 120.dp
+    val homeLeafLargeTop: Dp = 40.dp
+    val homeLeafLargeOverhang: Dp = 20.dp
+    val homeLeafSmall: Dp = 96.dp
+    val homeLeafSmallTop: Dp = 96.dp
+    val homeLeafSmallOverhang: Dp = 24.dp
+    val homeGap: Dp = 12.dp
+    val homeChipGap: Dp = 8.dp
+    /** Today's Hide card: padding 12 (16 at the start), 44 dp Sun badge, Play pill 40 dp tall, 18 dp in. */
+    val homeCardPadding: Dp = 12.dp
+    val homeCardPaddingStart: Dp = 16.dp
+    val homeHideBadge: Dp = 44.dp
+    val homeHideTextGap: Dp = 2.dp
+    val homePlayHeight: Dp = 40.dp
+    val homePlayPaddingH: Dp = 18.dp
+    /** Field Guide card: padding 14 / 12 (16 at the start), 10 dp between rows, 6 dp bar, 52 dp thumbnails. */
+    val homeGuidePaddingV: Dp = 14.dp
+    val homeGuideGap: Dp = 10.dp
+    val homeGuideHeaderGap: Dp = 8.dp
+    val homeGuideChevron: Dp = 20.dp
+    val homeGuideBar: Dp = 6.dp
+    val homeThumbGap: Dp = 8.dp
+    val homeThumbHeight: Dp = 52.dp
+    val homeThumbArt: Dp = 56.dp
+
+    // 23 Settings (spec 23): title block padding 32 / 20 / 4; cards 16 dp in, 16 dp apart.
+    val settingsTitleBottom: Dp = 4.dp
+    val settingsGap: Dp = 16.dp
+    val settingsToggleRowHeight: Dp = 80.dp
+    val settingsLinkRowHeight: Dp = 56.dp
+    val settingsRowPaddingH: Dp = 16.dp
+    val settingsRowGap: Dp = 14.dp
+    val settingsIcon: Dp = 22.dp
+    val settingsEndIcon: Dp = 18.dp
+    val settingsDivider: Dp = 1.dp
+    val dialogGap: Dp = 12.dp
 
     // Board (LOGIC L3: 6 dp gap)
     val boardGap: Dp = 6.dp

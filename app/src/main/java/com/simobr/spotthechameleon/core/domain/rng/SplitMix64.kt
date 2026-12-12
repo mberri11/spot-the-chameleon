@@ -19,6 +19,14 @@ class SplitMix64(seed: Long) {
     fun nextInt(bound: Int): Int = ((next() ushr 1) % bound).toInt()
 
     fun nextDouble(): Double = (next() ushr 11).toDouble() * (1.0 / (1L shl 53))
+
+    /** An independent copy at the same point of the sequence. */
+    fun copy(): SplitMix64 = SplitMix64(0).also { it.s = s }
+
+    /** Continues from where [other] is (same sequence position from here on). */
+    fun resumeFrom(other: SplitMix64) {
+        s = other.s
+    }
 }
 
 /** FNV-1a 64-bit over the UTF-8 bytes of [s] (tools/ref/rng.py). */

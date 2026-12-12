@@ -18,6 +18,9 @@ import com.simobr.spotthechameleon.AppRunOverScreen
 import com.simobr.spotthechameleon.AppHideScreens
 import com.simobr.spotthechameleon.AppGuideScreens
 import com.simobr.spotthechameleon.AppSheets
+import com.simobr.spotthechameleon.AppHomeScreen
+import com.simobr.spotthechameleon.AppSettingsScreen
+import com.simobr.spotthechameleon.navigation.AppBoardBrightness
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.audio.AudioController
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
@@ -71,6 +74,9 @@ class RouteListActivity : ComponentActivity() {
                     guideScreens = AppGuideScreens,
                     sheets = AppSheets,
                     modifier = Modifier.fillMaxSize().background(ChameleonColors.Surface),
+                    homeScreen = AppHomeScreen,
+                    settingsScreen = AppSettingsScreen,
+                    boardBrightness = AppBoardBrightness,
                 ) {
                     composable<RouteListRoute> {
                         PlaceholderScreen(

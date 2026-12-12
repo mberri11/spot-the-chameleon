@@ -109,6 +109,8 @@ class PlaySession(
     private val scope: CoroutineScope,
     private val spendSquint: suspend () -> SpendDecision,
     private val feedback: (PlayFeedback) -> Unit,
+    /** Settings.cvdFriendly, read at every deal: lightness-only boards (BoardGenerator.makeBoard). */
+    private val cvdFriendly: () -> Boolean = { false },
 ) {
     private var run: RunState = RunState.Dealing(startLevel, RunReducer.START_LIVES, secondChanceUsed = false)
     private var boardIndex = 0
@@ -294,7 +296,7 @@ class PlaySession(
 
     private fun newBoard(level: Int): Board {
         boardRng = BoardSeeds.rng(runSeed, boardIndex)
-        return generator.makeBoard(boardRng, level)
+        return generator.makeBoard(boardRng, level, cvdFriendly())
     }
 
     private fun pause(event: RunEvent, reason: PauseReason) {

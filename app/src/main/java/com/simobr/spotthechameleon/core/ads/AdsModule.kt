@@ -10,4 +10,7 @@ import dagger.hilt.components.SingletonComponent
 abstract class AdsModule {
     @Binds
     abstract fun rewarded(impl: NoRewardedAds): RewardedAds
+
+    @Binds
+    abstract fun privacyOptions(impl: UmpPrivacyOptions): PrivacyOptions
 }

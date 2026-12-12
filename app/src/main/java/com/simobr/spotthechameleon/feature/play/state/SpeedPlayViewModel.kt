@@ -10,6 +10,7 @@ import com.simobr.spotthechameleon.core.data.progress.Progress
 import com.simobr.spotthechameleon.core.data.progress.ProgressRepository
 import com.simobr.spotthechameleon.core.data.run.RunSeeds
 import com.simobr.spotthechameleon.core.data.run.SpeedEnd
+import com.simobr.spotthechameleon.core.data.settings.LoadedSettings
 import com.simobr.spotthechameleon.core.domain.board.BoardGenerator
 import com.simobr.spotthechameleon.core.domain.content.artOf
 import com.simobr.spotthechameleon.core.domain.crickets.Purchase
@@ -46,6 +47,7 @@ class SpeedPlayViewModel @Inject constructor(
     private val audio: AudioController,
     private val haptics: Haptics,
     private val speedEnd: SpeedEnd,
+    settings: LoadedSettings,
 ) : ViewModel() {
 
     private val session = SpeedSession(
@@ -54,6 +56,7 @@ class SpeedPlayViewModel @Inject constructor(
         levels = levels,
         runSeed = savedState.get<Long>(ARG_SEED) ?: seeds.next(),
         scope = viewModelScope,
+        cvdFriendly = settings::cvdFriendly,
         feedback = { PlayFeedbackPlayer.play(it, audio, haptics) },
     )
 

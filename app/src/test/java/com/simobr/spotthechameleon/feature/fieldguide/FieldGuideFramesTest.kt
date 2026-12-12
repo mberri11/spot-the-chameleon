@@ -5,9 +5,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.simobr.spotthechameleon.R
 import com.simobr.spotthechameleon.core.designsystem.component.ChameleonNavigationBar
 import com.simobr.spotthechameleon.core.designsystem.component.NavItem
@@ -21,19 +19,24 @@ import com.simobr.spotthechameleon.feature.fieldguide.state.SpeciesDetailUiState
 import com.simobr.spotthechameleon.feature.fieldguide.ui.FieldGuideScreen
 import com.simobr.spotthechameleon.feature.fieldguide.ui.SpeciesDetailScreen
 import org.junit.Rule
+import com.simobr.spotthechameleon.FrameVariant
+import org.junit.rules.RuleChain
+import org.robolectric.ParameterizedRobolectricTestRunner
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** Roborazzi, one image per design frame (file name = frame name), 360 × 800 dp at 3×. */
-@RunWith(AndroidJUnit4::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w360dp-h800dp-port-xxhdpi", application = Application::class)
-class FieldGuideFramesTest {
+class FieldGuideFramesTest(private val variant: FrameVariant) {
+
+    private val compose = createComposeRule()
 
     @get:Rule
-    val compose = createComposeRule()
+    val rules: RuleChain = variant.around(compose)
 
     private val entries = TestContent.species.species
 
@@ -68,7 +71,7 @@ class FieldGuideFramesTest {
                 }
             }
         }
-        compose.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/19_field-guide-collection.png")
+        compose.onRoot().captureRoboImage(variant.path("19_field-guide-collection"))
     }
 
     /** Frame 20: Panther, found at level 6, equipped. */
@@ -87,6 +90,12 @@ class FieldGuideFramesTest {
             equipped = true,
         )
         compose.setContent { ChameleonTheme(reduceMotion = false) { SpeciesDetailScreen(state, {}, {}) } }
-        compose.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/20_species-detail-equipped.png")
+        compose.onRoot().captureRoboImage(variant.path("20_species-detail-equipped"))
+    }
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants(): List<Array<Any>> = FrameVariant.all()
     }
 }

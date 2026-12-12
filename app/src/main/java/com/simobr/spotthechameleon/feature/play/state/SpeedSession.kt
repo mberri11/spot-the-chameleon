@@ -31,6 +31,8 @@ class SpeedSession(
     private val levels: LevelTable,
     private val runSeed: Long,
     private val scope: CoroutineScope,
+    /** Settings.cvdFriendly, read at every deal: lightness-only boards (BoardGenerator.makeBoard). */
+    private val cvdFriendly: () -> Boolean = { false },
     private val feedback: (PlayFeedback) -> Unit,
 ) {
     private var run: SpeedRunState = reducer.start()
@@ -134,7 +136,7 @@ class SpeedSession(
         }
     }
 
-    private fun board(level: Int): Board = generator.makeBoard(BoardSeeds.rng(runSeed, level - 1), level)
+    private fun board(level: Int): Board = generator.makeBoard(BoardSeeds.rng(runSeed, level - 1), level, cvdFriendly())
 
     private fun stateFor(board: Board, phase: Phase) = PlayState(
         level = board.level,

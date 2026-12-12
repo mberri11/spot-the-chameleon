@@ -32,21 +32,25 @@ import com.simobr.spotthechameleon.core.designsystem.component.ChameleonIconButt
 import com.simobr.spotthechameleon.core.designsystem.component.FactRow
 import com.simobr.spotthechameleon.core.designsystem.component.SpeciesOnBranch
 import com.simobr.spotthechameleon.core.designsystem.component.speciesTint
+import com.simobr.spotthechameleon.core.designsystem.theme.speciesName
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
+import com.simobr.spotthechameleon.core.designsystem.theme.containerKey
+import com.simobr.spotthechameleon.core.designsystem.theme.containerTransform
 import com.simobr.spotthechameleon.feature.fieldguide.state.SpeciesDetailUiState
 
 /**
  * 20 Species detail, stateless: the tinted header with ← and the species on its branch (P07 rule),
  * name, latin, the facts as content has them (Lives in, Size) and how it was found; at the bottom
- * Equip (filled Jungle) or Equipped (tonal, disabled).
+ * Equip (filled Jungle) or Equipped (tonal, disabled). The page is the end of the container transform
+ * from its 19 cell (350 ms; predictive back shrinks it toward the cell).
  */
 @Composable
 fun SpeciesDetailScreen(state: SpeciesDetailUiState, onBack: () -> Unit, onEquip: () -> Unit, modifier: Modifier = Modifier) {
     val sizes = ChameleonTheme.sizes
     val spacing = ChameleonTheme.spacing
     val type = ChameleonTheme.type
-    Column(modifier.fillMaxSize().background(ChameleonColors.Surface)) {
+    Column(modifier.containerTransform(containerKey(SPECIES_KEY, state.id)).fillMaxSize().background(ChameleonColors.Surface)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -66,7 +70,7 @@ fun SpeciesDetailScreen(state: SpeciesDetailUiState, onBack: () -> Unit, onEquip
             }
             Text(
                 state.name,
-                style = type.headline,
+                style = type.headline.speciesName(),
                 color = ChameleonColors.Ink,
                 modifier = Modifier
                     .padding(top = sizes.speciesNameTop, start = spacing.screenMarginText, end = spacing.screenMarginText)

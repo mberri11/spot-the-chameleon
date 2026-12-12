@@ -8,7 +8,14 @@ import androidx.navigation.compose.rememberNavController
 import com.simobr.spotthechameleon.core.audio.AmbienceLevel
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
+import com.simobr.spotthechameleon.core.domain.crickets.Mode
+import com.simobr.spotthechameleon.feature.home.ui.HomeActions
+import com.simobr.spotthechameleon.feature.home.ui.HomeRoute
+import com.simobr.spotthechameleon.feature.settings.ui.SettingsRoute
+import com.simobr.spotthechameleon.navigation.AppBoardBrightness
 import com.simobr.spotthechameleon.navigation.ChameleonNavHost
+import com.simobr.spotthechameleon.navigation.HomeScreenSlot
+import com.simobr.spotthechameleon.navigation.SettingsScreenSlot
 import com.simobr.spotthechameleon.navigation.GuideScreensSlot
 import com.simobr.spotthechameleon.navigation.HideScreensSlot
 import com.simobr.spotthechameleon.navigation.SheetsSlot
@@ -48,9 +55,31 @@ fun ChameleonRoot(
             guideScreens = AppGuideScreens,
             sheets = AppSheets,
             modifier = modifier.fillMaxSize().background(ChameleonColors.Surface),
+            homeScreen = AppHomeScreen,
+            settingsScreen = AppSettingsScreen,
+            boardBrightness = AppBoardBrightness,
         )
     }
 }
+
+/** The real 05. */
+val AppHomeScreen = HomeScreenSlot { nav, bottomBar ->
+    HomeRoute(
+        actions = HomeActions(
+            onPlay = { mode -> nav.onPlay(mode.toPlayMode()) },
+            onCrickets = nav.onCrickets,
+            onLocked = { mode -> nav.onLocked(mode.toPlayMode()) },
+            onHide = nav.onHide,
+            onGuide = nav.onGuide,
+        ),
+        bottomBar = bottomBar,
+    )
+}
+
+private fun Mode.toPlayMode(): PlayMode = PlayMode.entries.first { it.mode == this }
+
+/** The real 23. */
+val AppSettingsScreen = SettingsScreenSlot { bottomBar -> SettingsRoute(bottomBar = bottomBar) }
 
 /** The real 06–12. */
 val AppPlayScreen = PlayScreenSlot { mode, onRunOver, onOpenCrickets ->

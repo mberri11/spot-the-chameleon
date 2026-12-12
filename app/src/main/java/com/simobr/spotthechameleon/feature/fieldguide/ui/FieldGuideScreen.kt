@@ -1,7 +1,6 @@
 package com.simobr.spotthechameleon.feature.fieldguide.ui
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +38,9 @@ import com.simobr.spotthechameleon.core.designsystem.component.SpeciesCell
 import com.simobr.spotthechameleon.core.designsystem.component.speciesTint
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonColors
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonTheme
+import com.simobr.spotthechameleon.core.designsystem.theme.FadeThrough
+import com.simobr.spotthechameleon.core.designsystem.theme.containerKey
+import com.simobr.spotthechameleon.core.designsystem.theme.containerTransform
 import com.simobr.spotthechameleon.core.domain.fieldguide.GuideCell
 import com.simobr.spotthechameleon.core.domain.fieldguide.GuideCondition
 import com.simobr.spotthechameleon.core.domain.fieldguide.GuideTab
@@ -47,7 +49,7 @@ import com.simobr.spotthechameleon.feature.fieldguide.state.FieldGuideUiState
 /**
  * 19 Field Guide, stateless: title and "7 / 24 found", the Hunt / Today's Hide filter chips, the
  * grid (3 columns, 4 at ≥ 600 dp), the snackbar for a cell not found yet, [bottomBar] (the app's
- * NavigationBar). Tab switch: fade-through 200 ms.
+ * NavigationBar). Tab switch: fade-through 200 ms. A found cell is the start of 20's container transform.
  */
 @Composable
 fun FieldGuideScreen(
@@ -85,7 +87,8 @@ fun FieldGuideScreen(
                 modifier = Modifier.padding(horizontal = sizes.guideMarginH),
             )
             Box(Modifier.weight(1f)) {
-                Crossfade(state.tab, animationSpec = tween(ChameleonTheme.motion.short), label = "guide tab") { tab ->
+                val fadeThrough = FadeThrough(ChameleonTheme.motion)
+                AnimatedContent(state.tab, transitionSpec = fadeThrough.spec(), label = "guide tab") { tab ->
                     Grid(state.cellsOf(tab), onCell)
                 }
                 SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter)) { ChameleonSnackbar(it.visuals.message) }
@@ -122,6 +125,8 @@ private fun Grid(cells: List<GuideCell>, onCell: (GuideCell) -> Unit) {
                         else -> stringResource(R.string.guide_cell, name, condition)
                     },
                     onClick = { onCell(cell) },
+                    // Only a found cell opens 20, so only it takes part in the container transform.
+                    modifier = if (cell.found) Modifier.containerTransform(containerKey(SPECIES_KEY, cell.id)) else Modifier,
                 )
             }
         }
@@ -136,6 +141,9 @@ fun conditionText(condition: GuideCondition): String = when (condition) {
     is GuideCondition.Hides -> pluralStringResource(R.plurals.guide_hides, condition.hides, condition.hides)
     is GuideCondition.MoreHides -> pluralStringResource(R.plurals.guide_more_hides, condition.more, condition.more)
 }
+
+/** Container-transform key kind shared with 20. */
+internal const val SPECIES_KEY = "species"
 
 private const val COLUMNS = 3
 private const val WIDE_COLUMNS = 4

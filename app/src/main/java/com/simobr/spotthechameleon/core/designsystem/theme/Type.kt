@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import com.simobr.spotthechameleon.R
@@ -182,6 +183,10 @@ data class ChameleonTypography(
     val small: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.Normal, 20f),
     /** 22 "14 of 40 crickets" / "26 to go": 600 14/20, tabular figures. */
     val progress: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.SemiBold, 20f, tabular = true),
+
+    // ---- Settings (spec 23) ----
+    /** 23 row subtitle "Pops, chirps and jungle ambience" and "Version 1.0.0": 400 12/16. */
+    val rowSub: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 12f, FontWeight.Normal, 16f),
 ) {
     /** Every style by name, for the line-height and font-resolution tests. */
     fun all(): Map<String, TextStyle> = linkedMapOf(
@@ -196,6 +201,13 @@ data class ChameleonTypography(
         "nextHide" to nextHide, "posterScore" to posterScore, "posterScoreOf" to posterScoreOf,
         "screenTitle" to screenTitle, "counter" to counter, "cellName" to cellName, "cellCond" to cellCond, "fact" to fact,
         "earn" to earn, "earnValue" to earnValue, "balanceLabel" to balanceLabel, "labelValue" to labelValue, "small" to small,
-        "progress" to progress,
+        "progress" to progress, "rowSub" to rowSub,
     )
 }
+
+/**
+ * A species name (15, 19, 20; P10 fixes): automatic hyphenation, so a long name such as
+ * "Flap-necked chameleon" breaks at its hyphen instead of mid-word when the line is short
+ * (320 dp, font scale 1.3).
+ */
+fun TextStyle.speciesName(): TextStyle = copy(hyphens = Hyphens.Auto)

@@ -73,6 +73,21 @@ object FieldGuide {
     fun foundIn(entries: List<SpeciesEntry>, found: Set<String>, tab: GuideTab): Int =
         entries.count { it.unlock.by == tab.by && isFound(it, found) }
 
+    /** 05 / 19 counter: found species over both tabs (TODO slots never count). */
+    fun foundTotal(entries: List<SpeciesEntry>, found: Set<String>): Int = entries.count { isFound(it, found) }
+
+    /**
+     * 05 Field Guide card: the last [count] found species, newest first. [found] keeps the order
+     * the species were found in (run end and hide finish append to it).
+     */
+    fun recent(entries: List<SpeciesEntry>, found: Set<String>, count: Int = HOME_THUMBS): List<SpeciesEntry> {
+        val byId = entries.associateBy { it.id }
+        return found.toList().asReversed().mapNotNull { id -> byId[id]?.takeIf { isFound(it, found) } }.take(count)
+    }
+
+    /** 05: four thumbnails in the Field Guide card. */
+    const val HOME_THUMBS = 4
+
     fun slotsIn(entries: List<SpeciesEntry>, tab: GuideTab): Int = entries.count { it.unlock.by == tab.by }
 
     /** 20 opens only for a found, drawn species. */

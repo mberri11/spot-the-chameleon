@@ -5,6 +5,7 @@ import com.simobr.spotthechameleon.core.domain.board.BoardGenerator
 import com.simobr.spotthechameleon.core.domain.board.GridGeometry
 import com.simobr.spotthechameleon.core.domain.color.OkLab
 import com.simobr.spotthechameleon.core.domain.hide.TodaysHide
+import com.simobr.spotthechameleon.core.domain.level.Channel
 import com.simobr.spotthechameleon.core.domain.rng.SplitMix64
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -33,7 +34,10 @@ class GoldenTest {
 
     @Test
     fun goldenHasExactlyTheKnownSections() {
-        assertEquals(setOf("canvasFixtures", "tileDp360", "tileDp320", "todaysHide", "huntSeed42"), golden.keys)
+        assertEquals(
+            setOf("huntSeed42_cvd", "todaysHide_cvd", "canvasFixtures", "tileDp360", "tileDp320", "todaysHide", "huntSeed42"),
+            golden.keys,
+        )
     }
 
     @Test
@@ -88,6 +92,69 @@ class GoldenTest {
         println("GOLDEN huntSeed42: ${boards.size} boards reproduced (levels ${boards.map { it.level }})")
     }
 
+    @Test
+    fun todaysHideBoardsCvd() {
+        val hide = TodaysHide(generator)
+        val days = golden.getValue("todaysHide_cvd").jsonObject
+        assertEquals(listOf("20261203", "20270101"), days.keys.toList())
+        days.forEach { (yyyymmdd, expected) ->
+            val boards = hide.boards(yyyymmdd.toInt(), cvd = true)
+            assertBoards("todaysHide_cvd[$yyyymmdd]", expected.jsonArray, boards)
+            println("GOLDEN todaysHide_cvd[$yyyymmdd]: ${boards.size} boards reproduced")
+        }
+    }
+
+    @Test
+    fun huntSeed42Cvd() {
+        val expected = golden.getValue("huntSeed42_cvd").jsonArray
+        val rng = SplitMix64(HUNT_SEED)
+        val boards = expected.map { generator.makeBoard(rng, it.jsonObject.getValue("level").jsonPrimitive.int, cvd = true) }
+        assertBoards("huntSeed42_cvd", expected, boards)
+        println("GOLDEN huntSeed42_cvd: ${boards.size} boards reproduced")
+    }
+
+    /** cvd: ΔC = ΔH = 0 (lightness only), the same blend and the same chameleon tile as without cvd. */
+    @Test
+    fun cvdBoardsAreLightnessOnlySameBlendSamePosition() {
+        val hide = TodaysHide(generator)
+        val pairs = mutableListOf<Pair<Board, Board>>()
+        for (day in listOf(20261203, 20270101, 20261211, 20270615)) pairs += hide.boards(day).zip(hide.boards(day, cvd = true))
+        for (seed in 1L..40L) {
+            val plain = SplitMix64(seed)
+            val cvd = SplitMix64(seed)
+            for (level in 1..45) pairs += generator.makeBoard(plain, level) to generator.makeBoard(cvd, level, cvd = true)
+            assertEquals("seed $seed: rng ends at the same point", plain.next(), cvd.next())
+        }
+        var maxDc = 0.0
+        var maxDh = 0.0
+        var nonL = 0
+        pairs.forEach { (plain, cvd) ->
+            val where = "level ${plain.level} ${plain.base}/${plain.odd}"
+            assertEquals(where, Channel.L, cvd.channel)
+            assertEquals(where, plain.oddIndex, cvd.oddIndex)
+            assertEquals(where, plain.blend, cvd.blend, 0.0)
+            assertTrue(where, abs(cvd.deltaE100 - cvd.blend) <= TestContent.levels.verifyTolerance)
+            if (plain.channel != Channel.L) nonL++ else assertEquals(where, plain, cvd)
+            // ΔC and ΔH of the unrounded LCh shift are 0 by construction; on the 8-bit colours they
+            // are rounding only: measure them.
+            val (_, cb, hb) = lch(cvd.base)
+            val (_, co, ho) = lch(cvd.odd)
+            maxDc = maxOf(maxDc, abs(cb - co) * 100)
+            maxDh = maxOf(maxDh, abs(2 * StrictMath.sqrt(cb * co) * StrictMath.sin(StrictMath.toRadians(hueDiff(hb, ho)) / 2)) * 100)
+        }
+        println("CVD: ${pairs.size} board pairs, $nonL with a C or H channel turned to L; max 8-bit ΔC×100 = $maxDc, ΔH×100 = $maxDh")
+        assertTrue("non-L boards were tested", nonL > 50)
+        assertTrue("ΔC after 8-bit rounding $maxDc", maxDc <= ROUNDING_DC_DH)
+        assertTrue("ΔH after 8-bit rounding $maxDh", maxDh <= ROUNDING_DC_DH)
+    }
+
+    private fun lch(hex: String): Triple<Double, Double, Double> {
+        val lab = OkLab.hexToLab(hex)
+        return Triple(lab.l, StrictMath.hypot(lab.a, lab.b), StrictMath.toDegrees(StrictMath.atan2(lab.b, lab.a)))
+    }
+
+    private fun hueDiff(a: Double, b: Double): Double = ((a - b + 540.0) % 360.0) - 180.0
+
     private fun assertBoards(where: String, expected: List<JsonElement>, actual: List<Board>) {
         assertEquals("$where count", expected.size, actual.size)
         expected.zip(actual).forEachIndexed { i, (e, b) ->
@@ -115,6 +182,9 @@ class GoldenTest {
 
     private companion object {
         const val FIXTURE_TOLERANCE = 0.01
+
+        /** ΔC×100 / ΔH×100 left by 8-bit rounding alone on an L-only board (one 8-bit step ≈ 0.4). */
+        const val ROUNDING_DC_DH = 0.5
         const val HUNT_SEED = 42L
         val BOARD_KEYS = setOf(
             "level", "grid", "blend", "channel", "direction", "base", "odd", "deltaE", "oddIndex", "timeS", "attempts",

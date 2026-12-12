@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.simobr.spotthechameleon.R
+import com.simobr.spotthechameleon.core.designsystem.theme.speciesName
 import com.simobr.spotthechameleon.core.designsystem.theme.ChameleonMotion
 import com.simobr.spotthechameleon.core.domain.fieldguide.NewSpecies
 import androidx.compose.foundation.background
@@ -187,7 +188,7 @@ fun NewSpeciesSheetBody(
             modifier = Modifier.padding(top = sizes.sheetTextTop, start = ChameleonTheme.spacing.screenMarginText, end = ChameleonTheme.spacing.screenMarginText),
         ) {
             Text(overline, style = type.overline, color = ChameleonColors.Jungle)
-            Text(name, style = type.sheetTitle, color = ChameleonColors.Ink, modifier = Modifier.semantics { heading() })
+            Text(name, style = type.sheetTitle.speciesName(), color = ChameleonColors.Ink, modifier = Modifier.semantics { heading() })
             Text(latin, style = type.latin, color = ChameleonColors.Ink2)
             Text(body, style = type.body, color = ChameleonColors.Ink, modifier = Modifier.padding(top = sizes.sheetTextGap))
         }

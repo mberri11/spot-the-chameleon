@@ -163,4 +163,43 @@
     <string name="locked_to_go">%1$d to go</string>
     <string name="locked_unlock">Unlock for %1$d</string>
     <string name="locked_watch">Watch a video · +%1$d</string>
+    <!-- 05 Home (spec 05). Wallpaper Hunt is cut (Simo, P09). -->
+    <string name="home_best">Best: level %1$d · your eye %2$.1f</string>
+    <string name="home_best_level">Best: level %1$d</string>
+    <string name="home_mode_locked">%1$s · %2$d</string>
+    <string name="home_start">START HUNTING</string>
+    <string name="home_hide_title">Today’s Hide · Day %1$d</string>
+    <string name="home_hide_score">%1$d / %2$d</string>
+    <string name="home_hide_play">Play</string>
+    <string name="home_guide_title">Field Guide</string>
+    <string name="home_guide_count">%1$d / %2$d</string>
+    <string name="home_hide_open">Today’s Hide, day %1$d, %2$s</string>
+    <!-- 23 Settings (spec 23) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_sound_sub">Pops, chirps and jungle ambience</string>
+    <string name="settings_haptics">Haptics</string>
+    <string name="settings_haptics_sub">Buzz on taps and finds</string>
+    <string name="settings_cvd">Colour-vision friendly</string>
+    <string name="settings_cvd_sub">Lightness-only boards</string>
+    <string name="settings_brightness">Brightness boost</string>
+    <string name="settings_brightness_sub">Full brightness while you play</string>
+    <string name="settings_privacy_consent">Privacy &amp; consent</string>
+    <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_about">About</string>
+    <string name="settings_reset">Reset progress</string>
+    <string name="settings_version">Version %1$s</string>
+    <!-- 23 caption: Reset progress confirm -->
+    <string name="settings_reset_title">Reset all progress?</string>
+    <string name="settings_reset_body">Best level, Field Guide and crickets go back to zero.</string>
+    <string name="settings_reset_cancel">Cancel</string>
+    <string name="settings_reset_confirm">Reset</string>
+    <!-- 23 · About (no frame: version, font licences, support, privacy policy) -->
+    <string name="about_title">About</string>
+    <string name="about_fonts">Fonts: DynaPuff and Albert Sans, SIL Open Font License 1.1</string>
+    <string name="about_licences">Font licences</string>
+    <string name="about_support">Support: %1$s</string>
+    <string name="about_close">Close</string>
+    <string name="support_email" translatable="false">TODO_EMAIL</string>
+    <string name="privacy_policy_url" translatable="false">https://simobr-studio.github.io/spotthechameleon/privacy/</string>
 </resources>
