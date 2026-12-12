@@ -56,6 +56,7 @@ fun ChameleonNavHost(
     sheets: SheetsSlot,
     modifier: Modifier = Modifier,
     homeScreen: HomeScreenSlot = PlaceholderHome,
+    onboardingScreens: OnboardingScreensSlot = PlaceholderOnboarding,
     settingsScreen: SettingsScreenSlot = PlaceholderSettings,
     boardBrightness: BoardBrightness = BoardBrightness {},
     extraDestinations: NavGraphBuilder.() -> Unit = {},
@@ -73,7 +74,8 @@ fun ChameleonNavHost(
             NavHost(navController = navController, startDestination = startDestination, modifier = Modifier.fillMaxSize()) {
                 extraDestinations()
                 shellGraph(
-                    navController, axis, motion, onOnboardingDone, Screens(homeScreen, playScreen, runOverScreen, hideScreens, guideScreens, sheets, settingsScreen),
+                    navController, axis, motion, onOnboardingDone,
+                    Screens(homeScreen, playScreen, runOverScreen, hideScreens, guideScreens, sheets, settingsScreen, onboardingScreens),
                     boardBrightness,
                 )
             }
@@ -138,35 +140,35 @@ private fun NavGraphBuilder.shellGraph(
     screens: Screens,
     boardBrightness: BoardBrightness,
 ) {
-    val (homeScreen, playScreen, runOverScreen, hideScreens, guideScreens, sheets, settingsScreen) = screens
+    val (homeScreen, playScreen, runOverScreen, hideScreens, guideScreens, sheets, settingsScreen, onboardingScreens) = screens
+    // Onboarding done (02 Next, Skip on 01 / 02): onboarded = true, then 05 as the only screen.
+    // 03 (ads explainer, P12) will sit between them.
+    val finishOnboarding = {
+        onOnboardingDone()
+        nav.navigate(Route.Home) { popUpTo<Route.Onboarding> { inclusive = true } }
+    }
     // 01 · Back: system default (leaves app).
     composable<Route.Onboarding> {
-        PlaceholderScreen(
-            Route.Onboarding.title(),
-            listOf(
-                link(Route.Tutorial) { nav.navigate(Route.Tutorial) },
-                link(Route.AdsExplainer) { nav.navigate(Route.AdsExplainer) },
-            ),
+        onboardingScreens.Onboarding(
+            onTutorial = { layout, hidMs -> nav.navigate(Route.Tutorial(layout, hidMs)) },
+            onDone = finishOnboarding,
         )
     }
-    // 02 · Back: → 01.
+    // 02 · Back: → 01 (same board, new layout); predictive back previews 01.
     composable<Route.Tutorial> {
-        PlaceholderScreen(Route.Tutorial.title(), listOf(link(Route.AdsExplainer) { nav.navigate(Route.AdsExplainer) }))
+        onboardingScreens.Tutorial(onDone = finishOnboarding)
     }
     // 03 · Back: → 02 (also when 01's Skip came straight here). Continue: 04 (UMP, P12) → 05.
     composable<Route.AdsExplainer> {
         BackHandler {
             if (!nav.popBackStack<Route.Tutorial>(inclusive = false)) {
-                nav.navigate(Route.Tutorial) { popUpTo<Route.AdsExplainer> { inclusive = true } }
+                nav.navigate(Route.Tutorial()) { popUpTo<Route.AdsExplainer> { inclusive = true } }
             }
         }
         PlaceholderScreen(
             Route.AdsExplainer.title(),
             listOf(
-                link(Route.Home) {
-                    onOnboardingDone()
-                    nav.navigate(Route.Home) { popUpTo<Route.Onboarding> { inclusive = true } }
-                },
+                link(Route.Home) { finishOnboarding() },
             ),
         )
     }
@@ -292,7 +294,35 @@ data class Screens(
     val guide: GuideScreensSlot,
     val sheets: SheetsSlot,
     val settings: SettingsScreenSlot,
+    val onboarding: OnboardingScreensSlot,
 )
+
+/** Draws 01 and 02. 01's Back is the system default; 02's is the NavHost's (→ 01). */
+interface OnboardingScreensSlot {
+    /** 01: a found tile or "Show me" → [onTutorial]; Skip → [onDone]. */
+    @Composable
+    fun Onboarding(onTutorial: (layout: Int, hidMs: Long) -> Unit, onDone: () -> Unit)
+
+    /** 02: Next or Skip → [onDone]. */
+    @Composable
+    fun Tutorial(onDone: () -> Unit)
+}
+
+/** Shell stand-in for 01 / 02 (tests): one button per place the design leads to. */
+val PlaceholderOnboarding = object : OnboardingScreensSlot {
+    @Composable
+    override fun Onboarding(onTutorial: (layout: Int, hidMs: Long) -> Unit, onDone: () -> Unit) = PlaceholderScreen(
+        stringResource(Route.Onboarding.label()),
+        listOf(
+            Link(stringResource(Route.Tutorial().label())) { onTutorial(0, 0) },
+            Link(stringResource(Route.Home.label())) { onDone() },
+        ),
+    )
+
+    @Composable
+    override fun Tutorial(onDone: () -> Unit) =
+        PlaceholderScreen(stringResource(Route.Tutorial().label()), listOf(Link(stringResource(Route.Home.label())) { onDone() }))
+}
 
 /** Where 05 leads (05 caption "Taps"): START HUNTING, the crickets chip, a locked chip, Today's Hide, the Field Guide card. */
 class HomeNav(

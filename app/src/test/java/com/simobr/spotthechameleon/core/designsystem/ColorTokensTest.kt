@@ -43,6 +43,13 @@ class ColorTokensTest {
             "result missed" to ChameleonColors.ResultMissed,
             "no video card" to ChameleonColors.NoVideoCard,
             "home leaf" to ChameleonColors.HomeLeaf,
+            "page dot off" to ChameleonColors.PageDotOff,
+            "swatch level 1 base" to ChameleonColors.SwatchLevel1Base,
+            "swatch level 1 odd" to ChameleonColors.SwatchLevel1Odd,
+            "swatch level 12 base" to ChameleonColors.SwatchLevel12Base,
+            "swatch level 12 odd" to ChameleonColors.SwatchLevel12Odd,
+            "swatch level 22 base" to ChameleonColors.SwatchLevel22Base,
+            "swatch level 22 odd" to ChameleonColors.SwatchLevel22Odd,
         )
         assertEquals(extra.keys, kotlin.keys)
         extra.forEach { (name, hex) -> assertEquals(name, color(hex), kotlin.getValue(name)) }

@@ -23,6 +23,13 @@ def load(p, size=None):
     im = Image.open(p).convert('RGB')
     return im.resize(size, Image.LANCZOS) if size and im.size != size else im
 
+# Frames whose screenshot is not the app's own rendering of the screen.
+FRAME_NOTES = {
+    '00': '00 is the system SplashScreen window, which the JVM cannot render: the shot is a Compose '
+          'drawing of what Theme.Chameleon.Starting asks for (launcher foreground, 240 dp, centred on '
+          'Jungle #1F7A4D), at the spec size [60,280 240x240].',
+}
+
 def compare(design_path, shot_path, out_name):
     des = load(design_path); raw = Image.open(shot_path).convert('RGB'); same = raw.size == des.size
     got = load(shot_path, des.size)
@@ -53,6 +60,9 @@ def main(prefixes):
     with open(os.path.join(OUT, 'REPORT.md'), 'w') as f:
         f.write('| frame | mean abs diff % | pixels off > 24/255 % | size 1080x2400 |\n|---|---|---|---|\n')
         for r in rows: f.write('| ' + ' | '.join(r) + ' |\n')
+        notes = [FRAME_NOTES[r[0].split('_')[0]] for r in rows if r[0].split('_')[0] in FRAME_NOTES]
+        if notes:
+            f.write('\nNotes\n\n' + ''.join('- ' + n + '\n' for n in notes))
         if extra:
             f.write('\nExtra shots (no design frame; compared with the frame named, so the numbers measure the content change)\n\n')
             f.write('| shot | vs frame | mean abs diff % | pixels off > 24/255 % | size 1080x2400 |\n|---|---|---|---|---|\n')

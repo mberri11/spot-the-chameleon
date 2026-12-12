@@ -1,5 +1,5 @@
 {
-  "_note": "Colours the Components board uses that are not in design/tokens.json. Each hex must appear verbatim in the design source (design/source/chameleon_design.html); tools/gen_tokens.py refuses to generate otherwise.",
+  "_note": "Colours the Components board uses that are not in design/tokens.json. Each hex must appear verbatim in the design source (design/source/chameleon_design.html or the canvas text design/DESIGN_HANDOFF.txt); tools/gen_tokens.py refuses to generate otherwise.",
   "colors": [
     {
       "name": "disabled fill",
@@ -66,6 +66,48 @@
       "hex": "#2E9A62",
       "use": "05 header leaves",
       "source": "Source 05 header: <path d=\"M110 10C60 10 20 40 14 100 70 96 104 60 110 10z\" fill=\"#2E9A62\">"
+    },
+    {
+      "name": "page dot off",
+      "hex": "#C4CCBF",
+      "use": "01 / 02 page dots, not the current page",
+      "source": "Source 01/02 dots: width:8px;height:8px;border-radius:4px;background:#C4CCBF"
+    },
+    {
+      "name": "swatch level 1 base",
+      "hex": "#4D8C3E",
+      "use": "02 'It gets harder' pair: level 1 base",
+      "source": "LOGIC L4 example boards, row '02 (swatch)' level 1: #4D8C3E"
+    },
+    {
+      "name": "swatch level 1 odd",
+      "hex": "#96D987",
+      "use": "02 pair: level 1 chameleon",
+      "source": "LOGIC L4 level 1: #96D987"
+    },
+    {
+      "name": "swatch level 12 base",
+      "hex": "#AF784E",
+      "use": "02 pair: level 12 base",
+      "source": "LOGIC L4 level 12: #AF784E"
+    },
+    {
+      "name": "swatch level 12 odd",
+      "hex": "#978172",
+      "use": "02 pair: level 12 chameleon",
+      "source": "LOGIC L4 level 12: #978172"
+    },
+    {
+      "name": "swatch level 22 base",
+      "hex": "#B593DC",
+      "use": "02 pair: level 22 base",
+      "source": "LOGIC L4 level 22: #B593DC"
+    },
+    {
+      "name": "swatch level 22 odd",
+      "hex": "#C08FD3",
+      "use": "02 pair: level 22 chameleon",
+      "source": "LOGIC L4 level 22: #C08FD3"
     }
   ]
 }

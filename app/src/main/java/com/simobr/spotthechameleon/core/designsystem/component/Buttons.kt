@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.simobr.spotthechameleon.core.designsystem.modifier.focusRing
 import com.simobr.spotthechameleon.core.designsystem.modifier.focusedState
 import com.simobr.spotthechameleon.core.designsystem.modifier.pressScale
@@ -92,6 +93,7 @@ fun ChameleonButton(
     iconSize: Dp = ChameleonTheme.sizes.buttonIcon,
     size: ButtonSize = ButtonSize.Regular,
     inert: Boolean = false,
+    paddingH: Dp = ChameleonTheme.sizes.buttonPaddingH,
 ) {
     // [inert]: drawn in its style but not clickable ("Equipped", spec 20: tonal, disabled).
     val colors = colorsFor(style, enabled || inert)
@@ -107,6 +109,7 @@ fun ChameleonButton(
         iconSize = iconSize,
         iconFilled = false,
         shadowY = ChameleonTheme.elevation.flat,
+        paddingH = paddingH,
         enabled = enabled && !inert,
         forcePressed = forcePressed,
         forceFocused = forceFocused,
@@ -138,6 +141,7 @@ fun HeroButton(
         iconSize = ChameleonTheme.sizes.heroIcon,
         iconFilled = true,
         shadowY = if (enabled) ChameleonTheme.elevation.buttonShadow else ChameleonTheme.elevation.flat,
+        paddingH = ChameleonTheme.sizes.buttonPaddingH,
         enabled = enabled,
         forcePressed = forcePressed,
         forceFocused = forceFocused,
@@ -156,6 +160,7 @@ private fun PillButton(
     iconSize: Dp,
     iconFilled: Boolean,
     shadowY: Dp,
+    paddingH: Dp,
     enabled: Boolean,
     forcePressed: Boolean,
     forceFocused: Boolean,
@@ -186,7 +191,7 @@ private fun PillButton(
                 onClick = onClick,
             )
             .defaultMinSize(minHeight = minHeight)
-            .padding(horizontal = ChameleonTheme.sizes.buttonPaddingH),
+            .padding(horizontal = paddingH),
     ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(ChameleonTheme.sizes.buttonGap),
@@ -200,7 +205,10 @@ private fun PillButton(
     }
 }
 
-/** Text button "Home": 600 15/20 Jungle (or [color]: Error for "Reset", 23), min height 48. Press: scale .97. */
+/**
+ * Text button "Home": 600 15/20 Jungle (or [color]: Error for "Reset", 23), min height 48. Press:
+ * scale .97. 01 / 02 "Skip", "Show me": [style] 600 14/20, label padded [paddingH] 16 dp.
+ */
 @Composable
 fun ChameleonTextButton(
     text: String,
@@ -209,6 +217,8 @@ fun ChameleonTextButton(
     forcePressed: Boolean = false,
     forceFocused: Boolean = false,
     color: Color = ChameleonColors.Jungle,
+    style: TextStyle = ChameleonTheme.type.textButton,
+    paddingH: Dp = 0.dp,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed = interaction.pressedState(forcePressed)
@@ -219,9 +229,10 @@ fun ChameleonTextButton(
             .pressScale(pressed)
             .focusRing(focused, ChameleonTheme.shapes.full)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
-            .defaultMinSize(minWidth = ChameleonTheme.spacing.touchMin, minHeight = ChameleonTheme.sizes.textButtonMinHeight),
+            .defaultMinSize(minWidth = ChameleonTheme.spacing.touchMin, minHeight = ChameleonTheme.sizes.textButtonMinHeight)
+            .padding(horizontal = paddingH),
     ) {
-        Text(text, style = ChameleonTheme.type.textButton, color = color)
+        Text(text, style = style, color = color)
     }
 }
 

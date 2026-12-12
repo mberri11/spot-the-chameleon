@@ -31,4 +31,11 @@
     <color name="cham_result_missed">#D5DACB</color>
     <color name="cham_no_video_card">#F0F2E8</color>
     <color name="cham_home_leaf">#2E9A62</color>
+    <color name="cham_page_dot_off">#C4CCBF</color>
+    <color name="cham_swatch_level_1_base">#4D8C3E</color>
+    <color name="cham_swatch_level_1_odd">#96D987</color>
+    <color name="cham_swatch_level_12_base">#AF784E</color>
+    <color name="cham_swatch_level_12_odd">#978172</color>
+    <color name="cham_swatch_level_22_base">#B593DC</color>
+    <color name="cham_swatch_level_22_odd">#C08FD3</color>
 </resources>

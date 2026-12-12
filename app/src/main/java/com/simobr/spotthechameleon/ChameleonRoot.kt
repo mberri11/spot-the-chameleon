@@ -14,7 +14,10 @@ import com.simobr.spotthechameleon.feature.home.ui.HomeRoute
 import com.simobr.spotthechameleon.feature.settings.ui.SettingsRoute
 import com.simobr.spotthechameleon.navigation.AppBoardBrightness
 import com.simobr.spotthechameleon.navigation.ChameleonNavHost
+import com.simobr.spotthechameleon.feature.onboarding.ui.OnboardingRoute
+import com.simobr.spotthechameleon.feature.onboarding.ui.TutorialRoute
 import com.simobr.spotthechameleon.navigation.HomeScreenSlot
+import com.simobr.spotthechameleon.navigation.OnboardingScreensSlot
 import com.simobr.spotthechameleon.navigation.SettingsScreenSlot
 import com.simobr.spotthechameleon.navigation.GuideScreensSlot
 import com.simobr.spotthechameleon.navigation.HideScreensSlot
@@ -57,6 +60,7 @@ fun ChameleonRoot(
             modifier = modifier.fillMaxSize().background(ChameleonColors.Surface),
             homeScreen = AppHomeScreen,
             settingsScreen = AppSettingsScreen,
+            onboardingScreens = AppOnboardingScreens,
             boardBrightness = AppBoardBrightness,
         )
     }
@@ -77,6 +81,16 @@ val AppHomeScreen = HomeScreenSlot { nav, bottomBar ->
 }
 
 private fun Mode.toPlayMode(): PlayMode = PlayMode.entries.first { it.mode == this }
+
+/** The real 01 and 02. */
+val AppOnboardingScreens = object : OnboardingScreensSlot {
+    @Composable
+    override fun Onboarding(onTutorial: (layout: Int, hidMs: Long) -> Unit, onDone: () -> Unit) =
+        OnboardingRoute(onTutorial = onTutorial, onDone = onDone)
+
+    @Composable
+    override fun Tutorial(onDone: () -> Unit) = TutorialRoute(onDone = onDone)
+}
 
 /** The real 23. */
 val AppSettingsScreen = SettingsScreenSlot { bottomBar -> SettingsRoute(bottomBar = bottomBar) }

@@ -184,6 +184,16 @@ data class ChameleonTypography(
     /** 22 "14 of 40 crickets" / "26 to go": 600 14/20, tabular figures. */
     val progress: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.SemiBold, 20f, tabular = true),
 
+    // ---- Onboarding (specs 01, 02) ----
+    /** 01 / 02 heading: DynaPuff 600 30/36. */
+    val onboardTitle: TextStyle = chameleonTextStyle(TypeFace.DynaPuff, 30f, FontWeight.SemiBold, 36f),
+    /** 01 body: Albert Sans 400 16/24. */
+    val onboardBody: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 16f, FontWeight.Normal, 24f),
+    /** 01 / 02 Skip, Show me: Albert Sans 600 14/20. */
+    val onboardLink: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 14f, FontWeight.SemiBold, 20f),
+    /** 02 swatch labels "Level 1 · 24": Albert Sans 600 12/16. */
+    val swatchLabel: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 12f, FontWeight.SemiBold, 16f),
+
     // ---- Settings (spec 23) ----
     /** 23 row subtitle "Pops, chirps and jungle ambience" and "Version 1.0.0": 400 12/16. */
     val rowSub: TextStyle = chameleonTextStyle(TypeFace.AlbertSans, 12f, FontWeight.Normal, 16f),

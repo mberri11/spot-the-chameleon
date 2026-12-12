@@ -72,6 +72,12 @@ object ChameleonRadii {
     val speciesHeader: Dp = 28.dp
     /** 05 Field Guide card progress bar: 6 dp tall, radius 3. */
     val guideBar: Dp = 3.dp
+    /** 01 / 02 page dots: border-radius 4px. */
+    val pageDot: Dp = 4.dp
+    /** 02 swatches: border-radius 8px. */
+    val swatch: Dp = 8.dp
+    /** 02 Next: border-radius 24px on a 48 dp pill. */
+    val onboardNext: Dp = 24.dp
 }
 
 /**
@@ -140,6 +146,9 @@ data class ChameleonMotion(val reduced: Boolean = false) {
 
     /** 00 splash exit: icon scale 1 → 1.12 + fade, 250 ms, emphasized accelerate (the next screen fades in [medium]). */
     val splashIconExit: Int get() = d(250)
+
+    /** 02: heading + pairs fade in [medium], 150 ms after the reveal ends. */
+    val tutorialCopyDelay: Int get() = d(150)
 
     // Play (captions 01, 06, 09–12)
     /** 01/06: tiles pop in row by row, scale 0.8 → 1, 250 ms each, 40 ms stagger, emphasized decelerate. */
@@ -547,6 +556,37 @@ object ChameleonSizes {
     val unlockButtonsTop: Dp = 24.dp
     /** 22: lock icon 20 dp in the Unlock button. */
     val unlockIcon: Dp = 20.dp
+
+    // Onboarding 01 / 02 (specs + source: padding 32 0 24, Skip row padding 0 8, text padding 8 24 20|16)
+    /** The Skip row: 8 dp from the screen edges; Skip / Show me pad their 14/20 label 16 dp (48 dp tall). */
+    val onboardTopRowPaddingH: Dp = 8.dp
+    val onboardLinkPaddingH: Dp = 16.dp
+    val onboardTextTop: Dp = 8.dp
+    /** 01: heading → body 10 dp, 20 dp under the body; 02: 16 dp under the heading. */
+    val onboardTextGap: Dp = 10.dp
+    val onboardTextBottom: Dp = 20.dp
+    val tutorialTitleBottom: Dp = 16.dp
+    /** Bottom row: dots 24 dp from the left; Show me ends 16 dp from the right, Next 24 dp. */
+    val onboardBottomStart: Dp = 24.dp
+    val onboardBottomEndLink: Dp = 16.dp
+    val onboardBottomEndButton: Dp = 24.dp
+    /** Next: 48 dp pill, label padded 24 dp. */
+    val onboardNextPaddingH: Dp = 24.dp
+    /** Page dots: 8 dp, the current one 24 × 8, 8 dp apart. */
+    val pageDot: Dp = 8.dp
+    val pageDotCurrent: Dp = 24.dp
+    val pageDotGap: Dp = 8.dp
+    /** 02 "It gets harder every level": 20 dp under the board, 14 dp to the pairs. */
+    val tutorialSectionTop: Dp = 20.dp
+    val tutorialSectionGap: Dp = 14.dp
+    /** 02 swatch pairs: 12 dp apart (wrap below 84 dp each), two 36 dp swatches 4 dp apart, label 6 dp under. */
+    val swatchPairGap: Dp = 12.dp
+    val swatchPairMinWidth: Dp = 84.dp
+    val swatchGap: Dp = 4.dp
+    val swatchHeight: Dp = 36.dp
+    val swatchLabelGap: Dp = 6.dp
+    /** 02: heading + pairs slide up 16 dp as they fade in. */
+    val tutorialCopySlide: Dp = 16.dp
 }
 
 /**

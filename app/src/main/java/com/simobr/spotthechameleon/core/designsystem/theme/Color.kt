@@ -66,6 +66,20 @@ object ChameleonColors {
     val NoVideoCard = Color(0xFFF0F2E8)
     /** home leaf: 05 header leaves */
     val HomeLeaf = Color(0xFF2E9A62)
+    /** page dot off: 01 / 02 page dots, not the current page */
+    val PageDotOff = Color(0xFFC4CCBF)
+    /** swatch level 1 base: 02 'It gets harder' pair: level 1 base */
+    val SwatchLevel1Base = Color(0xFF4D8C3E)
+    /** swatch level 1 odd: 02 pair: level 1 chameleon */
+    val SwatchLevel1Odd = Color(0xFF96D987)
+    /** swatch level 12 base: 02 pair: level 12 base */
+    val SwatchLevel12Base = Color(0xFFAF784E)
+    /** swatch level 12 odd: 02 pair: level 12 chameleon */
+    val SwatchLevel12Odd = Color(0xFF978172)
+    /** swatch level 22 base: 02 pair: level 22 base */
+    val SwatchLevel22Base = Color(0xFFB593DC)
+    /** swatch level 22 odd: 02 pair: level 22 chameleon */
+    val SwatchLevel22Odd = Color(0xFFC08FD3)
 
     /** Palette by its design/tokens.json name, for the token test. */
     val palette: Map<String, Color> = linkedMapOf(

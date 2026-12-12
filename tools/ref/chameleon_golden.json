@@ -1,4 +1,112 @@
 {
+ "tutorial": [
+  {
+   "level": 3,
+   "grid": 3,
+   "blend": 17.0,
+   "channel": "L",
+   "direction": -1,
+   "base": "#92B74E",
+   "odd": "#608208",
+   "deltaE": 17.006,
+   "oddIndex": 1,
+   "timeS": 15,
+   "attempts": 2
+  },
+  {
+   "level": 3,
+   "grid": 3,
+   "blend": 17.0,
+   "channel": "L",
+   "direction": -1,
+   "base": "#92B74E",
+   "odd": "#608208",
+   "deltaE": 17.006,
+   "oddIndex": 8,
+   "timeS": 15,
+   "attempts": 2
+  },
+  {
+   "level": 3,
+   "grid": 3,
+   "blend": 17.0,
+   "channel": "L",
+   "direction": -1,
+   "base": "#92B74E",
+   "odd": "#608208",
+   "deltaE": 17.006,
+   "oddIndex": 3,
+   "timeS": 15,
+   "attempts": 2
+  },
+  {
+   "level": 3,
+   "grid": 3,
+   "blend": 17.0,
+   "channel": "L",
+   "direction": -1,
+   "base": "#92B74E",
+   "odd": "#608208",
+   "deltaE": 17.006,
+   "oddIndex": 4,
+   "timeS": 15,
+   "attempts": 2
+  }
+ ],
+ "tutorial_cvd": [
+  {
+   "level": 3,
+   "grid": 3,
+   "blend": 17.0,
+   "channel": "L",
+   "direction": -1,
+   "base": "#92B74E",
+   "odd": "#608208",
+   "deltaE": 17.006,
+   "oddIndex": 1,
+   "timeS": 15,
+   "attempts": 2
+  },
+  {
+   "level": 3,
+   "grid": 3,
+   "blend": 17.0,
+   "channel": "L",
+   "direction": -1,
+   "base": "#92B74E",
+   "odd": "#608208",
+   "deltaE": 17.006,
+   "oddIndex": 8,
+   "timeS": 15,
+   "attempts": 2
+  },
+  {
+   "level": 3,
+   "grid": 3,
+   "blend": 17.0,
+   "channel": "L",
+   "direction": -1,
+   "base": "#92B74E",
+   "odd": "#608208",
+   "deltaE": 17.006,
+   "oddIndex": 3,
+   "timeS": 15,
+   "attempts": 2
+  },
+  {
+   "level": 3,
+   "grid": 3,
+   "blend": 17.0,
+   "channel": "L",
+   "direction": -1,
+   "base": "#92B74E",
+   "odd": "#608208",
+   "deltaE": 17.006,
+   "oddIndex": 4,
+   "timeS": 15,
+   "attempts": 2
+  }
+ ],
  "huntSeed42_cvd": [
   {
    "level": 1,
